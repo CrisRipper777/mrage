@@ -2,7 +2,7 @@
   "figure": "Figure 3 — Mechanistic Analysis of Shared Adaptive Graph Experts",
   "branch": "codex/mrage-figure3-mechanism",
   "baseline_commit": "dce34f8",
-  "manifest_git_head": "35e768a8d44ed7606267ee22320310cce8cdfcd9",
+  "manifest_git_head": "30c3bf1cf5c28bc3552ae7ab05e9b66963c549f3",
   "adopted_selection": "/hdd1/DataInHere/YHF/mrage-figure3/experiments/nc5_test_exploration_20261031/adopted_selection.json",
   "analysis_config": {
     "datasets": [
