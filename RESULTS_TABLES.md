@@ -1,6 +1,6 @@
 # MRAGE 实验结果汇总
 
-> 本文件汇总 **Table 1（NC 主表）**、**Table 2（LP 主表）** 与 **Table 4（能力消融）**。
+> 本文件汇总 **Table 1（NC 主表）**、**Table 2（LP 主表）** 与 **Table 4（能力消融）**，并在附录中汇总 **NC 组件消融** 与 **Sports LP 消融**。
 > 所有路径以项目根 `/hdd1/DataInHere/YHF/mrage` 为基准；尚未完成的单元格留空。
 
 ## 统一说明
@@ -139,7 +139,7 @@
 
 | Model | Test MRR (%) | H@1 (%) | H@3 (%) | H@10 (%) | N | 运行目录 |
 |---|---:|---:|---:|---:|---:|---|
-| **MRAGE** |  |  |  |  | 1/3（仅 seed42 完成） | `outputs/lp_mrage_baselines_20261101/cloth-copurchase/lp/mrage/1ead5dffc7d3576f/seed-{42,43,44}/` |
+| **MRAGE** | 28.67 ± 0.11 | 15.82 ± 0.08 | 31.50 ± 0.14 | 56.13 ± 0.29 | 3/3 | `outputs/lp_mrage_baselines_20261101/cloth-copurchase/lp/mrage/1ead5dffc7d3576f/seed-{42,43,44}/` |
 | mlp † |  |  |  |  | 0/3 | 未运行 |
 | gcn |  |  |  |  | 0/3 | 未运行 |
 | sage |  |  |  |  | 0/3 | 未运行 |
@@ -154,9 +154,10 @@
 
 ### Table 2 备注
 
-- **sports-copurchase MRAGE（3 seeds）**：Test MRR 37.34 ± 0.17，H@1 21.25 ± 0.19，H@3 42.78 ± 0.42，H@10 73.76 ± 0.24；Val MRR 40.46 ± 0.16。运行目录：`outputs/lp_mrage_baselines_20261101/sports-copurchase/lp/mrage/d96c7a8791fad593/seed-{42,43,44}/`。
-- **cloth-copurchase MRAGE（仅 seed42 完成）**：seed42 Test MRR 28.80 / H@1 15.85 / H@3 31.70 / H@10 56.54；Val MRR 32.20。seed43 正在训练，seed44 待跑；因此三种子均值暂留空。运行目录：`outputs/lp_mrage_baselines_20261101/cloth-copurchase/lp/mrage/1ead5dffc7d3576f/seed-{42,43,44}/`。
-- **LP baselines 尚未运行**：当前只完成了 MRAGE 的 Sports 与 Cloth（Cloth 部分）。按当前 MRAGE 批次 output root，计划目录为 `outputs/lp_mrage_baselines_20261101/<dataset>/lp/<model>/<config-hash>/seed-{42,43,44}/`；若使用 `scripts/run_lp_baseline_benchmark.py` 的默认 output root，则为 `outputs/baseline_benchmark/...`。
+- **sports-copurchase MRAGE（3 seeds）**：Test MRR 37.34 ± 0.17，H@1 21.25 ± 0.19，H@3 42.78 ± 0.42，H@10 73.76 ± 0.24；Val MRR 40.46 ± 0.16，Val H@10 75.80 ± 0.32。运行目录：`outputs/lp_mrage_baselines_20261101/sports-copurchase/lp/mrage/d96c7a8791fad593/seed-{42,43,44}/`。
+- **cloth-copurchase MRAGE（3 seeds）**：Test MRR 28.67 ± 0.11，H@1 15.82 ± 0.08，H@3 31.50 ± 0.14，H@10 56.13 ± 0.29；Val MRR 32.10 ± 0.07，Val H@10 59.40 ± 0.28。运行目录：`outputs/lp_mrage_baselines_20261101/cloth-copurchase/lp/mrage/1ead5dffc7d3576f/seed-{42,43,44}/`。
+- **完整性**：MRAGE 的 6 个 LP run 均为 `final_test_complete`，每个 Test 评估次数为 1。cloth seed42 曾因独立进程重算 Validation 的数值漂移导致 final-test 中止；放宽 rank 指标容差后已补跑，最终三种子完整。
+- **LP baselines 尚未运行**：当前只完成了 MRAGE 的 Sports 与 Cloth。按当前 MRAGE 批次 output root，计划目录为 `outputs/lp_mrage_baselines_20261101/<dataset>/lp/<model>/<config-hash>/seed-{42,43,44}/`；若使用 `scripts/run_lp_baseline_benchmark.py` 的默认 output root，则为 `outputs/baseline_benchmark/...`。
 - **† MLP**：项目官方 `run_lp_baseline_benchmark.py` 当前把 MLP 与 NTSFormer 都排除在 LP 矩阵外；本表按“仅排除 NTSFormer”列出 MLP 行，若需要纳入需单独补跑。
 - **LP 主表结果文件**：每个已完成 run 的指标在对应 `seed-*/final_test_metrics.json`；汇总可用 `scripts/collect_results.py --root outputs/lp_mrage_baselines_20261101`。
 
@@ -222,11 +223,97 @@
 - **读数提示**：`physical_only` 的 Accuracy 与 Full 很接近（各数据集 ΔAcc 约 −0.39~+0.08pp），说明 physical graph 是主要贡献、semantic KNN 在 physical 之上增量很小；`semantic_only` 与 `feature_only` 在 Movies/Toys/Grocery/Reddit-S 掉约 3.4–6pp；`no_cross_modal_collaboration` 的差异通常 ≤~1.4pp（Reddit-S 上 F1 反而 +1.01pp）；ele-fashion 上所有图机制的影响都只有约 0.4pp 量级。
 - **Full reference 目录**：与 Table 1 的 MRAGE adopted 行相同。Movies 为 `outputs/2026-10-31/13-05-49/`；其余为 `outputs/nc5_test_exploration_20261031/<candidate>/<Dataset>/nc/mrage/<hash>/seed-{42,43,44}/`。
 
-## 附：未纳入本文件的相关实验
+## 附录 A. NC 组件消融（component ablation）
 
-- **NC 组件消融（Table 3 候选，本文件未展开）**：`outputs/mrage_ablation_nc5/`，75/75 个 seed-run 完成；汇总见 `outputs/mrage_ablation_nc5/summary/nc5_ablation_summary.md`。
-- **Sports LP 消融（非 Table 2 主表）**：`outputs/mrage_sports_lp_ablation/`，目前 7/15 完成（single_filter 3/3、physical_only 3/3、semantic_only seed42），semantic_only seed43 运行中，其余待跑。
-- **Cloth LP 与 LP baselines**：Cloth MRAGE seed42 完成，seed43 训练中、seed44 待跑；LP baselines 尚未启动。完整三种子结果出现后再填入 Table 2。
+五个组件级变体在五个 NC 数据集上的 Test Accuracy / Test Macro-F1，共 75 个正式 run 单元（5 变体 × 5 数据集 × 3 seeds），全部完成。**Full 行为 adopted 参考，不是本轮重跑**；Δ 为相对 Full 的描述性差值（百分点）。组件级消融与 Table 4 的能力级消融是两套独立实验，不能混用。
+
+### Movies
+
+| Variant | Test Acc (%) | Test Macro-F1 (%) | ΔAcc vs Full (pp) | ΔF1 vs Full (pp) | 运行目录 |
+|---|---:|---:|---:|---:|---|
+| **Full (adopted ref)** | 55.04 ± 0.22 | 47.95 ± 0.30 | — | — | `outputs/2026-10-31/13-05-49/`（3 seeds 汇总于同一 `results.json`） |
+| single_filter | 53.70 ± 0.18 | 44.64 ± 1.89 | -1.34 | -3.31 | `outputs/mrage_ablation_nc5/Movies/nc/mrage_ablation/14a8af3c6895a572/seed-{42,43,44}/` |
+| unshared_experts | 54.17 ± 0.47 | 47.14 ± 0.30 | -0.87 | -0.80 | `outputs/mrage_ablation_nc5/Movies/nc/mrage_ablation/6857dccb8c7aee25/seed-{42,43,44}/` |
+| no_semantic_propagation | 54.66 ± 0.08 | 48.00 ± 0.79 | -0.38 | +0.05 | `outputs/mrage_ablation_nc5/Movies/nc/mrage_ablation/8afe232ee4bab63d/seed-{42,43,44}/` |
+| no_topological_collaboration | 54.75 ± 0.34 | 47.50 ± 0.88 | -0.29 | -0.45 | `outputs/mrage_ablation_nc5/Movies/nc/mrage_ablation/09f676831b9ab87a/seed-{42,43,44}/` |
+| no_semantic_refinement | 54.43 ± 0.22 | 46.80 ± 0.45 | -0.61 | -1.15 | `outputs/mrage_ablation_nc5/Movies/nc/mrage_ablation/2a446311029cdbfd/seed-{42,43,44}/` |
+
+### Toys
+
+| Variant | Test Acc (%) | Test Macro-F1 (%) | ΔAcc vs Full (pp) | ΔF1 vs Full (pp) | 运行目录 |
+|---|---:|---:|---:|---:|---|
+| **Full (adopted ref)** | 79.03 ± 0.39 | 76.29 ± 0.48 | — | — | `outputs/nc5_test_exploration_20261031/tuned128/Toys/nc/mrage/8a883402bdb6a07e/seed-{42,43,44}/` |
+| single_filter | 78.25 ± 0.15 | 75.56 ± 0.08 | -0.78 | -0.73 | `outputs/mrage_ablation_nc5/Toys/nc/mrage_ablation/96d06645095129e3/seed-{42,43,44}/` |
+| unshared_experts | 79.33 ± 0.22 | 76.51 ± 0.32 | +0.30 | +0.21 | `outputs/mrage_ablation_nc5/Toys/nc/mrage_ablation/8c72b78f4f603f9f/seed-{42,43,44}/` |
+| no_semantic_propagation | 79.00 ± 0.16 | 76.18 ± 0.20 | -0.02 | -0.11 | `outputs/mrage_ablation_nc5/Toys/nc/mrage_ablation/9cdbcc2b6f76e1c4/seed-{42,43,44}/` |
+| no_topological_collaboration | 78.80 ± 0.64 | 75.84 ± 0.71 | -0.23 | -0.46 | `outputs/mrage_ablation_nc5/Toys/nc/mrage_ablation/909aa3e5acf944f5/seed-{42,43,44}/` |
+| no_semantic_refinement | 79.04 ± 0.30 | 76.13 ± 0.33 | +0.02 | -0.16 | `outputs/mrage_ablation_nc5/Toys/nc/mrage_ablation/2d1b45ae85f6f4ac/seed-{42,43,44}/` |
+
+### Grocery
+
+| Variant | Test Acc (%) | Test Macro-F1 (%) | ΔAcc vs Full (pp) | ΔF1 vs Full (pp) | 运行目录 |
+|---|---:|---:|---:|---:|---|
+| **Full (adopted ref)** | 83.26 ± 0.19 | 74.69 ± 0.51 | — | — | `outputs/nc5_test_exploration_20261031/tuned128/Grocery/nc/mrage/a1f872eff7a7c1a9/seed-{42,43,44}/` |
+| single_filter | 82.10 ± 0.21 | 73.93 ± 0.44 | -1.16 | -0.75 | `outputs/mrage_ablation_nc5/Grocery/nc/mrage_ablation/f191a70938732e49/seed-{42,43,44}/` |
+| unshared_experts | 83.24 ± 0.26 | 74.85 ± 0.64 | -0.02 | +0.17 | `outputs/mrage_ablation_nc5/Grocery/nc/mrage_ablation/1be50e6ebe40f272/seed-{42,43,44}/` |
+| no_semantic_propagation | 82.83 ± 0.16 | 74.21 ± 0.29 | -0.43 | -0.47 | `outputs/mrage_ablation_nc5/Grocery/nc/mrage_ablation/2bd396b65da82664/seed-{42,43,44}/` |
+| no_topological_collaboration | 82.69 ± 0.38 | 73.27 ± 0.97 | -0.57 | -1.42 | `outputs/mrage_ablation_nc5/Grocery/nc/mrage_ablation/8c282c0e3832402d/seed-{42,43,44}/` |
+| no_semantic_refinement | 82.92 ± 0.14 | 74.52 ± 0.49 | -0.34 | -0.17 | `outputs/mrage_ablation_nc5/Grocery/nc/mrage_ablation/7e1f61f6d6cdd1dc/seed-{42,43,44}/` |
+
+### Reddit-S
+
+| Variant | Test Acc (%) | Test Macro-F1 (%) | ΔAcc vs Full (pp) | ΔF1 vs Full (pp) | 运行目录 |
+|---|---:|---:|---:|---:|---|
+| **Full (adopted ref)** | 96.53 ± 0.08 | 91.71 ± 0.46 | — | — | `outputs/nc5_test_exploration_20261031/reddit_aux01/Reddit-S/nc/mrage/700dd52266746cb9/seed-{42,43,44}/` |
+| single_filter | 96.13 ± 0.05 | 92.31 ± 0.19 | -0.40 | +0.60 | `outputs/mrage_ablation_nc5/Reddit-S/nc/mrage_ablation/68494584fb83a88a/seed-{42,43,44}/` |
+| unshared_experts | 96.64 ± 0.09 | 92.73 ± 0.33 | +0.12 | +1.02 | `outputs/mrage_ablation_nc5/Reddit-S/nc/mrage_ablation/c8fd8cd6ac7e3d23/seed-{42,43,44}/` |
+| no_semantic_propagation | 96.52 ± 0.03 | 92.33 ± 0.31 | -0.01 | +0.62 | `outputs/mrage_ablation_nc5/Reddit-S/nc/mrage_ablation/fe92f62035f46677/seed-{42,43,44}/` |
+| no_topological_collaboration | 96.36 ± 0.13 | 92.14 ± 0.43 | -0.17 | +0.43 | `outputs/mrage_ablation_nc5/Reddit-S/nc/mrage_ablation/38026ec2f8996b5d/seed-{42,43,44}/` |
+| no_semantic_refinement | 96.55 ± 0.13 | 92.22 ± 0.56 | +0.02 | +0.51 | `outputs/mrage_ablation_nc5/Reddit-S/nc/mrage_ablation/cc41c38ca744162c/seed-{42,43,44}/` |
+
+### ele-fashion
+
+| Variant | Test Acc (%) | Test Macro-F1 (%) | ΔAcc vs Full (pp) | ΔF1 vs Full (pp) | 运行目录 |
+|---|---:|---:|---:|---:|---|
+| **Full (adopted ref)** | 87.63 ± 0.05 | 75.20 ± 0.34 | — | — | `outputs/nc5_test_exploration_20261031/fashion_gate64/ele-fashion/nc/mrage/91edd92176df744a/seed-{42,43,44}/` |
+| single_filter | 87.82 ± 0.04 | 76.09 ± 0.60 | +0.18 | +0.89 | `outputs/mrage_ablation_nc5/ele-fashion/nc/mrage_ablation/5860bb815b9d9cef/seed-{42,43,44}/` |
+| unshared_experts | 87.49 ± 0.13 | 75.15 ± 0.47 | -0.15 | -0.05 | `outputs/mrage_ablation_nc5/ele-fashion/nc/mrage_ablation/6b0152e5b92aeabf/seed-{42,43,44}/` |
+| no_semantic_propagation | 87.41 ± 0.12 | 74.80 ± 0.72 | -0.23 | -0.40 | `outputs/mrage_ablation_nc5/ele-fashion/nc/mrage_ablation/aa615c01f567391b/seed-{42,43,44}/` |
+| no_topological_collaboration | 87.60 ± 0.14 | 75.71 ± 0.38 | -0.04 | +0.51 | `outputs/mrage_ablation_nc5/ele-fashion/nc/mrage_ablation/04c953ab1eb9ab41/seed-{42,43,44}/` |
+| no_semantic_refinement | 87.51 ± 0.04 | 75.43 ± 0.38 | -0.13 | +0.23 | `outputs/mrage_ablation_nc5/ele-fashion/nc/mrage_ablation/d6aab6358f98c8c6/seed-{42,43,44}/` |
+
+### 附录 A 备注
+
+- **完整性**：`outputs/mrage_ablation_nc5` 下 75/75 个 seed-run 均为 `final_test_complete`，每个 Test 评估次数为 1；15/15 个 dataset×variant 单元均含三个种子。协议为 `unified_full_graph_nc_v1`，设备 `cuda:1`，源码 commit `faacbee`。
+- **协议**：按 best Validation Accuracy 选 checkpoint；MAGB split seed 42，ele-fashion 官方 split。变体继承各数据集 adopted Full 配置，不做变体专属调参。
+- **ele-fashion 的 11 类口径**：本表 Macro-F1 已按 `F1_11 = F1_12 × 12/11` 换算。12 类 raw 值分别为：Full 68.93 ± 0.31，single_filter 69.75 ± 0.55，unshared_experts 68.89 ± 0.43，no_semantic_propagation 68.56 ± 0.66，no_topological_collaboration 69.40 ± 0.35，no_semantic_refinement 69.15 ± 0.35。Accuracy 不受口径影响。
+- **读数提示**：`single_filter` 在 Movies/Grocery 掉 1.2–1.3pp Acc，在 Toys/Reddit-S 掉约 0.4–0.8pp，在 ele-fashion 反而 +0.18pp；`unshared_experts` 多数接近 Full（Toys/Reddit-S 略正，Movies -0.87pp）；`no_semantic_propagation`、`no_semantic_refinement`、`no_topological_collaboration` 的 Acc 差异多在 0–0.6pp，但 Grocery 的 `no_topological_collaboration` F1 掉 1.42pp。整体与 Table 4 一致：physical graph 是主贡献，组件级开关的独立效应较小且数据集依赖。
+- **Full reference 目录**：与 Table 1、Table 4 的 MRAGE adopted 行相同。
+
+## 附录 B. Sports LP 消融（补充实验）
+
+`sports-copurchase` 上的 Full MRAGE 与五个消融变体，训练种子 42/43/44。全部为 sampled LP 协议（官方固定 split、`[5,5,5]` fanout、best Validation MRR 选 checkpoint、Final Test 单次）；**不属于 Table 2 的外部 baseline 主表**。
+
+| Variant | Test MRR (%) | H@1 (%) | H@3 (%) | H@10 (%) | ΔMRR vs Full (pp) | 运行目录 |
+|---|---:|---:|---:|---:|---:|---|
+| **Full MRAGE** | 37.34 ± 0.17 | 21.25 ± 0.19 | 42.78 ± 0.42 | 73.76 ± 0.24 | — | `outputs/lp_mrage_baselines_20261101/sports-copurchase/lp/mrage/d96c7a8791fad593/seed-{42,43,44}/` |
+| no_cross_modal_collaboration | 36.96 ± 0.23 | 20.85 ± 0.16 | 42.56 ± 0.36 | 73.28 ± 0.47 | -0.38 | `outputs/mrage_sports_lp_ablation/sports-copurchase/lp/mrage_lp_ablation/b1dcbe6ab9f36eb3/seed-{42,43,44}/` |
+| single_filter | 36.73 ± 0.32 | 20.64 ± 0.33 | 42.27 ± 0.44 | 72.82 ± 0.27 | -0.61 | `outputs/mrage_sports_lp_ablation/sports-copurchase/lp/mrage_lp_ablation/4475c61fa0deb972/seed-{42,43,44}/` |
+| physical_only | 36.41 ± 0.13 | 20.47 ± 0.12 | 41.70 ± 0.13 | 72.44 ± 0.18 | -0.93 | `outputs/mrage_sports_lp_ablation/sports-copurchase/lp/mrage_lp_ablation/2f991aad22f4dd3e/seed-{42,43,44}/` |
+| semantic_only | 30.83 ± 0.20 | 16.42 ± 0.13 | 33.79 ± 0.35 | 63.87 ± 0.42 | -6.51 | `outputs/mrage_sports_lp_ablation/sports-copurchase/lp/mrage_lp_ablation/13969654cd0d26da/seed-{42,43,44}/` |
+| feature_only | 30.12 ± 0.11 | 15.93 ± 0.12 | 32.84 ± 0.04 | 62.71 ± 0.14 | -7.22 | `outputs/mrage_sports_lp_ablation/sports-copurchase/lp/mrage_lp_ablation/1f239098a4ff202d/seed-{42,43,44}/` |
+
+### 附录 B 备注
+
+- **完整性**：`outputs/mrage_sports_lp_ablation` 下 15/15 个 seed-run 均为 `final_test_complete`，每个 Test 评估次数为 1。`no_cross_modal_collaboration` 的 seed42 曾在训练 epoch 82 被 `SIGKILL`，无 checkpoint；已从头补跑并完成。
+- **协议**：`unified_sampled_lp_v1`；官方固定 `lp-edge-split.pt`；`LinkNeighborLoader` fanout `[5,5,5]`；按 best Validation MRR 选 checkpoint；Final Test 只评估一次。Full 行与 Table 2 的 sports MRAGE 行相同。
+- **读数提示**：Full > `no_cross_modal_collaboration` ≈ `single_filter` > `physical_only` >> `semantic_only` ≈ `feature_only`。physical graph 是主要贡献（去掉后 MRR 掉约 7.22pp）；cross-modal collaboration 与共享 expert bank 有稳定但较小的正贡献（约 0.4–0.6pp）；Semantic-only 明显不足。方向与 Table 4 / 附录 A 的 NC 结论一致。
+
+## 仍未纳入本文件的相关实验
+
+- **LP baselines**：10 个 LP-capable baselines（gcn、sage、mmgcn、mgat、dip、dgf、dmgc、rolemag、lgmrec、graphmore）× sports/cloth × 3 seeds = 60 个 run，尚未启动。计划目录为 `outputs/lp_mrage_baselines_20261101/<dataset>/lp/<model>/<config-hash>/seed-{42,43,44}/`。
+- **MLP LP**：官方 `run_lp_baseline_benchmark.py` 将 MLP 与 NTSFormer 排除在 LP 矩阵外；若要纳入 Table 2，需要单独补跑。
+- **Figure 3 机制分析**：属于独立的冻结 Validation 诊断，不在本文件范围；产物在 `/hdd1/DataInHere/YHF/mrage-figure3/experiments/mrage_figure3_mechanism/`。
 
 ## 数据来源与复现入口
 
@@ -237,9 +324,12 @@
 | Table 1 MRAGE adopted 清单 | `experiments/nc5_test_exploration_20261031/adopted_selection.json`、`adopted_results_percent.csv`、`ADOPTED_RESULTS.md` |
 | 正式 validation-only NC benchmark（另一批） | `outputs/mrage_nc_benchmark_20261031/summary/nc_three_seed_report.md` |
 | Table 2 MRAGE 指标 | `outputs/lp_mrage_baselines_20261101/{sports-copurchase,cloth-copurchase}/lp/mrage/*/seed-*/final_test_metrics.json` |
+| 附录 A 组件消融聚合值 | `outputs/mrage_ablation_nc5/summary/nc5_ablation_summary.csv` |
+| 附录 A 组件消融逐 seed 值与 run_dir | `outputs/mrage_ablation_nc5/summary/ablation_seed_metrics.csv` |
+| 附录 A 完整性审计 | `outputs/mrage_ablation_nc5/summary/integrity_audit.json` |
+| 附录 B Sports LP 消融 | `outputs/mrage_sports_lp_ablation/sports-copurchase/lp/mrage_lp_ablation/*/seed-*/final_test_metrics.json` |
 | Table 4 聚合值 | `outputs/mrage_capability_nc5/summary/capability_summary.csv` |
 | Table 4 逐 seed 值与 run_dir | `outputs/mrage_capability_nc5/summary/capability_seed_metrics.csv` |
-| 组件消融（本文件未包含） | `outputs/mrage_ablation_nc5/summary/nc5_ablation_summary.md` |
 
 ```bash
 # NC baseline 主表（5 数据集 × 12 baselines，seed 42/43/44）
@@ -257,4 +347,4 @@ python scripts/run_lp_baseline_benchmark.py --device cuda:1 --resume
 
 ---
 
-*生成时间：2026-11-04。表中数值按项目现有 completed 运行汇总；未完成 run 未参与任何均值。*
+*初版生成：2026-11-04；最近更新：2026-12-10（补齐 cloth LP 三种子、Sports LP 消融与 NC 组件消融附录）。表中数值按项目现有 completed 运行汇总；未完成 run 未参与任何均值。*
