@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import shutil
 import statistics
 from pathlib import Path
 
@@ -95,7 +96,7 @@ def row_for(root: Path, dataset: str, variant: str, seed: int):
         "split_hash": split_hash,
         "semantic_cache_identity": checkpoint_meta.get("semantic_graph_identity_fingerprint"),
         "model_parameters": metadata.get("model_parameters"),
-        "head_parameters": metadata.get("head_parameters"),
+        "head_parameters": metadata.get("head_parameters") or checkpoint_meta.get("classifier_parameters") or checkpoint_meta.get("head_parameters"),
         "effective_learning_rate": metadata.get("effective_learning_rate"),
         "effective_weight_decay": metadata.get("effective_weight_decay"),
         "device": metadata.get("device"),
@@ -228,6 +229,19 @@ def main() -> int:
 
     progress = read_json(output / "progress.json")
     statuses = progress.get("counts", {})
+    failed_attempts = []
+    archive_root = output / "_failed_attempts"
+    if archive_root.is_dir():
+        for status_path in sorted(archive_root.rglob("status.json")):
+            status = read_json(status_path)
+            log_path = status_path.parent / "train.log"
+            log_lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines() if log_path.is_file() else []
+            oom_line = next((line.strip() for line in log_lines if "torch.OutOfMemoryError" in line), None)
+            failed_attempts.append({
+                "path": status_path.parent.relative_to(output).as_posix(),
+                "error": status.get("error", "unknown"),
+                "oom": oom_line,
+            })
     lines = [
         "# MRAGE Table 4 NC experiment report",
         "",
@@ -264,6 +278,38 @@ def main() -> int:
     source_commits = sorted({row["source_commit"] for row in per_seed if row.get("source_commit")})
     if source_commits:
         lines.insert(5, "- Training source commit(s): " + ", ".join(f"`{value}`" for value in source_commits) + ".")
+    run_devices = sorted({row["device"] for row in per_seed if row.get("device")})
+    if run_devices:
+        lines.insert(6, f"- Devices recorded across completed runs: `{', '.join(run_devices)}`; Final Test ran on GPU 0.")
+    if failed_attempts:
+        lines.extend(("", "## Failed attempts and recovery", ""))
+        lines.append(f"{len(failed_attempts)} initial Validation attempt(s) failed and were archived before retry. Their corresponding seeds were retrained on GPU 0 using unchanged configs and seeds.")
+        for attempt in failed_attempts:
+            detail = f"; CUDA error: `{attempt['oom']}`" if attempt["oom"] else ""
+            lines.append(f"- `{attempt['path']}`: {attempt['error']}{detail}")
+    lines.extend((
+        "",
+        "## Test metrics",
+        "",
+        "| Dataset | Variant | Test Accuracy | Test Macro-F1 |",
+        "|---|---|---:|---:|",
+    ))
+    for item in summary:
+        acc = "—" if item["completed_seed_count"] == 0 else f"{item['accuracy_mean_pct']:.2f} ± {item['accuracy_sample_std_pct']:.2f} (n={item['completed_seed_count']})"
+        f1 = "—" if item["completed_seed_count"] == 0 else f"{item['macro_f1_mean_pct']:.2f} ± {item['macro_f1_sample_std_pct']:.2f} (n={item['completed_seed_count']})"
+        lines.append(f"| {item['dataset']} | {item['variant']} | {acc} | {f1} |")
+    lines.extend((
+        "",
+        "## Split and semantic-cache identities",
+        "",
+        "| Dataset | NC split SHA256 | Semantic graph identity |",
+        "|---|---|---|",
+    ))
+    for dataset in DATASETS:
+        representative = next((row for row in per_seed if row["dataset"] == dataset and row["variant"] == VARIANTS[0] and row["training_seed"] == 42), None)
+        split_hash = representative.get("split_hash") if representative else None
+        cache_identity = representative.get("semantic_cache_identity") if representative else None
+        lines.append(f"| {dataset} | `{split_hash or 'missing'}` | `{cache_identity or 'missing'}` |")
     lines.extend((
         "",
         "## Difference from the validation-only Full reference",
@@ -290,7 +336,22 @@ def main() -> int:
             acc_text = "—" if acc_delta is None else f"{acc_delta:+.2f}"
             f1_text = "—" if f1_delta is None else f"{f1_delta:+.2f}"
             lines.append(f"| {dataset} | {variant} | {acc_text} | {f1_text} |")
+    lines.extend((
+        "",
+        "## Archived review files",
+        "",
+        "Small reports and CSVs are also copied into `experiments/mrage_table4_nc4_final/results/` for version control. Large checkpoints, semantic caches, and training logs remain under the output root.",
+    ))
     (output / "experiment_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    archive_root = ROOT / "experiments/mrage_table4_nc4_final/results"
+    archive_root.mkdir(parents=True, exist_ok=True)
+    for filename in (
+        "results_per_seed.csv", "nc5_ablation_summary.csv", "Table4_Grocery_RedditS.md",
+        "Table4_NC5_Expanded.md", "experiment_report.md", "progress.md",
+    ):
+        source = output / filename
+        if source.is_file():
+            shutil.copy2(source, archive_root / filename)
     return 0
 
 

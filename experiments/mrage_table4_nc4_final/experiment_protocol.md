@@ -30,6 +30,8 @@ All four target configurations use the fixed MAGB NC split (`dataset_split_seed=
 
 The launcher runs Validation first for the complete matrix. Only after all requested runs have a Validation-selected checkpoint may the Final Test phase run. The Test phase checks the checkpoint hash and records one Test evaluation. Resume skips complete units; failed validation attempts remain failed unless explicitly archived with `--retry-failed` before a fresh training attempt.
 
+Final per-seed CSV, aggregate CSV, paper tables, progress snapshot, and report are archived under `results/`. Checkpoints, semantic caches, and full training logs stay under `outputs/mrage_table4_nc4_final/`.
+
 Task training loss is the NC task loss from the resolved Full config: main classification cross-entropy, the configured model auxiliary loss (MRAGE routing balance), and the configured unimodal cross-entropy weight. Checkpoints are selected by Validation Accuracy. The primary displayed metric remains Accuracy; Macro-F1 uses the resolved Full config's label set.
 
 Aggregate standard deviations use the sample standard deviation (`ddof=1`). All summary metrics are percentages; `results_per_seed.csv` stores raw metric fractions in `[0,1]`. Failed, incomplete, or untested seeds remain explicit and are not imputed.
