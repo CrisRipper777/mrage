@@ -1,0 +1,59 @@
+{
+  "purpose": "Per-dataset Full MRAGE resolved settings used as the base for Table 4 NC ablations.",
+  "source_benchmark": "outputs/mrage_nc_benchmark_20261031",
+  "datasets": {
+    "Movies": {
+      "source_resolved_config": "outputs/mrage_nc_benchmark_20261031/Movies/nc/mrage/684fffc151499df5/seed-42/config_resolved.yaml",
+      "source_sha256": "1ee391113f4cc30f4dd6b406a4ef059fb37e57f935b65412f73ee4cde76a835a",
+      "full_validation_report": "outputs/mrage_nc_benchmark_20261031/summary/nc_three_seed_report.md",
+      "extracted_config": "experiments/mrage_table4_nc4_final/full_configs/Movies.yaml",
+      "extracted_config_sha256": "257b9926c5c3bcd9861d1babb95e8db8c71bb60d73f7031d76e0e08167c8cbe1",
+      "source_seed": 42,
+      "selection_protocol": "validation-only Full benchmark; Test not used for config selection"
+    },
+    "Toys": {
+      "source_resolved_config": "outputs/mrage_nc_benchmark_20261031/Toys/nc/mrage/8a883402bdb6a07e/seed-42/config_resolved.yaml",
+      "source_sha256": "5c7c7fb7b2515ce130726ac5fea77c26f81052710ad25b70c5e56700d86f4167",
+      "full_validation_report": "outputs/mrage_nc_benchmark_20261031/summary/nc_three_seed_report.md",
+      "extracted_config": "experiments/mrage_table4_nc4_final/full_configs/Toys.yaml",
+      "extracted_config_sha256": "4da3377fa18d28800e81506e8fc0f46512eed54c05bfd23dffb6f3a4cb9b28be",
+      "source_seed": 42,
+      "selection_protocol": "validation-only Full benchmark; Test not used for config selection"
+    },
+    "Grocery": {
+      "source_resolved_config": "outputs/mrage_nc_benchmark_20261031/Grocery/nc/mrage/a1f872eff7a7c1a9/seed-42/config_resolved.yaml",
+      "source_sha256": "f24ef5d6a9b7ad2027d4fc62a015cb8255a5e787b78005392b685039cbd3c41f",
+      "full_validation_report": "outputs/mrage_nc_benchmark_20261031/summary/nc_three_seed_report.md",
+      "extracted_config": "experiments/mrage_table4_nc4_final/full_configs/Grocery.yaml",
+      "extracted_config_sha256": "be3fcf7c5ba3a8c73e65c74acfbbbc57668e7ced48524b0031485ff3cfeebd12",
+      "source_seed": 42,
+      "selection_protocol": "validation-only Full benchmark; Test not used for config selection"
+    },
+    "Reddit-S": {
+      "source_resolved_config": "outputs/mrage_nc_benchmark_20261031/Reddit-S/nc/mrage/e1be551ab381144c/seed-42/config_resolved.yaml",
+      "source_sha256": "852de31563525f80dae2d2678f00d58dcf2c8c137438f7ae8008da4dad82b7d7",
+      "full_validation_report": "outputs/mrage_nc_benchmark_20261031/summary/nc_three_seed_report.md",
+      "extracted_config": "experiments/mrage_table4_nc4_final/full_configs/Reddit-S.yaml",
+      "extracted_config_sha256": "f33f4e2de6d230ca3bd331bce44d8b2e8b37a09806a97aea8c8fbeb0a74eba03",
+      "source_seed": 42,
+      "selection_protocol": "validation-only Full benchmark; Test not used for config selection"
+    }
+  },
+  "runtime_fields_removed": [
+    "checkpoint_path",
+    "evaluate_test",
+    "final_test_metrics_path",
+    "paper_run_status_path",
+    "phase",
+    "run_metrics_path",
+    "save_ckpt_path",
+    "validation_metrics_path"
+  ],
+  "overrides_applied_by_runner": [
+    "model.name=mrage_ablation",
+    "model.ablation_variant=<variant>",
+    "seed=42|43|44",
+    "dataset_split_seed=42",
+    "device=<selected GPU>"
+  ]
+}

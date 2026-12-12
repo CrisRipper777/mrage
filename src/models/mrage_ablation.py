@@ -57,6 +57,7 @@ class Model(MRAGEModel):
     ABLATION_VARIANTS = (
         "single_filter",
         "unshared_experts",
+        "context_global_routing",
         "no_semantic_propagation",
         "no_topological_collaboration",
         "no_semantic_refinement",
@@ -169,6 +170,34 @@ class Model(MRAGEModel):
         first = basis[1] if len(basis) > 1 else basis[0]
         logits = self.router(current, first, cross_context, modality_id, relation_id)
         return self._route(outputs, logits, support, self.top_k, self.num_experts)
+
+    def _routing_logits(self, logits: torch.Tensor, support: torch.Tensor) -> torch.Tensor:
+        if self.ablation_variant != "context_global_routing":
+            return super()._routing_logits(logits, support)
+        # Each invocation is one independent routing context. Keep the
+        # support-weighted reduction in FP32 and differentiable, then broadcast
+        # the same context logits to every row before Top-2 and balance loss.
+        weights = support.to(torch.float32).unsqueeze(-1)
+        denominator = weights.sum().clamp_min(1.0)
+        mean_logits = (logits.float() * weights).sum(dim=0, keepdim=True) / denominator
+        return mean_logits.expand(logits.size(0), -1)
+
+    def _collaborative_stage(
+        self, x, h, bases, physical_edges, physical_weight, physical_support,
+        private, private_strengths, responses, paired_rng_states,
+    ):
+        if self.ablation_variant != "no_topological_collaboration":
+            return super()._collaborative_stage(
+                x, h, bases, physical_edges, physical_weight, physical_support,
+                private, private_strengths, responses, paired_rng_states,
+            )
+        # Clean No Early: bypass Early aggregation and both C5/C6 calls. The
+        # unchanged Private tensors flow directly into Late refinement; retain
+        # two zero balance slots so the six-call Full loss denominator remains.
+        return (
+            {modality: private[modality] for modality in ("text", "visual")},
+            [private[modality].sum() * 0.0 for modality in ("text", "visual")],
+        )
 
     def _unshared_filter_impl(
         self,

@@ -451,6 +451,7 @@ class Model(nn.Module):
             outputs, filtered, coefficients, residual = self.filter_bank(basis, support, max_order)
             first = basis[1] if len(basis) > 1 else basis[0]
             logits = self.router(current, first, cross_context, modality_id, relation_id)
+            logits = self._routing_logits(logits, support)
             dense = torch.softmax(logits.float(), dim=-1)
             top_logits, top_ids = torch.topk(logits, self.top_k, dim=-1)
             top_weights = torch.softmax(top_logits.float(), dim=-1).to(outputs.dtype)
@@ -475,6 +476,10 @@ class Model(nn.Module):
 
         args = (*basis, support, current, cross_context)
         return checkpoint(compute, *args, use_reentrant=False, preserve_rng_state=True)
+
+    def _routing_logits(self, logits: torch.Tensor, support: torch.Tensor) -> torch.Tensor:
+        """Hook for routing variants; the formal model keeps per-node logits."""
+        return logits
 
     def _m_filter_impl(
         self, basis: list[torch.Tensor], support: torch.Tensor, current: torch.Tensor,
@@ -519,6 +524,7 @@ class Model(nn.Module):
             outputs.append(value)
 
         logits = self.router.net[3](self.router.net[2](router_hidden))
+        logits = self._routing_logits(logits, support)
         dense = torch.softmax(logits.float(), dim=-1)
         top_logits, top_ids = torch.topk(logits, self.top_k, dim=-1)
         top_weights = torch.softmax(top_logits.float(), dim=-1)
@@ -537,6 +543,51 @@ class Model(nn.Module):
         else:
             balance = dense.sum() * 0.0
         return response, balance
+
+    def _collaborative_stage(
+        self,
+        x: torch.Tensor,
+        h: dict[str, torch.Tensor],
+        bases: dict[str, dict[str, list[torch.Tensor]]],
+        physical_edges: torch.Tensor,
+        physical_weight: torch.Tensor,
+        physical_support: torch.Tensor,
+        private: dict[str, torch.Tensor],
+        private_strengths: dict[str, torch.Tensor],
+        responses: dict[str, dict[str, torch.Tensor]],
+        paired_rng_states: dict[str, tuple[torch.Tensor, torch.Tensor | None]],
+    ) -> tuple[dict[str, torch.Tensor], list[torch.Tensor]]:
+        """Run Early Cross-modal aggregation and C5/C6 collaboratively routed filters."""
+        collaborative: dict[str, torch.Tensor] = {}
+        balances: list[torch.Tensor] = []
+        for modality_id, modality in enumerate(_MODALITIES):
+            other = "visual" if modality == "text" else "text"
+            projection_name = "visual_to_text" if modality == "text" else "text_to_visual"
+            cross_context = self._early_cross(
+                h[other], self.cross_projections[projection_name], physical_edges,
+                physical_weight, physical_support, bases[modality]["physical"][1],
+            )
+            collaborative_basis = list(bases[modality]["physical"])
+            collaborative_basis[1] = (
+                collaborative_basis[1] + self.beta[modality_id] * cross_context
+            ) * physical_support.to(h[modality].dtype).unsqueeze(-1)
+            with replay_rng_state(paired_rng_states[modality], x.device):
+                collaborative_response, balance = self._filter(
+                    collaborative_basis, physical_support, h[modality], 0,
+                    modality_id, cross_context,
+                )
+            collaborative_response = self._zero_context_fallback(
+                responses[modality]["physical"], collaborative_response, cross_context
+            )
+            collab_physical_delta = self.rho[modality_id] * collaborative_response
+            collab_semantic_delta = self.gamma[modality_id] * responses[modality]["semantic"]
+            collab_strengths = self.joint_view(h[modality], collab_physical_delta, collab_semantic_delta)
+            collaborative[modality] = private[modality] + self.rho[modality_id] * (
+                collab_strengths[:, 0:1] * collaborative_response
+                - private_strengths[modality][:, 0:1] * responses[modality]["physical"]
+            )
+            balances.append(balance)
+        return collaborative, balances
 
     @staticmethod
     def _zero_context_fallback(private_response: torch.Tensor, collaborative_response: torch.Tensor,
@@ -722,34 +773,11 @@ class Model(nn.Module):
                 + strengths[:, 1:2] * semantic_delta
             )
 
-        collaborative: dict[str, torch.Tensor] = {}
-        for modality_id, modality in enumerate(_MODALITIES):
-            other = "visual" if modality == "text" else "text"
-            projection_name = "visual_to_text" if modality == "text" else "text_to_visual"
-            cross_context = self._early_cross(
-                h[other], self.cross_projections[projection_name], physical_edges,
-                physical_weight, physical_support, bases[modality]["physical"][1],
-            )
-            collaborative_basis = list(bases[modality]["physical"])
-            collaborative_basis[1] = (
-                collaborative_basis[1] + self.beta[modality_id] * cross_context
-            ) * physical_support.to(h[modality].dtype).unsqueeze(-1)
-            with replay_rng_state(paired_rng_states[modality], x.device):
-                collaborative_response, balance = self._filter(
-                    collaborative_basis, physical_support, h[modality], 0,
-                    modality_id, cross_context,
-                )
-            collaborative_response = self._zero_context_fallback(
-                responses[modality]["physical"], collaborative_response, cross_context
-            )
-            collab_physical_delta = self.rho[modality_id] * collaborative_response
-            collab_semantic_delta = self.gamma[modality_id] * responses[modality]["semantic"]
-            collab_strengths = self.joint_view(h[modality], collab_physical_delta, collab_semantic_delta)
-            collaborative[modality] = private[modality] + self.rho[modality_id] * (
-                collab_strengths[:, 0:1] * collaborative_response
-                - private_strengths[modality][:, 0:1] * responses[modality]["physical"]
-            )
-            balances.append(balance)
+        collaborative, collaborative_balances = self._collaborative_stage(
+            x, h, bases, physical_edges, physical_weight, physical_support,
+            private, private_strengths, responses, paired_rng_states,
+        )
+        balances.extend(collaborative_balances)
 
         final: dict[str, torch.Tensor] = {}
         for target_id, target in enumerate(_MODALITIES):

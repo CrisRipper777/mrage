@@ -17,6 +17,7 @@ from src.models.mrage_ablation import Model as AblationModel
 VARIANTS = (
     "single_filter",
     "unshared_experts",
+    "context_global_routing",
     "no_semantic_propagation",
     "no_topological_collaboration",
     "no_semantic_refinement",
@@ -259,6 +260,131 @@ def test_no_topological_collaboration_returns_zero_context_and_fallback(syntheti
     assert torch.equal(model._zero_context_fallback(private, candidate, zeros), private)
 
 
+def test_context_global_routing_mean_mask_permutation_and_gradient(synthetic_case):
+    model = _new_model("context_global_routing", synthetic_case)
+    logits = torch.tensor(
+        [[1.0, 2.0, -1.0, 0.5], [3.0, 0.0, 2.0, -2.0],
+         [-4.0, 3.0, 1.0, 2.0], [100.0, -100.0, 50.0, 0.0]],
+        dtype=torch.float64,
+        requires_grad=True,
+    )
+    support = torch.tensor([True, True, True, False])
+    routed = model._routing_logits(logits, support)
+    expected = logits[:3].float().mean(dim=0, keepdim=True).expand_as(routed)
+    assert routed.dtype == torch.float32
+    assert torch.allclose(routed, expected)
+    assert torch.equal(routed[0], routed[1])
+    assert torch.equal(routed[1], routed[2])
+
+    permutation = torch.tensor([2, 0, 3, 1])
+    permuted = model._routing_logits(logits[permutation], support[permutation])
+    assert torch.allclose(permuted, routed[permutation])
+
+    routed[support].square().sum().backward()
+    assert logits.grad is not None
+    assert torch.count_nonzero(logits.grad[3]) == 0
+    assert torch.isfinite(logits.grad[:3]).all()
+    assert torch.count_nonzero(logits.grad[:3]) > 0
+
+    one_support = torch.tensor([False, True, False, False])
+    one = model._routing_logits(logits.detach(), one_support)
+    assert torch.equal(one, logits.detach()[1:2].float().expand_as(one))
+    empty = model._routing_logits(logits.detach(), torch.zeros(4, dtype=torch.bool))
+    assert torch.equal(empty, torch.zeros_like(empty))
+
+
+def test_context_global_training_and_eval_routes_each_call(synthetic_case):
+    model = _new_model("context_global_routing", synthetic_case)
+    captured = []
+    original = model._routing_logits
+
+    def record(logits, support):
+        result = original(logits, support)
+        captured.append((logits.detach().clone(), support.detach().clone(), result.detach().clone()))
+        return result
+
+    model._routing_logits = record
+    model.eval()
+    with torch.no_grad():
+        model(synthetic_case["x"], synthetic_case["edge_index"])
+    assert len(captured) == 6
+    for _logits, support, routed in captured:
+        active = routed[support]
+        if active.size(0):
+            assert torch.equal(active, active[0:1].expand_as(active))
+
+    captured.clear()
+    model.train()
+    z, _, _, aux_loss, info = model(synthetic_case["x"], synthetic_case["edge_index"])
+    loss = z.square().mean() + aux_loss
+    for logits in info["unimodal_logits"].values():
+        loss = loss + logits.square().mean()
+    loss.backward()
+    assert len(captured) >= 6  # six independent contexts plus checkpoint recomputation
+    assert all(torch.equal(item[2], item[2][0:1].expand_as(item[2])) for item in captured[:6])
+    router_grads = [p.grad for p in model.router.parameters() if p.grad is not None]
+    assert router_grads
+    assert all(torch.isfinite(grad).all() for grad in router_grads)
+    assert any(torch.count_nonzero(grad) for grad in router_grads)
+
+
+def test_clean_no_early_skips_collaboration_but_keeps_late_gradients(monkeypatch, synthetic_case):
+    model = _new_model("no_topological_collaboration", synthetic_case)
+    stage_capture = {}
+    original_stage = model._collaborative_stage
+
+    def capture_stage(*args, **kwargs):
+        result = original_stage(*args, **kwargs)
+        private = args[6]
+        stage_capture["private"] = private
+        stage_capture["collaborative"] = result[0]
+        stage_capture["balances"] = result[1]
+        return result
+
+    monkeypatch.setattr(model, "_collaborative_stage", capture_stage)
+    early_calls = []
+    monkeypatch.setattr(model, "_early_cross", lambda *a, **k: early_calls.append(1))
+    filter_calls = []
+    filter_balances = []
+    original_filter = model._filter
+
+    def count_filter(*args, **kwargs):
+        filter_calls.append(int(args[3]))
+        result = original_filter(*args, **kwargs)
+        filter_balances.append(result[1])
+        return result
+
+    monkeypatch.setattr(model, "_filter", count_filter)
+    late_calls = []
+    original_late = model._late
+
+    def count_late(*args, **kwargs):
+        late_calls.append(args[0])
+        return original_late(*args, **kwargs)
+
+    monkeypatch.setattr(model, "_late", count_late)
+
+    model.train()
+    z, _, _, aux_loss, info = model(
+        synthetic_case["x"], synthetic_case["edge_index"]
+    )
+    assert not early_calls
+    assert filter_calls == [0, 1, 0, 1]
+    assert late_calls == ["text", "visual"]
+    assert stage_capture["collaborative"]["text"] is stage_capture["private"]["text"]
+    assert stage_capture["collaborative"]["visual"] is stage_capture["private"]["visual"]
+    assert len(stage_capture["balances"]) == 2
+    assert all(balance.item() == 0.0 for balance in stage_capture["balances"])
+    expected_balance = torch.stack(filter_balances + stage_capture["balances"]).mean()
+    assert torch.allclose(info["balance_loss"], expected_balance.detach(), atol=1.0e-7, rtol=1.0e-7)
+
+    labels = synthetic_case["labels"]
+    loss = F.cross_entropy(nn.Linear(model.out_dim, 3)(z), labels) + aux_loss
+    loss.backward()
+    late_parameters = list(model.source_selector.parameters()) + list(model.channel_gate.parameters())
+    assert any(p.grad is not None and torch.isfinite(p.grad).all() for p in late_parameters)
+
+
 def test_no_semantic_refinement_returns_collaborative_representation(synthetic_case):
     model = _new_model("no_semantic_refinement", synthetic_case)
     collaborative = torch.randn(32, model.hidden_dim)
@@ -270,14 +396,15 @@ def test_no_semantic_refinement_returns_collaborative_representation(synthetic_c
     assert torch.equal(result, collaborative)
 
 
-def test_ablation_checkpoint_save_and_reload(synthetic_case):
-    model = _new_model("single_filter", synthetic_case)
+@pytest.mark.parametrize("variant", ("single_filter", "context_global_routing"))
+def test_ablation_checkpoint_save_and_reload(variant, synthetic_case):
+    model = _new_model(variant, synthetic_case)
     model.eval()
     with torch.no_grad():
         expected = model(synthetic_case["x"], synthetic_case["edge_index"])[0]
-    checkpoint = synthetic_case["root"] / "single_filter.pt"
+    checkpoint = synthetic_case["root"] / f"{variant}.pt"
     torch.save(model.state_dict(), checkpoint)
-    restored = _new_model("single_filter", synthetic_case)
+    restored = _new_model(variant, synthetic_case)
     restored.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True))
     restored.eval()
     with torch.no_grad():
@@ -289,11 +416,12 @@ def test_internal_full_mode_matches_formal_mrage(synthetic_case):
     base = _new_model("full", synthetic_case, model_name="mrage")
     ablation = _new_model("full", synthetic_case)
     ablation.load_state_dict(copy.deepcopy(base.state_dict()))
-    base.eval()
-    ablation.eval()
-    with torch.no_grad():
-        expected = base(synthetic_case["x"], synthetic_case["edge_index"])
-        actual = ablation(synthetic_case["x"], synthetic_case["edge_index"])
+    base.train()
+    ablation.train()
+    torch.manual_seed(442)
+    expected = base(synthetic_case["x"], synthetic_case["edge_index"])
+    torch.manual_seed(442)
+    actual = ablation(synthetic_case["x"], synthetic_case["edge_index"])
     assert torch.allclose(expected[0], actual[0], atol=1.0e-6, rtol=1.0e-6)
     assert torch.allclose(expected[3], actual[3], atol=1.0e-7, rtol=1.0e-7)
     assert torch.allclose(
@@ -306,3 +434,27 @@ def test_internal_full_mode_matches_formal_mrage(synthetic_case):
             atol=1.0e-6,
             rtol=1.0e-6,
         )
+
+    classifier = nn.Linear(base.out_dim, 3)
+    classifier_copy = copy.deepcopy(classifier)
+    labels = synthetic_case["labels"]
+    loss_expected = F.cross_entropy(classifier(expected[0]), labels) + expected[3]
+    loss_actual = F.cross_entropy(classifier_copy(actual[0]), labels) + actual[3]
+    for modality in ("text", "visual"):
+        loss_expected = loss_expected + 0.3 * F.cross_entropy(
+            expected[4]["unimodal_logits"][modality], labels
+        )
+        loss_actual = loss_actual + 0.3 * F.cross_entropy(
+            actual[4]["unimodal_logits"][modality], labels
+        )
+    loss_expected.backward()
+    loss_actual.backward()
+    base_parameters = dict(base.named_parameters())
+    ablation_parameters = dict(ablation.named_parameters())
+    assert base_parameters.keys() == ablation_parameters.keys()
+    for name in base_parameters:
+        expected_grad = base_parameters[name].grad
+        actual_grad = ablation_parameters[name].grad
+        assert (expected_grad is None) == (actual_grad is None), name
+        if expected_grad is not None:
+            assert torch.allclose(expected_grad, actual_grad, atol=2.0e-6, rtol=2.0e-6), name
