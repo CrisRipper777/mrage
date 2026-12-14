@@ -1,0 +1,93 @@
+protocol_version: figure1_empirical_v1
+experiment: mrage_figure1_empirical
+
+datasets:
+  - Movies
+  - Toys
+  - Grocery
+  - Reddit-S
+  - ele-fashion
+
+training_seeds: [42, 43, 44]
+split_seed: 42
+
+paths:
+  data_root: ${oc.env:MRAGE_DATA_ROOT,/hdd1/DataInHere/YHF/data}
+  split_root: ${oc.env:MRAGE_SPLIT_ROOT,/hdd1/DataInHere/YHF/data/MAGB_split}
+  semantic_cache_root: ${oc.env:MRAGE_SEMANTIC_CACHE_ROOT,/hdd1/DataInHere/YHF/mrage/artifacts/semantic_graphs}
+
+semantic_graph:
+  mode: existing
+  knn_k: 8
+  faiss_seed: 2026
+  faiss_threads: 8
+  validate: true
+
+propagation:
+  max_order: 3
+  chunk_size: 32768
+  contexts:
+    - {context: T-P, modality: text, relation: physical, operator_key: physical}
+    - {context: T-S, modality: text, relation: semantic, operator_key: text_semantic}
+    - {context: V-P, modality: visual, relation: physical, operator_key: physical}
+    - {context: V-S, modality: visual, relation: semantic, operator_key: visual_semantic}
+
+filters:
+  - {filter_id: F1, filter_name: Self, coefficients: [1.0, 0.0, 0.0, 0.0]}
+  - {filter_id: F2, filter_name: Smooth, coefficients: [0.5, 0.5, 0.0, 0.0]}
+  - {filter_id: F3, filter_name: Difference, coefficients: [0.5, -0.5, 0.0, 0.0]}
+  - {filter_id: F4, filter_name: Multi-hop, coefficients: [0.0, 0.3333333333333333, 0.3333333333333333, 0.3333333333333333]}
+
+normalization:
+  b0: node-wise_layer_norm_no_affine
+  layer_norm_eps: 1.0e-5
+  filtered_feature_standardization: feature_wise_zscore_train_nodes_only
+  standardization_eps: 1.0e-6
+  standardization_dtype: float32
+  zero_aux_block_preserved_exactly_zero: true
+
+probe:
+  model: single_layer_linear
+  optimizer: adamw
+  lr: 0.01
+  weight_decay: 0.0001
+  epochs: 2000
+  full_batch: true
+  loss: cross_entropy
+  dropout: 0.0
+  label_smoothing: 0.0
+  checkpoint_selection: final_epoch
+  evaluation: validation_only
+  test_evaluation: disabled
+  init_policy: seeded_cpu_linear_init_shared_across_same_shape_candidates
+
+cross_modal:
+  target_response: smooth_physical
+  targets: [text, visual]
+  settings: [intra, same_node, neighborhood]
+
+evaluation:
+  experiment_a_scopes: [all_validation, common_supported_validation]
+  experiment_b_scopes: [all_validation, physical_supported_validation]
+  primary_scope_a: common_supported_validation
+  primary_scope_b: physical_supported_validation
+  macro_f1_zero_division: 0
+  macro_f1_label_set: dataset_cfg_nc_macro_f1_labels_if_present_else_all_classes
+  std_ddof: 1
+  pooling: equal_weight_across_datasets_after_seed_mean
+  test_evaluation_count_expected: 0
+
+pilot_configuration_changes:
+  - parameter: probe.epochs
+    original: 200
+    final: 2000
+    reason: >-
+      Grocery seed42 pilot showed clear underfitting at 200 epochs (training
+      loss and accuracy were still changing rapidly; e.g. T-P Smooth train
+      accuracy 94.9% at 200 epochs vs 99.8% at 1600 epochs, V-S Smooth train
+      accuracy 87.6% at 200 vs 95.4% at 1600). The unified epoch count was
+      raised based only on training convergence and numerical stability, not
+      on validation performance ranking. Learning rate stayed 0.01; higher
+      learning rates (0.02/0.05/0.1) did not improve convergence and
+      0.05/0.1 destabilized the Difference probe. The affected Grocery
+      seed42 pilot was archived and rerun after the change.
