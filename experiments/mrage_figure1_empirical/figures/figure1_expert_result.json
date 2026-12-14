@@ -1,0 +1,44 @@
+{
+  "contract_version": "1.0",
+  "expert_skill": "sci-skills-scientific-figures",
+  "project_id": null,
+  "paper_family": null,
+  "stage_id": null,
+  "task_id": null,
+  "task_status": "COMPLETE",
+  "inputs_reviewed": [
+    "User MRAGE Figure 1 plotting brief and visual reference",
+    "Commit 22dbf5006e25711a9d55e59dcf3532ca6a85a476: seven CSV files, experiment manifest, experiment README"
+  ],
+  "outputs": [
+    "scripts/plot_mrage_figure1.py",
+    "scripts/qa_mrage_figure1.py",
+    "figure1.pdf / figure1.svg / figure1.png",
+    "figure1a.pdf / figure1a.png / figure1b.pdf / figure1b.png / figure1c.pdf / figure1c.png",
+    "README.md / figure1_caption.md / validation_report.json / export_qa_report.json / visual_qa.md",
+    "execution_log.txt / export_qa_log.txt / qa/"
+  ],
+  "evidence_status": [
+    {"status": "VERIFIED_USER_MATERIAL", "claim": "Figure purpose, display dataset selection, metric definitions, and style requirements are specified by the author."},
+    {"status": "VERIFIED_SOURCE", "claim": "Source files match Git blob hashes at the specified experiment commit and CSV SHA256 values in the manifest."},
+    {"status": "EXECUTED_LOCAL", "claim": "48 heatmap cells, 12 dumbbells, 12 gain bars and 6 zero references validated against three seed records; Python rendering and PDF/PNG/SVG audits completed."}
+  ],
+  "assumptions": [
+    "The provided reference is used for typography and visual grammar only.",
+    "This bounded direct task does not diagnose or advance the full paper's research stage."
+  ],
+  "author_input_needed": ["Review the rendered figure before manuscript insertion."],
+  "manual_actions": [],
+  "quality_checks": [
+    "validation_report.json: PASS",
+    "export_qa_report.json: PASS",
+    "visual_qa.md: direct visual review PASS",
+    "Required data remain unchanged; no training or model editing",
+    "Duplicate keys, missing seeds, nonfinite metrics, incorrect paired SD and missing combinations correctly rejected"
+  ],
+  "conflicts": [],
+  "conflict_resolution_status": "NOT_REQUIRED",
+  "merge_permission": "orchestrator_only",
+  "recommended_next_action": "Author review of Figure 1 for manuscript insertion.",
+  "stage_acceptance_recommendation": "NOT_ASSESSED"
+}
