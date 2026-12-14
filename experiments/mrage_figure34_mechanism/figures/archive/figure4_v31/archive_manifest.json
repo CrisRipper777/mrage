@@ -1,0 +1,31 @@
+{
+  "version": "Figure 4 V3.1",
+  "commit": "7d137fffca594973cf5c72d91ad57395db02d067",
+  "sha256": {
+    "plot_figure34.py": "6cac72e10b2e8123e20d9680a3a6b016fb62c71fa7a296cade7d35500f83ae51",
+    "plot_figure4_v3.py": "bff845d85628b618b5e045d965c11587ac356f066ea03cc4cec6215332165cf3",
+    "plot_figure4_v31.py": "7a95e895e0a5f007ba6eef0cb835282b73b3a69da44a6bece9783414e7be4ccc",
+    "qa_figure4_v31.py": "be08c4a935a50d42b5f2ab1b0f042797742e75eedc9f5828b949052ec6f3c1f8",
+    "captions.md": "cd4d325b0d2aad3e5b96be7e3b83f31fbe1be3eed2d329e682f8e2760136bc28",
+    "plotting_report.md": "437170ad8ec0449fb6f5220628fc34757917c4504447d20059f7ac3b9d9a4910",
+    "figure4.pdf": "0c999fdcb9053c328670e5f76256c5baf11e8164a138fb92bc3a44443c040d0e",
+    "figure4.svg": "34805cc0c6693c507e8f17bab0c616ea986b58d25d5f37a03b0c1d823d8439da",
+    "figure4.png": "6d6668cedced0ec14b5e87951f01bd985b4b4fc87808c9dc38b5149f4a0a997d",
+    "figure4_v31_data_validation.json": "447701ea9919a23d9c5b1d2296d3f3b7a746dd4152bbcbb645ef4bca26f32f07",
+    "figure4_v31_default_entry_log.txt": "1ebf0658eb3c14b7a6b07e58fd0628c3091acbcd3872debfe449b07dd6f3ff1a",
+    "figure4_v31_execution_log.txt": "782d9322e5456deab80935593ad68aa75f39ea8429af698af4b9840bbb2fe291",
+    "figure4_v31_expert_result.json": "df3cbbf0f1b1926a293a93cb0d3d613b60e51b748d6219a5be4c6023e5782a32",
+    "figure4_v31_export_qa.json": "8e6363949dd0a0a41e3746f35a987cb6c3060ff9758c39527fffe461d8b07178",
+    "figure4_v31_historical_v2_log.txt": "d73dd12b61024e6fd7ef811a0f24daa9f5cf6bdb0f2b3a862a2b2df2674c9433",
+    "figure4_v31_historical_v3_log.txt": "ae5d369b63b357cd83b056c9bc8b1133d25f7b8d53c4410151db1a28ee6114b2",
+    "figure4_v31_protected_figure3.json": "ca83345151782cc98d6c1cfcb0e0207fb3162d4f833e924107c5435e29dbf805",
+    "figure4_v31_qa_log.txt": "8e6363949dd0a0a41e3746f35a987cb6c3060ff9758c39527fffe461d8b07178",
+    "figure4_v31_report.md": "fef8c61a2ff345788c8344519f1bf718991a72b834ac5726a7cb8e0f9f4aceb5",
+    "figure4_v31_audit/dumbbell_endpoints.csv": "a500ddf94e0016bf9f7095b289bf5042d2ec2551bdf1360a200c7662290e9c1b",
+    "figure4_v31_audit/stacked_source_widths.csv": "52969c4d6ce6a1ab3c564f3de2c622745eb2752bc568a537db739b582b2fe356",
+    "qa/figure4_pdf_preview.png": "ad1c06fb0d6d7156cf8bab4ff1004c479fcd04798d3429bbe4865241f37d394d",
+    "qa/figure4_reading_size.png": "ee27693d0f8d9c14b6683c7f69de81d2377af23b8de6a0162900607ba39e08fa",
+    "qa/figure4_grayscale.png": "51468729dfb2d7f6f7fa6e0e2754e092b2c884650679401a9a8b464f17dd86ae",
+    "qa/figure4_v3_v31_comparison.png": "301e7d13e6bfe6d11675e6b8d51e6eb1fa84004c8a96d74161e014742e05e8a1"
+  }
+}

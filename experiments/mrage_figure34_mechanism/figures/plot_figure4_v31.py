@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Current formal Figure 4 renderer (V3.1); never renders Figure 3.
+"""Historical Figure 4 V3.1 renderer; default output is isolated from formal figures.
 
 python experiments/mrage_figure34_mechanism/figures/plot_figure4_v31.py
 """
@@ -101,9 +101,11 @@ def make_figure4(s):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir",type=Path,default=ROOT)
+    parser.add_argument("--output-dir",type=Path,default=ROOT/"historical/figure4_v31_reproduction")
     args=parser.parse_args()
-    output=args.output_dir.resolve();output.mkdir(parents=True,exist_ok=True)
+    output=args.output_dir.resolve()
+    base.require(output != ROOT.resolve(),"Historical V3.1 cannot overwrite the formal figure directory")
+    output.mkdir(parents=True,exist_ok=True)
     protected=json.loads((ROOT/"figure4_v31_protected_figure3.json").read_text(encoding="utf-8"))
     for rel,sha in protected.items():base.require(base.sha256(ROOT/rel)==sha,"Figure 3 changed: "+rel)
     selected,hashes,checks,profile=previous.load_data()

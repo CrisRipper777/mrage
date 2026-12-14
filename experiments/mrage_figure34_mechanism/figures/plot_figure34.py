@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Current CLI: render Figure 4 V3.1 only; preserve the formal Figure 3.
+"""Current CLI: render Figure 4 V4 only; preserve the formal Figure 3.
 
 From the repository root:
     python experiments/mrage_figure34_mechanism/figures/plot_figure34.py
@@ -454,5 +454,5 @@ if __name__ == "__main__":
         sys.argv.remove("--historical-v2")
         main()
     else:
-        from plot_figure4_v31 import main as render_current_figure4
+        from plot_figure4_v4 import main as render_current_figure4
         render_current_figure4()

@@ -1,0 +1,156 @@
+{
+  "status": "PASS",
+  "figure_version": "Figure 4 V4",
+  "font": "Times New Roman",
+  "font_file": "C:\\Windows\\Fonts\\times.ttf",
+  "size_inches": [
+    7.1,
+    3.2
+  ],
+  "axes_count": 4,
+  "png_dpi": 600,
+  "input_sha256": {
+    "data/figure3a_plot_data.csv": "53acf06495c267acc0afcf4521f75747ac6f51be9caafa196fbc948e3509d126",
+    "data/figure3b_plot_data.csv": "4e2b9e4b7e144fb512fc1569edc29a8d04656524414aa99f955c64bc41380721",
+    "data/figure3c_plot_data.csv": "00d9c47259d2d60a25648837a86fbe1fb6351169eb494557d56e71b3a8c57d16",
+    "data/figure4a_plot_data.csv": "7e20be75ab86ab2458cbe82743ac626549a69b1e02a15f0b9b4c3963f51880c4",
+    "data/figure4b_plot_data.csv": "a0fb48a6446097f5d2f864f9f94de89cbdfedca88806d0e9a2289898dda8796d",
+    "data/late_source_per_seed.csv": "d93ac2bcf9403768945847df844fd6d3376a7ea6c385d5ab73a2a40f0e982fc6",
+    "data/expert_coefficients_per_seed.csv": "ea9c754aa738f3a806db181394818da4d6cb672d4c6a4289a40570b9fb4fc341",
+    "data/private_routing_per_seed.csv": "784250b973217ea28408dbf079c2aeb6bd1f2013546b6ae7f510116b6efd7e30",
+    "data/collaborative_routing_per_seed.csv": "18fd772862ca015530e1af51144f09707d79d8743b947cc538f750482a17137f",
+    "data/run_status.csv": "684c8bb321b95d49fb9d92be3ce5d6126ff69c51d02d5584f82333ad30b73ab5",
+    "manifest.json": "b05b72af760fa9188b8e6c86d0a8ec28dbdd092a8c24b87deb0e71448ff7c5a1",
+    "README.md": "e1212dfe5faa9f193d965a6fe20f60f4595e9e37e95796f35a074ff170e0de25",
+    "mechanism_report.md": "fb836a8be9082be58bfd781a51156728343ac3fb638a7070d870f360f4145f31",
+    "validation_report.md": "d2eb635a38f711b565ab418f8953b19f61d7664cda0947fe2974ec2693c92506"
+  },
+  "output_sha256": {
+    "figure4.pdf": "e6a4b351c32d209a394a6fcba58adf911202574ff52910e4c2e1c0e9db4c97a2",
+    "figure4.svg": "542dbfffdcd231d06b88a5f48d760edadc501244cade3f0459efe12264d16e98",
+    "figure4.png": "256c32940b9f96bbb6b53000ac5e02f45af0ce7b6699cae519068ace8a2d6e9a"
+  },
+  "checks": [
+    "10 CSV and 3 provenance file hashes agree with the accepted manifest",
+    "Grocery/Reddit-S \u00d7 seeds 42/43/44: all 6 completed units, no missing seed",
+    "3a: signed coefficients and sample SD match all 3 seeds; Semantic orders 2/3 are NA and omitted",
+    "3b: main scope only; raw full precision means sum to one (no renormalization)",
+    "3c: all 48 dataset \u00d7 seed \u00d7 context \u00d7 order records present, finite ordered quantiles; equal seed means only",
+    "4a: supplied delta mean and paired-change sample SD independently match within-seed differences, ddof=1",
+    "4b: explicit source-key mapping, each bar agrees with all 3 actual seed values; no vertical jitter or SD overlay",
+    "Both private and collaborative endpoint means/SDs independently agree with seeds 42/43/44"
+  ],
+  "profile": {
+    "3a": {
+      "rows": 64,
+      "columns": [
+        "dataset",
+        "relation",
+        "expert_id",
+        "expert_label",
+        "order",
+        "available",
+        "n_seeds",
+        "effective_alpha_mean_seed",
+        "effective_alpha_std_seed"
+      ]
+    },
+    "3b": {
+      "rows": 32,
+      "columns": [
+        "dataset",
+        "context",
+        "modality",
+        "relation",
+        "scope",
+        "expert_id",
+        "expert_label",
+        "n_seeds",
+        "n_nodes",
+        "mean_weight_mean_seed",
+        "mean_weight_std_seed"
+      ]
+    },
+    "3c": {
+      "rows": 16,
+      "columns": [
+        "dataset",
+        "context",
+        "order",
+        "q05",
+        "q25",
+        "median",
+        "q75",
+        "q95"
+      ]
+    },
+    "4a": {
+      "rows": 16,
+      "columns": [
+        "dataset",
+        "target_modality",
+        "scope",
+        "expert_id",
+        "expert_label",
+        "n_seeds",
+        "n_nodes",
+        "private_mean_weight_mean_seed",
+        "private_mean_weight_std_seed",
+        "collaborative_mean_weight_mean_seed",
+        "collaborative_mean_weight_std_seed",
+        "delta_mean_seed",
+        "delta_std_seed"
+      ]
+    },
+    "4b": {
+      "rows": 12,
+      "columns": [
+        "dataset",
+        "target_modality",
+        "scope",
+        "source",
+        "n_seeds",
+        "n_nodes",
+        "mean_weight_mean_seed",
+        "mean_weight_std_seed"
+      ]
+    },
+    "4b_seeds": {
+      "rows": 36,
+      "columns": [
+        "dataset",
+        "seed",
+        "target_modality",
+        "scope",
+        "source",
+        "n_nodes",
+        "mean_weight"
+      ]
+    },
+    "3b_max_weight_sum_error": 4.5704773299348744e-10,
+    "3c_seed_quantile_bounds": [
+      -0.2535312920808792,
+      0.4964976757764816
+    ],
+    "3c_displayed_quantile_bounds": [
+      -0.25172380606333417,
+      0.4954040726025899
+    ],
+    "4a_error_extent_pp": [
+      -38.29730901921264,
+      45.92741478091087
+    ]
+  },
+  "figure3_protected_files_unchanged": 21,
+  "plot_script_sha256": "470ce61591ae7db1fb0307aa2f5141f65e91c0a4e93641659e370f2c475a4945",
+  "expert_colors": {
+    "E1": "#BBC4CD",
+    "E2": "#477BA7",
+    "E3": "#4F9B91",
+    "E4": "#CD904D"
+  },
+  "displayed_source_bars": 4,
+  "displayed_source_segments": 12,
+  "source_seed_strips_displayed": false,
+  "reproduce": "python experiments/mrage_figure34_mechanism/figures/plot_figure4_v4.py"
+}

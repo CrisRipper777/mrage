@@ -1,0 +1,13 @@
+dataset,target,seed,source,weight_pct
+Grocery,text,Mean,same_node,29.05911155270127
+Grocery,text,Mean,semantic_neighbor,69.10822769087055
+Grocery,text,Mean,none,1.832660785651
+Grocery,visual,Mean,same_node,32.80878039834006
+Grocery,visual,Mean,semantic_neighbor,66.62333807992223
+Grocery,visual,Mean,none,0.56788147275889
+Reddit-S,text,Mean,same_node,83.18300549744781
+Reddit-S,text,Mean,semantic_neighbor,7.0500897139342795
+Reddit-S,text,Mean,none,9.7669047694824
+Reddit-S,visual,Mean,same_node,73.00624708808421
+Reddit-S,visual,Mean,semantic_neighbor,13.96032339920704
+Reddit-S,visual,Mean,none,13.03342955114064

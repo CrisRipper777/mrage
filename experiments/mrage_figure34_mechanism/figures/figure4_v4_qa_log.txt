@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "axes_count": 4,
+  "dumbbells_checked": 16,
+  "endpoints_checked": 32,
+  "source_segments_checked": 12,
+  "all_displayed_values_equal_v31": true,
+  "source_mean_bars_checked": 4,
+  "source_none_segments_checked": 4,
+  "all_3_seeds_reverified_in_means": true,
+  "source_seed_strips_displayed": false,
+  "figure3_assets_unchanged": 21,
+  "figure3_function_ast_unchanged": true,
+  "v31_archive_files_verified": 25,
+  "fonts": [
+    {
+      "name": "BIWFUN+TimesNewRomanPSMT",
+      "type": "Type0",
+      "embedded": true
+    },
+    {
+      "name": "BIWFUN+TimesNewRomanPS-BoldMT",
+      "type": "Type0",
+      "embedded": true
+    }
+  ],
+  "minimum_text_pt": 7.5,
+  "text_overlap_count": 0,
+  "text_within_page": true,
+  "png_pixels": [
+    4260,
+    1920
+  ],
+  "png_dpi": 600,
+  "pdf_raster_objects": 0,
+  "pdf_png_mean_abs_rgb_difference": 1.5122260123239437,
+  "svg_editable_text_nodes": 59,
+  "output_sha256": {
+    "figure4.pdf": "e6a4b351c32d209a394a6fcba58adf911202574ff52910e4c2e1c0e9db4c97a2",
+    "figure4.svg": "542dbfffdcd231d06b88a5f48d760edadc501244cade3f0459efe12264d16e98",
+    "figure4.png": "256c32940b9f96bbb6b53000ac5e02f45af0ce7b6699cae519068ace8a2d6e9a"
+  }
+}

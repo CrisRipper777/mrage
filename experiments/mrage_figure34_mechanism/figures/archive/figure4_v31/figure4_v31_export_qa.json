@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "axes_count": 4,
+  "dumbbells_checked": 16,
+  "endpoints_checked": 32,
+  "source_segments_checked": 48,
+  "all_displayed_values_equal_v3": true,
+  "figure3_assets_unchanged": 21,
+  "figure3_function_ast_unchanged": true,
+  "v3_archive_files_verified": 22,
+  "main_to_seed_height_ratio": 3.666666666666667,
+  "fonts": [
+    {
+      "name": "BIWFUN+TimesNewRomanPSMT",
+      "type": "Type0",
+      "embedded": true
+    },
+    {
+      "name": "BIWFUN+TimesNewRomanPS-BoldMT",
+      "type": "Type0",
+      "embedded": true
+    }
+  ],
+  "minimum_text_pt": 7.5,
+  "text_overlap_count": 0,
+  "text_within_page": true,
+  "png_pixels": [
+    4260,
+    2220
+  ],
+  "png_dpi": 600,
+  "pdf_raster_objects": 0,
+  "pdf_png_mean_abs_rgb_difference": 1.6467973607410227,
+  "svg_editable_text_nodes": 71,
+  "output_sha256": {
+    "figure4.pdf": "0c999fdcb9053c328670e5f76256c5baf11e8164a138fb92bc3a44443c040d0e",
+    "figure4.svg": "34805cc0c6693c507e8f17bab0c616ea986b58d25d5f37a03b0c1d823d8439da",
+    "figure4.png": "6d6668cedced0ec14b5e87951f01bd985b4b4fc87808c9dc38b5149f4a0a997d"
+  }
+}
