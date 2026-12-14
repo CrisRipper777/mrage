@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "exports": {
+    "figure3": {
+      "size_inches": [
+        7.100000169542101,
+        3.649999830457899
+      ],
+      "png_pixels": [
+        4260,
+        2190
+      ],
+      "png_dpi": 600,
+      "fonts": [
+        {
+          "name": "BIWFUN+TimesNewRomanPSMT",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BIWFUN+TimesNewRomanPS-BoldMT",
+          "type": "Type0",
+          "embedded": true
+        }
+      ],
+      "minimum_text_pt": 7.5,
+      "text_bounds_passed": true,
+      "text_overlap_count": 0,
+      "pdf_raster_objects": 0,
+      "svg_raster_objects": 0,
+      "svg_editable_text_nodes": 145,
+      "pdf_vector_paths": 720,
+      "pdf_png_mean_abs_rgb_difference": 2.2200575599717025
+    },
+    "figure4": {
+      "size_inches": [
+        7.100000169542101,
+        3.0999999576144748
+      ],
+      "png_pixels": [
+        4260,
+        1860
+      ],
+      "png_dpi": 600,
+      "fonts": [
+        {
+          "name": "BIWFUN+TimesNewRomanPSMT",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BIWFUN+TimesNewRomanPS-BoldMT",
+          "type": "Type0",
+          "embedded": true
+        }
+      ],
+      "minimum_text_pt": 7.5,
+      "text_bounds_passed": true,
+      "text_overlap_count": 0,
+      "pdf_raster_objects": 0,
+      "svg_raster_objects": 0,
+      "svg_editable_text_nodes": 40,
+      "pdf_vector_paths": 185,
+      "pdf_png_mean_abs_rgb_difference": 1.5820414962895653
+    }
+  },
+  "sha256": {
+    "figure3.pdf": "c2ceedd0c3bd5b11ba598e06a6886d39986647eaa322deee4661fa76763c5057",
+    "figure3.png": "fe4219ef98f963f36480a7053af5e8d4b0c23bf22603e1efeb7fca8b120366af",
+    "figure3.svg": "785cd495d1f73a07ae9e829cf0091203412625a685de37d7fc1acbb5e26124bf",
+    "figure4.pdf": "a666e6ce831929b47ccbafb63be9078eb233b92bd39be810d9ab056b64b4ead5",
+    "figure4.png": "6ba8ddad4ce0bde5339d7069e2954d643ac77dd9beae13f8f9de48411a312fff",
+    "figure4.svg": "247a96e3e02f95d11e45791fb1d4689b71072995fdf13976bf18dd95f596862b"
+  }
+}

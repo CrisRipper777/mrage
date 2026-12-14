@@ -20,5 +20,10 @@
   "remote_branch_base_commit": "dcb13c6376320434a8a0d19c709ec1d7561ebf61",
   "local_git_transport": "UNAVAILABLE",
   "publication_authorization": "User explicitly authorized branch creation, commit and push",
-  "publication_method": "Connected GitHub tools; exact parent/base tree; expected-head non-force update"
+  "publication_method": "Connected GitHub tools; exact parent/base tree; expected-head non-force update",
+  "figure_version": "v2",
+  "scientific_content_review": "APPROVED_BY_RESEARCHER",
+  "final_visual_approval": "PENDING",
+  "v1_archive": "archive/v1",
+  "baseline_commit": "ff6c12c1d5e9dc20839e70fb9f7b1a6f5c1dd8a9"
 }

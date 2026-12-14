@@ -13,7 +13,9 @@
     "validation_report.md",
     "manifest.json",
     "10 exact-commit CSVs",
-    "Existing Figure 1 final PDF preview and plotting source"
+    "Existing Figure 1 final PDF preview and plotting source",
+    "Researcher-approved v1 scientific content and final visual refinement instructions",
+    "v1 archive and corresponding current branch commit ff6c12c"
   ],
   "outputs": [
     "plot_figure34.py",
@@ -31,7 +33,10 @@
     "execution_log.txt",
     "export_qa_log.txt",
     "audit/",
-    "qa/"
+    "qa/",
+    "archive/v1/ (30 byte-identical baseline files and SHA256 manifest)",
+    "qa/figure3_v1_v2_comparison.png",
+    "qa/figure4_v1_v2_comparison.png"
   ],
   "evidence_status": [
     {
@@ -44,7 +49,7 @@
     },
     {
       "status": "AUTHOR_INPUT_NEEDED",
-      "evidence": "Final researcher figure review pending; separate user authorization permits Git branch publication"
+      "evidence": "v1 scientific content approved; v2 final visual review pending; user explicitly authorized commit and push"
     }
   ],
   "assumptions": [
@@ -64,11 +69,15 @@
     "4b: explicit source-key mapping, each bar agrees with all 3 actual seed values; no vertical jitter or SD overlay",
     "All 14 read-only inputs unchanged after actual rendering",
     "Export QA: embedded fonts, no raster objects, fixed dimensions, 600 DPI PNG, editable SVG, 0 text overlaps",
-    "Final color previews, reading-size previews and grayscale inspected"
+    "Final color previews, reading-size previews and grayscale inspected",
+    "Six full-precision display tables byte-identical to v1",
+    "Statistical function ASTs unchanged",
+    "36 seed marker y coordinates unchanged and clipping disabled; all glyphs inside page",
+    "Final v1/v2 comparison at identical pixels per inch inspected"
   ],
   "conflicts": [],
   "conflict_resolution_status": "NOT_REQUIRED",
   "merge_permission": "orchestrator_only",
-  "recommended_next_action": "Researcher reviews the final rendered figures before any manuscript insertion or Git publication",
+  "recommended_next_action": "Review published v2 visual layout before manuscript insertion",
   "stage_acceptance_recommendation": "NOT_ASSESSED"
 }

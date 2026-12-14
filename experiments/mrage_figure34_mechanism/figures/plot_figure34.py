@@ -20,6 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import colors, font_manager
 from matplotlib.lines import Line2D
+from matplotlib.legend_handler import HandlerBase
 from matplotlib.patches import Patch, Rectangle
 import numpy as np
 import pandas as pd
@@ -39,13 +40,24 @@ QUANTILES = ("q05", "q25", "median", "q75", "q95")
 P = dict(blue="#477BA7", orange="#CD904D", teal="#4F9B91", slate="#9CA9B8",
          positive="#34698F", negative="#CA8744", neutral="#B2B7BD",
          text="#26313B", grid="#E5E7EB", white="#FFFFFF")
-EXPERT_COLORS = (P["slate"], P["blue"], P["teal"], P["orange"])
+EXPERT_COLORS = ("#BBC4CD", P["blue"], P["teal"], P["orange"])
 MODAL_COLORS = (P["blue"], P["orange"])
 SOURCE_COLORS = (P["blue"], P["orange"], P["neutral"])
 FILES = ("figure3a_plot_data.csv", "figure3b_plot_data.csv", "figure3c_plot_data.csv",
          "figure4a_plot_data.csv", "figure4b_plot_data.csv", "late_source_per_seed.csv",
          "expert_coefficients_per_seed.csv", "private_routing_per_seed.csv",
          "collaborative_routing_per_seed.csv", "run_status.csv")
+
+
+class CappedRangeHandler(HandlerBase):
+    """Draw the same vertical thin interval and two caps in the legend."""
+    def create_artists(self, legend, orig_handle, xdescent, ydescent, width, height, fontsize, trans):
+        x = width/2-xdescent
+        lo, hi = -ydescent, height-ydescent
+        halfcap = min(width*.22, 2)
+        return [Line2D([x, x], [lo, hi], color=P["text"], linewidth=.95, transform=trans),
+                Line2D([x-halfcap, x+halfcap], [lo, lo], color=P["text"], linewidth=.8, transform=trans),
+                Line2D([x-halfcap, x+halfcap], [hi, hi], color=P["text"], linewidth=.8, transform=trans)]
 
 
 def require(condition, message):
@@ -221,7 +233,7 @@ def contrast_text(rgba):
 
 def title(fig, ax, label, text):
     box = ax.get_position()
-    fig.text((box.x0+box.x1)/2, .971, f"({label}) {text}", ha="center", va="top",
+    fig.text((box.x0+box.x1)/2, .978, f"({label}) {text}", ha="center", va="top",
              fontsize=9.5, fontweight="bold", linespacing=1.28)
 
 
@@ -236,17 +248,17 @@ def modal_handles():
 
 
 def make_figure3(s):
-    fig = plt.figure(figsize=(7.1, 3.65))
-    grid = fig.add_gridspec(2, 3, left=.082, right=.985, bottom=.265, top=.825,
-                           width_ratios=(1.05, 1, 1.25), wspace=.40, hspace=.33)
+    fig = plt.figure(figsize=(7.1, 3.4))
+    grid = fig.add_gridspec(2, 3, left=.082, right=.985, bottom=.235, top=.818,
+                           width_ratios=(1.05, 1, 1.35), wspace=.39, hspace=.28)
     axes = [[fig.add_subplot(grid[r, col]) for col in range(3)] for r in range(2)]
     cmap = colors.LinearSegmentedColormap.from_list("signed_coefficients", [P["negative"], "#FAFAF7", P["positive"]])
     norm = colors.TwoSlopeNorm(vmin=-.8, vcenter=0, vmax=.8)
     x_heat = (0, 1, 2, 3, 4.35, 5.35)
     relation_orders = (("physical", 0), ("physical", 1), ("physical", 2), ("physical", 3), ("semantic", 0), ("semantic", 1))
     qdata = s["3c"]
-    bounds = max(abs(qdata.q05.min()), abs(qdata.q95.max()))
-    ylim = max(.6, np.ceil((bounds+.025)*5)/5)
+    require(qdata.q05.min() >= -.4 and qdata.q95.max() <= .6,
+            "The proposed [-0.4, 0.6] coefficient axis would clip real intervals")
     for r, dataset in enumerate(DATASETS):
         a, b, c = axes[r]
         row_label(fig, a, dataset)
@@ -258,13 +270,15 @@ def make_figure3(s):
                 a.add_patch(Rectangle((xi-.5, yi-.5), 1, 1, facecolor=rgba, edgecolor="white", linewidth=.6))
                 a.text(xi, yi, f"{val:.2f}", color=contrast_text(rgba), ha="center", va="center", fontsize=7.5)
         a.set(xlim=(-.5, 5.85), ylim=(3.5, -.5), yticks=range(4), yticklabels=EXPERTS,
-              xticks=x_heat, xticklabels=("0", "1", "2", "3", "0", "1"))
+              xticks=x_heat, xticklabels=("k=0", "k=1", "k=2", "k=3", "k=0", "k=1"))
         a.tick_params(axis="both", length=0, pad=3)
         for spine in a.spines.values():
             spine.set_visible(False)
         if r == 0:
             for x, label in ((1.5, "Physical"), (4.85, "Semantic")):
                 a.text(x, 1.045, label, transform=a.get_xaxis_transform(), ha="center", va="bottom", fontsize=8)
+            a.hlines((1.018, 1.018), (-.45, 3.9), (3.45, 5.8),
+                     transform=a.get_xaxis_transform(), color=P["slate"], linewidth=.5, clip_on=False)
         weights = s["3b"].query("dataset == @dataset").pivot(index="context", columns="expert_label", values="mean_weight_mean_seed").reindex(index=CONTEXTS, columns=EXPERTS).to_numpy()*100
         left = np.zeros(len(CONTEXTS))
         for ei, color in enumerate(EXPERT_COLORS):
@@ -282,15 +296,20 @@ def make_figure3(s):
         axis_style(b, "x")
         if r == 0:
             b.tick_params(axis="x", labelbottom=False)
-        for context, offset, color in zip(("T-P", "V-P"), (-.13, .13), MODAL_COLORS):
+        for context, offset, color, marker in zip(("T-P", "V-P"), (-.15, .15), MODAL_COLORS, ("o", "D")):
             q = qdata.query("dataset == @dataset and context == @context").set_index("order").reindex(range(4))
             x = np.arange(4)+offset
-            c.vlines(x, q.q05, q.q95, colors=color, linewidth=1.1, zorder=3)
-            c.vlines(x, q.q25, q.q75, colors=color, linewidth=4.0, zorder=4)
-            c.plot(x, q["median"], linestyle="none", marker="o", markersize=3.6,
-                   color=color, markeredgecolor="white", markeredgewidth=.55, zorder=5)
+            c.vlines(x, q.q05, q.q95, colors=color, linewidth=.95, zorder=3)
+            c.hlines(q.q05, x-.055, x+.055, colors=color, linewidth=.8, zorder=3)
+            c.hlines(q.q95, x-.055, x+.055, colors=color, linewidth=.8, zorder=3)
+            for xi, lo, hi in zip(x, q.q25, q.q75):
+                c.add_patch(Rectangle((xi-.07, lo), .14, hi-lo,
+                            facecolor=colors.to_rgba(color, .24), edgecolor=color,
+                            linewidth=.75, zorder=4))
+            c.plot(x, q["median"], linestyle="none", marker=marker, markersize=3.7,
+                   markerfacecolor="white", markeredgecolor=color, markeredgewidth=.85, zorder=5)
         c.axhline(0, color=P["slate"], linewidth=.8, linestyle=(0, (3, 2)), zorder=2)
-        c.set(xlim=(-.5, 3.5), ylim=(-ylim, ylim), xticks=range(4), yticks=(-ylim, -ylim/2, 0, ylim/2, ylim))
+        c.set(xlim=(-.5, 3.5), ylim=(-.4, .6), xticks=range(4), yticks=(-.4, -.2, 0, .2, .4, .6))
         axis_style(c)
         if r == 0:
             c.tick_params(axis="x", labelbottom=False)
@@ -300,10 +319,10 @@ def make_figure3(s):
     for col, xlabel in ((1, "Mean routing weight (%)"), (2, "Propagation order")):
         axes[1][col].set_xlabel(xlabel, labelpad=4)
     box = axes[0][2].get_position()
-    fig.text(box.x0-.069, .545, "Routing-weighted coefficient", rotation=90,
+    fig.text(box.x0-.069, .53, "Routing-weighted coefficient", rotation=90,
              va="center", ha="center", fontsize=8.5)
     a_box = axes[1][0].get_position()
-    cbax = fig.add_axes([a_box.x0+.012, .137, a_box.width-.024, .025])
+    cbax = fig.add_axes([a_box.x0+.012, .116, a_box.width-.024, .025])
     bar = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cbax,
                        orientation="horizontal", ticks=(-.8, -.4, 0, .4, .8))
     bar.outline.set_visible(False)
@@ -314,24 +333,28 @@ def make_figure3(s):
     bar.set_label("Effective coefficient", fontsize=8.5, labelpad=3)
     b_box = axes[1][1].get_position()
     fig.legend([Patch(facecolor=c) for c in EXPERT_COLORS], EXPERTS,
-               loc="upper center", bbox_to_anchor=((b_box.x0+b_box.x1)/2, .128), ncol=4,
+               loc="upper center", bbox_to_anchor=((b_box.x0+b_box.x1)/2, .109), ncol=4,
                frameon=False, handlelength=.8, handletextpad=.25, columnspacing=.55, borderaxespad=0)
     c_box = axes[1][2].get_position()
     cx = (c_box.x0+c_box.x1)/2
-    fig.legend(handles=modal_handles(), loc="upper center", bbox_to_anchor=(cx, .134),
-               ncol=2, frameon=False, handlelength=1.1, handletextpad=.4, columnspacing=1.1, borderaxespad=0)
-    interval_handles = [Line2D([], [], color=P["text"], linewidth=4, solid_capstyle="butt", label="Q25–Q75"),
-                        Line2D([], [], color=P["text"], linewidth=1.1, label="Q05–Q95"),
-                        Line2D([], [], color=P["text"], marker="o", linewidth=0, markersize=3.6, label="Median")]
-    fig.legend(handles=interval_handles, loc="upper center", bbox_to_anchor=(cx, .072), ncol=3,
-               frameon=False, fontsize=7.5, handlelength=1, handletextpad=.5, columnspacing=.65, borderaxespad=0)
+    medians = [Line2D([], [], color=color, marker=marker, markerfacecolor="white",
+                     markeredgewidth=.85, linestyle="none", markersize=3.7, label=label)
+               for color, marker, label in zip(MODAL_COLORS, ("o", "D"), ("Text median", "Visual median"))]
+    fig.legend(handles=medians, loc="upper center", bbox_to_anchor=(cx, .128),
+               ncol=2, frameon=False, handlelength=1, handletextpad=.35, columnspacing=.75, borderaxespad=0)
+    capped = Line2D([], [], color=P["text"], label="Q05–Q95")
+    interval_handles = [Patch(facecolor=colors.to_rgba(P["text"], .24),
+                              edgecolor=P["text"], linewidth=.75, label="Q25–Q75"), capped]
+    fig.legend(handles=interval_handles, loc="upper center", bbox_to_anchor=(cx, .062), ncol=2,
+               frameon=False, fontsize=7.5, handlelength=1, handletextpad=.5, columnspacing=1.1,
+               borderaxespad=0, handler_map={capped: CappedRangeHandler()})
     return fig
 
 
 def make_figure4(s):
-    fig = plt.figure(figsize=(7.1, 3.1))
-    grid = fig.add_gridspec(2, 2, left=.105, right=.985, bottom=.255, top=.825,
-                           width_ratios=(1, 1), wspace=.34, hspace=.34)
+    fig = plt.figure(figsize=(7.1, 2.8))
+    grid = fig.add_gridspec(2, 2, left=.105, right=.985, bottom=.245, top=.832,
+                           width_ratios=(1, 1), wspace=.34, hspace=.28)
     axes = [[fig.add_subplot(grid[r, col]) for col in range(2)] for r in range(2)]
     for r, dataset in enumerate(DATASETS):
         a, b = axes[r]
@@ -341,7 +364,7 @@ def make_figure4(s):
             a.bar(np.arange(4)+offset, d.delta_mean_seed*100, yerr=d.delta_std_seed*100,
                   width=.33, color=color, edgecolor="white", linewidth=.4, zorder=3,
                   error_kw={"ecolor": P["text"], "elinewidth": .7, "capsize": 1.7, "capthick": .7})
-        a.axhline(0, color=P["text"], linewidth=.8, zorder=2)
+        a.axhline(0, color=P["text"], linewidth=.55, alpha=.85, zorder=2)
         a.set(xlim=(-.6, 3.6), ylim=(-50, 50), xticks=range(4), xticklabels=EXPERTS, yticks=(-50, -25, 0, 25, 50))
         axis_style(a)
         offsets = (-.24, 0, .24)
@@ -351,8 +374,10 @@ def make_figure4(s):
             b.bar(x, e.mean_weight_mean_seed*100, width=.22, color=color, edgecolor="white", linewidth=.4, zorder=3)
             for seed, jitter in zip(SEEDS, (-.043, 0, .043)):
                 raw = s["4b_seeds"].query("dataset == @dataset and source == @source and seed == @seed").set_index("target_modality").reindex(TARGETS)
-                b.scatter(x+jitter, raw.mean_weight*100, s=10, color=P["text"], edgecolor="white", linewidth=.35, zorder=4)
-        b.set(xlim=(-.57, 1.57), ylim=(0, 100), xticks=(0, 1), xticklabels=("Text", "Visual"), yticks=(0, 25, 50, 75, 100))
+                b.scatter(x+jitter, raw.mean_weight*100, s=10, color=P["text"], edgecolor="white", linewidth=.35,
+                          clip_on=False, zorder=4)
+        b.set(xlim=(-.57, 1.57), ylim=(0, 100), xticks=(0, 1),
+              xticklabels=("Text target", "Visual target"), yticks=(0, 25, 50, 75, 100))
         axis_style(b)
         if r == 0:
             for ax in (a, b):
@@ -361,17 +386,17 @@ def make_figure4(s):
     title(fig, axes[0][1], "b", "Cross-modal source\npreferences")
     for col, label in ((0, "Routing change (pp)"), (1, "Source weight (%)")):
         box = axes[0][col].get_position()
-        fig.text(box.x0-(.043 if col == 0 else .071), .54, label, rotation=90,
+        fig.text(box.x0-(.043 if col == 0 else .071), .5385, label, rotation=90,
                  ha="center", va="center", fontsize=8.5)
     left = axes[1][0].get_position()
     right = axes[1][1].get_position()
-    fig.legend(handles=modal_handles(), loc="upper center", bbox_to_anchor=((left.x0+left.x1)/2, .122),
+    fig.legend(handles=modal_handles(), loc="upper center", bbox_to_anchor=((left.x0+left.x1)/2, .111),
                ncol=2, frameon=False, handlelength=1.2, columnspacing=1.5, handletextpad=.45, borderaxespad=0)
     handles = [Patch(facecolor=c, label=l) for c, l in zip(SOURCE_COLORS, SOURCE_LABELS)]
     handles.append(Line2D([], [], color=P["text"], marker="o", linestyle="none", markersize=3.2, label="Individual seed"))
     # Matplotlib fills legend columns first; arrange row-major reading order explicitly.
     legend_handles = [handles[0], handles[2], handles[1], handles[3]]
-    fig.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=((right.x0+right.x1)/2, .147),
+    fig.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=((right.x0+right.x1)/2, .135),
                ncol=2, frameon=False, handlelength=1.1, handletextpad=.4, columnspacing=.9,
                labelspacing=.4, borderaxespad=0)
     return fig
@@ -413,8 +438,9 @@ def main():
               "environment": {"python": platform.python_version(), "numpy": np.__version__,
                               "pandas": pd.__version__, "matplotlib": matplotlib.__version__, "platform": platform.platform()},
               "plot_script_sha256": sha256(Path(__file__)),
-              "git_status": "Local source snapshot; no faithful local Git branch (Git transport unavailable). No commit or push.",
-              "final_user_approval": "PENDING", "manuscript_insertion": "NOT_REQUESTED"}
+              "git_status": "codex/mrage-figure34-plotting; publication tracked separately through connected GitHub tools.",
+              "figure_version": "v2", "scientific_content_review": "APPROVED_BY_RESEARCHER",
+              "final_visual_approval": "PENDING", "manuscript_insertion": "NOT_REQUESTED"}
     (output / "data_validation.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
     print(json.dumps({"status": "PASS", "font": font, "dimensions_inches": dimensions,
                       "checks": checks, "output_directory": str(output)}, indent=2))

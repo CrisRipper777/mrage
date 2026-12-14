@@ -1,0 +1,13 @@
+dataset,target_modality,scope,source,n_seeds,n_nodes,mean_weight_mean_seed,mean_weight_std_seed
+Grocery,text,all_validation,semantic_neighbor,3,3415,0.6910822769087055,0.1920158196063713
+Grocery,text,all_validation,same_node,3,3415,0.2905911155270127,0.1844742790065981
+Grocery,text,all_validation,none,3,3415,0.01832660785651,0.0140049715651398
+Grocery,visual,all_validation,semantic_neighbor,3,3415,0.6662333807992223,0.2712042135102235
+Grocery,visual,all_validation,same_node,3,3415,0.3280878039834006,0.267628072661942
+Grocery,visual,all_validation,none,3,3415,0.0056788147275889,0.0037139345294773
+Reddit-S,text,all_validation,semantic_neighbor,3,3179,0.0705008971393428,0.0190512995897271
+Reddit-S,text,all_validation,same_node,3,3179,0.831830054974478,0.025833130727043
+Reddit-S,text,all_validation,none,3,3179,0.097669047694824,0.0130454449906997
+Reddit-S,visual,all_validation,semantic_neighbor,3,3179,0.1396032339920704,0.0439007752608775
+Reddit-S,visual,all_validation,same_node,3,3179,0.7300624708808421,0.072651994011319
+Reddit-S,visual,all_validation,none,3,3179,0.1303342955114064,0.0736655154968313
