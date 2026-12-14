@@ -1,0 +1,90 @@
+{
+  "base_commit": "dcb13c6376320434a8a0d19c709ec1d7561ebf61",
+  "repository": "CrisRipper777/mrage",
+  "files": [
+    {
+      "path": "README.md",
+      "sha": "29388fb5bfebe5bf31cc93c1e7d9b7e16e6de9d5",
+      "encoding": "utf-8",
+      "sha256": "e1212dfe5faa9f193d965a6fe20f60f4595e9e37e95796f35a074ff170e0de25"
+    },
+    {
+      "path": "mechanism_report.md",
+      "sha": "b11bf7caebb9f18dd6e21ea638686102fc6c808e",
+      "encoding": "utf-8",
+      "sha256": "fb836a8be9082be58bfd781a51156728343ac3fb638a7070d870f360f4145f31"
+    },
+    {
+      "path": "validation_report.md",
+      "sha": "cd5166cd60f02229e339dc5278f072ff8f7f04c9",
+      "encoding": "utf-8",
+      "sha256": "d2eb635a38f711b565ab418f8953b19f61d7664cda0947fe2974ec2693c92506"
+    },
+    {
+      "path": "manifest.json",
+      "sha": "e60d684b46c4b72efaa30b42cb6eea7e172a103d",
+      "encoding": "utf-8",
+      "sha256": "b05b72af760fa9188b8e6c86d0a8ec28dbdd092a8c24b87deb0e71448ff7c5a1"
+    },
+    {
+      "path": "data/figure3a_plot_data.csv",
+      "sha": "1dfac3dd44954a3fcd4c69a41b8bba0f42dde149",
+      "encoding": "utf-8",
+      "sha256": "53acf06495c267acc0afcf4521f75747ac6f51be9caafa196fbc948e3509d126"
+    },
+    {
+      "path": "data/figure3b_plot_data.csv",
+      "sha": "0d6e36aae13397df367085f7e93da25c781dbff5",
+      "encoding": "utf-8",
+      "sha256": "4e2b9e4b7e144fb512fc1569edc29a8d04656524414aa99f955c64bc41380721"
+    },
+    {
+      "path": "data/figure3c_plot_data.csv",
+      "sha": "8a2129fff77ad2f909d19db02ee70695879401d4",
+      "encoding": "utf-8",
+      "sha256": "00d9c47259d2d60a25648837a86fbe1fb6351169eb494557d56e71b3a8c57d16"
+    },
+    {
+      "path": "data/figure4a_plot_data.csv",
+      "sha": "26c5c25bf800f982e879380c1cb596e8e75b816d",
+      "encoding": "utf-8",
+      "sha256": "7e20be75ab86ab2458cbe82743ac626549a69b1e02a15f0b9b4c3963f51880c4"
+    },
+    {
+      "path": "data/figure4b_plot_data.csv",
+      "sha": "9f4fadf2bb04887cd70fb4fe271ec0e07fe7ff14",
+      "encoding": "utf-8",
+      "sha256": "a0fb48a6446097f5d2f864f9f94de89cbdfedca88806d0e9a2289898dda8796d"
+    },
+    {
+      "path": "data/late_source_per_seed.csv",
+      "sha": "5965edc825ee0bef32276725bdb1ea436389c75b",
+      "encoding": "utf-8",
+      "sha256": "d93ac2bcf9403768945847df844fd6d3376a7ea6c385d5ab73a2a40f0e982fc6"
+    },
+    {
+      "path": "data/expert_coefficients_per_seed.csv",
+      "sha": "f1d4e5aff0f82da1c5fc7fda72469fd16de9dbee",
+      "encoding": "utf-8",
+      "sha256": "ea9c754aa738f3a806db181394818da4d6cb672d4c6a4289a40570b9fb4fc341"
+    },
+    {
+      "path": "data/private_routing_per_seed.csv",
+      "sha": "fba4cb7015c32ee68b1bc7ca1fe8cb89f06ed920",
+      "encoding": "utf-8",
+      "sha256": "784250b973217ea28408dbf079c2aeb6bd1f2013546b6ae7f510116b6efd7e30"
+    },
+    {
+      "path": "data/collaborative_routing_per_seed.csv",
+      "sha": "9751ca643b8b1cf950b7b6284f3ee0b9a3391bf6",
+      "encoding": "utf-8",
+      "sha256": "18fd772862ca015530e1af51144f09707d79d8743b947cc538f750482a17137f"
+    },
+    {
+      "path": "data/run_status.csv",
+      "sha": "6fdba2012d0c61337459f87266ee487280519a90",
+      "encoding": "utf-8",
+      "sha256": "684c8bb321b95d49fb9d92be3ce5d6126ff69c51d02d5584f82333ad30b73ab5"
+    }
+  ]
+}
