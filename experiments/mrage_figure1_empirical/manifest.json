@@ -1,0 +1,843 @@
+{
+  "experiment": "mrage_figure1_empirical",
+  "repository": "https://github.com/CrisRipper777/mrage/",
+  "base_branch": "codex/mrage-table4-final",
+  "base_commit_sha": "efb783ac501adf30d79fbd5f71a999eddcdf8453",
+  "experiment_branch": "codex/mrage-figure1-empirical",
+  "code_version": "6d5aa9211e33aac72b5aa1008e08fad824624c4d",
+  "protocol_version": "figure1_empirical_v1",
+  "protocol_hash": "fa13d8cf3cd63bc7457ce5305f5fe6bb21a1613e6034dc7d1ab2665598543868",
+  "dataset_list": [
+    "Movies",
+    "Toys",
+    "Grocery",
+    "Reddit-S",
+    "ele-fashion"
+  ],
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "split_seed": 42,
+  "dataset_identities": {
+    "Movies": {
+      "dataset": "Movies",
+      "split_seed": 42,
+      "split_sha256": "9089d5eb1d5a3edeae46bd9296e4f85815fccf8e489452bc87a2126a88546211",
+      "split_path": "/hdd1/DataInHere/YHF/data/MAGB_split/Movies_nc_seed42_train0.6_val0.2.pt",
+      "official_fixed_split": false,
+      "feature_fingerprint": "10346e9101a3cd06948cc4282d349b9ea27f7fb2b7d79afcc77f0a323af7405f",
+      "node_order_fingerprint": "10346e9101a3cd06948cc4282d349b9ea27f7fb2b7d79afcc77f0a323af7405f",
+      "physical_edge_fingerprint": "a6997d4e32af018d880f1dd20ad05b92c36dadbd5f237f64b523372794660900",
+      "semantic_rule_version": "psce_mag_v7a_mean_center_cosine_union_sym_v1",
+      "semantic_v7b_rule_version": "psce_mag_v7b_source_flags_relative_edges_v1",
+      "semantic_knn_k": 8,
+      "semantic_cache_identity_fingerprint": "c3707e488389164e664bff86da4eedd5851ca1cece455e07390e3f95f827e1bd",
+      "semantic_cache_path": "/hdd1/DataInHere/YHF/mrage/artifacts/semantic_graphs/Movies/nc/c3707e488389164e664bff86da4eedd5851ca1cece455e07390e3f95f827e1bd/semantic_graph.pt",
+      "semantic_candidate_fingerprint": "99b5f1d73b1c0364f12ea023aa1a21366661ebed974e9b15c1174259142e4ba5",
+      "semantic_v7b_fingerprint": "aef3c148e6d26dc96eab5fa5110a20f515b08054a424c7eb7511f564c072759e",
+      "semantic_feature_fingerprint": "10346e9101a3cd06948cc4282d349b9ea27f7fb2b7d79afcc77f0a323af7405f",
+      "semantic_cache_hit": true,
+      "macro_f1_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "text_shape": [
+        16672,
+        768
+      ],
+      "visual_shape": [
+        16672,
+        768
+      ]
+    },
+    "Toys": {
+      "dataset": "Toys",
+      "split_seed": 42,
+      "split_sha256": "cc0633526581d9281d0a92fa50d989309f8b81b982305409d3034f10a28e41d2",
+      "split_path": "/hdd1/DataInHere/YHF/data/MAGB_split/Toys_nc_seed42_train0.6_val0.2.pt",
+      "official_fixed_split": false,
+      "feature_fingerprint": "3803a25da0f39003fcbef3918f3e99657de8711921e83dd32e2d11b1135e7a67",
+      "node_order_fingerprint": "3803a25da0f39003fcbef3918f3e99657de8711921e83dd32e2d11b1135e7a67",
+      "physical_edge_fingerprint": "015d3cfed90efeb9926da41ec6bb6c1100d5969b4e863de979b8c8b3aaf148a8",
+      "semantic_rule_version": "psce_mag_v7a_mean_center_cosine_union_sym_v1",
+      "semantic_v7b_rule_version": "psce_mag_v7b_source_flags_relative_edges_v1",
+      "semantic_knn_k": 8,
+      "semantic_cache_identity_fingerprint": "6f19b3748f8d53a827c5f98cb400eb44a46bdcce579350d95ba034283b45bad7",
+      "semantic_cache_path": "/hdd1/DataInHere/YHF/mrage/artifacts/semantic_graphs/Toys/nc/6f19b3748f8d53a827c5f98cb400eb44a46bdcce579350d95ba034283b45bad7/semantic_graph.pt",
+      "semantic_candidate_fingerprint": "1235db05c59fbba08c0e29aff1a996c4e966568d4ce944ebef3ab22271ce6e90",
+      "semantic_v7b_fingerprint": "12142e261412cf2b6223d1098795f2368403801e3b891b61da328370c67cc1a3",
+      "semantic_feature_fingerprint": "3803a25da0f39003fcbef3918f3e99657de8711921e83dd32e2d11b1135e7a67",
+      "semantic_cache_hit": true,
+      "macro_f1_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "text_shape": [
+        20695,
+        768
+      ],
+      "visual_shape": [
+        20695,
+        768
+      ]
+    },
+    "Grocery": {
+      "dataset": "Grocery",
+      "split_seed": 42,
+      "split_sha256": "3ca4581592fcb705b42672b18412375d33bf6109c72e4714786066878a54d58e",
+      "split_path": "/hdd1/DataInHere/YHF/data/MAGB_split/Grocery_nc_seed42_train0.6_val0.2.pt",
+      "official_fixed_split": false,
+      "feature_fingerprint": "a09e751599b878174376801cdad95a3324824fcca2c41b2a6d965a1fba6d91ef",
+      "node_order_fingerprint": "a09e751599b878174376801cdad95a3324824fcca2c41b2a6d965a1fba6d91ef",
+      "physical_edge_fingerprint": "09ebef980db9ff399a36ecc53c1755d13c1c1842ff470a068b0b03fc5a3467af",
+      "semantic_rule_version": "psce_mag_v7a_mean_center_cosine_union_sym_v1",
+      "semantic_v7b_rule_version": "psce_mag_v7b_source_flags_relative_edges_v1",
+      "semantic_knn_k": 8,
+      "semantic_cache_identity_fingerprint": "3d28632860c3d7108f2b172c179c1e1d26d1790d331fe77b2aec002eacd2f523",
+      "semantic_cache_path": "/hdd1/DataInHere/YHF/mrage/artifacts/semantic_graphs/Grocery/nc/3d28632860c3d7108f2b172c179c1e1d26d1790d331fe77b2aec002eacd2f523/semantic_graph.pt",
+      "semantic_candidate_fingerprint": "77ca3e4ed4c9fe8901ee288dfdcf5224d2125382f19bd6fda53fda33be280225",
+      "semantic_v7b_fingerprint": "dab92c8fcb31904a7459c6b733404ec60aa88b85fbcffc41135ce92e009bd6cd",
+      "semantic_feature_fingerprint": "a09e751599b878174376801cdad95a3324824fcca2c41b2a6d965a1fba6d91ef",
+      "semantic_cache_hit": true,
+      "macro_f1_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "text_shape": [
+        17074,
+        768
+      ],
+      "visual_shape": [
+        17074,
+        768
+      ]
+    },
+    "Reddit-S": {
+      "dataset": "Reddit-S",
+      "split_seed": 42,
+      "split_sha256": "2154e82ef061de9d3c018aa19674ea6e2220953f272bedebb1559396e43750a5",
+      "split_path": "/hdd1/DataInHere/YHF/data/MAGB_split/Reddit-S_nc_seed42_train0.6_val0.2.pt",
+      "official_fixed_split": false,
+      "feature_fingerprint": "b2f04d95f5af556910343a9ff244002e9abdd4464ccd8cf98622f8348282fd7b",
+      "node_order_fingerprint": "b2f04d95f5af556910343a9ff244002e9abdd4464ccd8cf98622f8348282fd7b",
+      "physical_edge_fingerprint": "8564e1bb6d7b7f4f498c38b6a8e3eb2f994b7c2926f654823ecc86184ee7bbe2",
+      "semantic_rule_version": "psce_mag_v7a_mean_center_cosine_union_sym_v1",
+      "semantic_v7b_rule_version": "psce_mag_v7b_source_flags_relative_edges_v1",
+      "semantic_knn_k": 8,
+      "semantic_cache_identity_fingerprint": "d474a8683253dbd83584e091c75842a9b8490d3baebfe3567f6bf54f68badaf4",
+      "semantic_cache_path": "/hdd1/DataInHere/YHF/mrage/artifacts/semantic_graphs/Reddit-S/nc/d474a8683253dbd83584e091c75842a9b8490d3baebfe3567f6bf54f68badaf4/semantic_graph.pt",
+      "semantic_candidate_fingerprint": "908f636ae1add0cc99e4a08b55df70b3abb3c6e519e0a5d0d147f2d0f587d587",
+      "semantic_v7b_fingerprint": "1affb6b6989223ce3b2f194c234467170f075dd00f64c6c7dbae30289b64134d",
+      "semantic_feature_fingerprint": "b2f04d95f5af556910343a9ff244002e9abdd4464ccd8cf98622f8348282fd7b",
+      "semantic_cache_hit": true,
+      "macro_f1_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "text_shape": [
+        15894,
+        768
+      ],
+      "visual_shape": [
+        15894,
+        768
+      ]
+    },
+    "ele-fashion": {
+      "dataset": "ele-fashion",
+      "split_seed": 42,
+      "split_sha256": "e48e74afd502df5bc5e4d638e611fc4fbfdecee461aa920f3f47a6446826c52f",
+      "split_path": "/hdd1/DataInHere/YHF/data/ele-fashion/split.pt",
+      "official_fixed_split": true,
+      "feature_fingerprint": "9b47c5eee83b4da2626ce073fc60459c426e7bc12272992ab9e7cbfdba6444dd",
+      "node_order_fingerprint": "9b47c5eee83b4da2626ce073fc60459c426e7bc12272992ab9e7cbfdba6444dd",
+      "physical_edge_fingerprint": "f0c298e298724e0bb4f3fe27424e4bacc533eb51dff0afaf616bbbd6e7787af1",
+      "semantic_rule_version": "psce_mag_v7a_mean_center_cosine_union_sym_v1",
+      "semantic_v7b_rule_version": "psce_mag_v7b_source_flags_relative_edges_v1",
+      "semantic_knn_k": 8,
+      "semantic_cache_identity_fingerprint": "3ca06d9c57d36ad063956bea28eb84c5df63844c8ad71c3c55030f5a65b0f3cd",
+      "semantic_cache_path": "/hdd1/DataInHere/YHF/mrage/artifacts/semantic_graphs/ele-fashion/nc/3ca06d9c57d36ad063956bea28eb84c5df63844c8ad71c3c55030f5a65b0f3cd/semantic_graph.pt",
+      "semantic_candidate_fingerprint": "c9ca5402ca64ccb74676954599ea1cec16cebf9d6b2e3eddc5f76c47d183c589",
+      "semantic_v7b_fingerprint": "377366c810c52a6e218098a7f92ffdd2e2cae53851ed19304aa8fa45122302cc",
+      "semantic_feature_fingerprint": "9b47c5eee83b4da2626ce073fc60459c426e7bc12272992ab9e7cbfdba6444dd",
+      "semantic_cache_hit": true,
+      "macro_f1_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "text_shape": [
+        97766,
+        512
+      ],
+      "visual_shape": [
+        97766,
+        512
+      ]
+    }
+  },
+  "split_identity": {
+    "Movies": {
+      "split_sha256": "9089d5eb1d5a3edeae46bd9296e4f85815fccf8e489452bc87a2126a88546211",
+      "split_path": "/hdd1/DataInHere/YHF/data/MAGB_split/Movies_nc_seed42_train0.6_val0.2.pt",
+      "official_fixed_split": false
+    },
+    "Toys": {
+      "split_sha256": "cc0633526581d9281d0a92fa50d989309f8b81b982305409d3034f10a28e41d2",
+      "split_path": "/hdd1/DataInHere/YHF/data/MAGB_split/Toys_nc_seed42_train0.6_val0.2.pt",
+      "official_fixed_split": false
+    },
+    "Grocery": {
+      "split_sha256": "3ca4581592fcb705b42672b18412375d33bf6109c72e4714786066878a54d58e",
+      "split_path": "/hdd1/DataInHere/YHF/data/MAGB_split/Grocery_nc_seed42_train0.6_val0.2.pt",
+      "official_fixed_split": false
+    },
+    "Reddit-S": {
+      "split_sha256": "2154e82ef061de9d3c018aa19674ea6e2220953f272bedebb1559396e43750a5",
+      "split_path": "/hdd1/DataInHere/YHF/data/MAGB_split/Reddit-S_nc_seed42_train0.6_val0.2.pt",
+      "official_fixed_split": false
+    },
+    "ele-fashion": {
+      "split_sha256": "e48e74afd502df5bc5e4d638e611fc4fbfdecee461aa920f3f47a6446826c52f",
+      "split_path": "/hdd1/DataInHere/YHF/data/ele-fashion/split.pt",
+      "official_fixed_split": true
+    }
+  },
+  "feature_identity": {
+    "Movies": "10346e9101a3cd06948cc4282d349b9ea27f7fb2b7d79afcc77f0a323af7405f",
+    "Toys": "3803a25da0f39003fcbef3918f3e99657de8711921e83dd32e2d11b1135e7a67",
+    "Grocery": "a09e751599b878174376801cdad95a3324824fcca2c41b2a6d965a1fba6d91ef",
+    "Reddit-S": "b2f04d95f5af556910343a9ff244002e9abdd4464ccd8cf98622f8348282fd7b",
+    "ele-fashion": "9b47c5eee83b4da2626ce073fc60459c426e7bc12272992ab9e7cbfdba6444dd"
+  },
+  "physical_graph_identity": {
+    "Movies": "a6997d4e32af018d880f1dd20ad05b92c36dadbd5f237f64b523372794660900",
+    "Toys": "015d3cfed90efeb9926da41ec6bb6c1100d5969b4e863de979b8c8b3aaf148a8",
+    "Grocery": "09ebef980db9ff399a36ecc53c1755d13c1c1842ff470a068b0b03fc5a3467af",
+    "Reddit-S": "8564e1bb6d7b7f4f498c38b6a8e3eb2f994b7c2926f654823ecc86184ee7bbe2",
+    "ele-fashion": "f0c298e298724e0bb4f3fe27424e4bacc533eb51dff0afaf616bbbd6e7787af1"
+  },
+  "semantic_cache_identity": {
+    "Movies": {
+      "path": "/hdd1/DataInHere/YHF/mrage/artifacts/semantic_graphs/Movies/nc/c3707e488389164e664bff86da4eedd5851ca1cece455e07390e3f95f827e1bd/semantic_graph.pt",
+      "cache_hit": true,
+      "identity_fingerprint": "c3707e488389164e664bff86da4eedd5851ca1cece455e07390e3f95f827e1bd",
+      "candidate_fingerprint": "99b5f1d73b1c0364f12ea023aa1a21366661ebed974e9b15c1174259142e4ba5",
+      "v7b_fingerprint": "aef3c148e6d26dc96eab5fa5110a20f515b08054a424c7eb7511f564c072759e",
+      "feature_fingerprint": "10346e9101a3cd06948cc4282d349b9ea27f7fb2b7d79afcc77f0a323af7405f"
+    },
+    "Toys": {
+      "path": "/hdd1/DataInHere/YHF/mrage/artifacts/semantic_graphs/Toys/nc/6f19b3748f8d53a827c5f98cb400eb44a46bdcce579350d95ba034283b45bad7/semantic_graph.pt",
+      "cache_hit": true,
+      "identity_fingerprint": "6f19b3748f8d53a827c5f98cb400eb44a46bdcce579350d95ba034283b45bad7",
+      "candidate_fingerprint": "1235db05c59fbba08c0e29aff1a996c4e966568d4ce944ebef3ab22271ce6e90",
+      "v7b_fingerprint": "12142e261412cf2b6223d1098795f2368403801e3b891b61da328370c67cc1a3",
+      "feature_fingerprint": "3803a25da0f39003fcbef3918f3e99657de8711921e83dd32e2d11b1135e7a67"
+    },
+    "Grocery": {
+      "path": "/hdd1/DataInHere/YHF/mrage/artifacts/semantic_graphs/Grocery/nc/3d28632860c3d7108f2b172c179c1e1d26d1790d331fe77b2aec002eacd2f523/semantic_graph.pt",
+      "cache_hit": true,
+      "identity_fingerprint": "3d28632860c3d7108f2b172c179c1e1d26d1790d331fe77b2aec002eacd2f523",
+      "candidate_fingerprint": "77ca3e4ed4c9fe8901ee288dfdcf5224d2125382f19bd6fda53fda33be280225",
+      "v7b_fingerprint": "dab92c8fcb31904a7459c6b733404ec60aa88b85fbcffc41135ce92e009bd6cd",
+      "feature_fingerprint": "a09e751599b878174376801cdad95a3324824fcca2c41b2a6d965a1fba6d91ef"
+    },
+    "Reddit-S": {
+      "path": "/hdd1/DataInHere/YHF/mrage/artifacts/semantic_graphs/Reddit-S/nc/d474a8683253dbd83584e091c75842a9b8490d3baebfe3567f6bf54f68badaf4/semantic_graph.pt",
+      "cache_hit": true,
+      "identity_fingerprint": "d474a8683253dbd83584e091c75842a9b8490d3baebfe3567f6bf54f68badaf4",
+      "candidate_fingerprint": "908f636ae1add0cc99e4a08b55df70b3abb3c6e519e0a5d0d147f2d0f587d587",
+      "v7b_fingerprint": "1affb6b6989223ce3b2f194c234467170f075dd00f64c6c7dbae30289b64134d",
+      "feature_fingerprint": "b2f04d95f5af556910343a9ff244002e9abdd4464ccd8cf98622f8348282fd7b"
+    },
+    "ele-fashion": {
+      "path": "/hdd1/DataInHere/YHF/mrage/artifacts/semantic_graphs/ele-fashion/nc/3ca06d9c57d36ad063956bea28eb84c5df63844c8ad71c3c55030f5a65b0f3cd/semantic_graph.pt",
+      "cache_hit": true,
+      "identity_fingerprint": "3ca06d9c57d36ad063956bea28eb84c5df63844c8ad71c3c55030f5a65b0f3cd",
+      "candidate_fingerprint": "c9ca5402ca64ccb74676954599ea1cec16cebf9d6b2e3eddc5f76c47d183c589",
+      "v7b_fingerprint": "377366c810c52a6e218098a7f92ffdd2e2cae53851ed19304aa8fa45122302cc",
+      "feature_fingerprint": "9b47c5eee83b4da2626ce073fc60459c426e7bc12272992ab9e7cbfdba6444dd"
+    }
+  },
+  "filter_definitions": [
+    {
+      "filter_id": "F1",
+      "filter_name": "Self",
+      "coefficients": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "filter_id": "F2",
+      "filter_name": "Smooth",
+      "coefficients": [
+        0.5,
+        0.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "filter_id": "F3",
+      "filter_name": "Difference",
+      "coefficients": [
+        0.5,
+        -0.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "filter_id": "F4",
+      "filter_name": "Multi-hop",
+      "coefficients": [
+        0.0,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    }
+  ],
+  "feature_normalization": {
+    "b0": "node-wise_layer_norm_no_affine",
+    "layer_norm_eps": 1e-05,
+    "filtered_feature_standardization": "feature_wise_zscore_train_nodes_only",
+    "standardization_eps": 1e-06,
+    "standardization_dtype": "float32",
+    "zero_aux_block_preserved_exactly_zero": true,
+    "propagation_layer_norm_eps": 1e-05
+  },
+  "probe_configuration": {
+    "model": "single_layer_linear",
+    "optimizer": "adamw",
+    "lr": 0.01,
+    "weight_decay": 0.0001,
+    "epochs": 2000,
+    "full_batch": true,
+    "loss": "cross_entropy",
+    "dropout": 0.0,
+    "label_smoothing": 0.0,
+    "checkpoint_selection": "final_epoch",
+    "evaluation": "validation_only",
+    "test_evaluation": "disabled",
+    "init_policy": "seeded_cpu_linear_init_shared_across_same_shape_candidates"
+  },
+  "evaluation_scope": {
+    "experiment_a_scopes": [
+      "all_validation",
+      "common_supported_validation"
+    ],
+    "experiment_b_scopes": [
+      "all_validation",
+      "physical_supported_validation"
+    ],
+    "mask_rules": {
+      "all_validation": "all validation nodes with a legal class label",
+      "common_supported_validation": "validation nodes with a legal label and non-empty support in physical, text-semantic, and visual-semantic graphs",
+      "physical_supported_validation": "validation nodes with a legal label and non-empty physical-neighborhood support"
+    },
+    "primary_scope_a": "common_supported_validation",
+    "primary_scope_b": "physical_supported_validation",
+    "macro_f1_zero_division": 0,
+    "macro_f1_labels": {
+      "Movies": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "Toys": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "Grocery": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "Reddit-S": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "ele-fashion": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "scope_node_counts": {
+      "Movies": {
+        "all_validation": 3334,
+        "common_supported_validation": 3334,
+        "physical_supported_validation": 3334
+      },
+      "Toys": {
+        "all_validation": 4139,
+        "common_supported_validation": 4138,
+        "physical_supported_validation": 4138
+      },
+      "Grocery": {
+        "all_validation": 3415,
+        "common_supported_validation": 3415,
+        "physical_supported_validation": 3415
+      },
+      "Reddit-S": {
+        "all_validation": 3179,
+        "common_supported_validation": 3179,
+        "physical_supported_validation": 3179
+      },
+      "ele-fashion": {
+        "all_validation": 9777,
+        "common_supported_validation": 9776,
+        "physical_supported_validation": 9776
+      }
+    }
+  },
+  "expected_logical_runs": {
+    "Experiment_A": 240,
+    "Experiment_B": 90,
+    "Total": 330
+  },
+  "completed_logical_runs": {
+    "Experiment_A": 240,
+    "Experiment_B": 90,
+    "Total": 330
+  },
+  "actual_training_count": 330,
+  "reused_run_count": 0,
+  "failed_run_count": 0,
+  "test_evaluation_count": 0,
+  "environment": {
+    "python_version": "3.12.13",
+    "torch_version": "2.4.0+cu121",
+    "cuda_version": "12.1",
+    "cuda_available": true,
+    "gpu_model": "NVIDIA GeForce RTX 3090"
+  },
+  "gpu_model": "NVIDIA GeForce RTX 3090",
+  "runtime": {
+    "total_run_seconds": 1519.0759081179858,
+    "invocations": [
+      {
+        "timestamp": "2026-12-14T09:55:35.436487+00:00",
+        "command": "scripts/run_mrage_figure1.py --datasets Grocery --study all --seeds 42 --device cuda:0",
+        "datasets": [
+          "Grocery"
+        ],
+        "seeds": [
+          42
+        ],
+        "study": "all",
+        "trained_this_invocation": 22,
+        "skipped_this_invocation": 0,
+        "failed_this_invocation": 0,
+        "duration_seconds": 83.03030295303324
+      },
+      {
+        "timestamp": "2026-12-14T09:58:37.543030+00:00",
+        "command": "scripts/run_mrage_figure1.py --datasets Grocery --study all --seeds 43 44 --device cuda:0",
+        "datasets": [
+          "Grocery"
+        ],
+        "seeds": [
+          43,
+          44
+        ],
+        "study": "all",
+        "trained_this_invocation": 44,
+        "skipped_this_invocation": 0,
+        "failed_this_invocation": 0,
+        "duration_seconds": 164.27894145797472
+      },
+      {
+        "timestamp": "2026-12-14T10:20:40.639275+00:00",
+        "command": "scripts/run_mrage_figure1.py --datasets Movies Toys Grocery Reddit-S ele-fashion --study all --seeds 42 43 44 --device cuda:0",
+        "datasets": [
+          "Movies",
+          "Toys",
+          "Grocery",
+          "Reddit-S",
+          "ele-fashion"
+        ],
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "study": "all",
+        "trained_this_invocation": 264,
+        "skipped_this_invocation": 66,
+        "failed_this_invocation": 0,
+        "duration_seconds": 1271.7666637069779
+      }
+    ],
+    "commands": [
+      "scripts/run_mrage_figure1.py --datasets Grocery --study all --seeds 42 --device cuda:0",
+      "scripts/run_mrage_figure1.py --datasets Grocery --study all --seeds 43 44 --device cuda:0",
+      "scripts/run_mrage_figure1.py --datasets Movies Toys Grocery Reddit-S ele-fashion --study all --seeds 42 43 44 --device cuda:0"
+    ]
+  },
+  "pilot_configuration_changes": [
+    {
+      "parameter": "probe.epochs",
+      "original": 200,
+      "final": 2000,
+      "reason": "Grocery seed42 pilot showed clear underfitting at 200 epochs (training loss and accuracy were still changing rapidly; e.g. T-P Smooth train accuracy 94.9% at 200 epochs vs 99.8% at 1600 epochs, V-S Smooth train accuracy 87.6% at 200 vs 95.4% at 1600). The unified epoch count was raised based only on training convergence and numerical stability, not on validation performance ranking. Learning rate stayed 0.01; higher learning rates (0.02/0.05/0.1) did not improve convergence and 0.05/0.1 destabilized the Difference probe. The affected Grocery seed42 pilot was archived and rerun after the change."
+    }
+  ],
+  "data_files_sha256": {
+    "cross_modal_deltas.csv": "13941dcdb389e9e3a94ccd0bfd9a119762de333658deadeaa38dde1ade03d3d7",
+    "cross_modal_deltas_summary.csv": "99a0fcef325e0e0aedd335468913f394d753d3e8c9d03dc30a3bf1893c59e374",
+    "cross_modal_probe_metrics.csv": "9cb9deec7e4491a0d8e1ed766d2c62368ea01578b19507eeca3ab8366c66280b",
+    "cross_modal_probe_summary.csv": "c99a750cbb2467ebc12368ebf741ed42d224e31e94ad9cc32e676b7ede85d39f",
+    "dataset_statistics.csv": "adadb7ffb9b4f6776bf9fee3c51df4da55ee454bae605afe081e0f01ad7e8eb4",
+    "figure1_pooled_summary.csv": "8b0e94c79c5a5370936979df4a1d60e22ffaa1ac8d87f46da6a1e7bc76b4fec0",
+    "figure1a_plot_data.csv": "8d94c97638b1b37ac2346890f341577b7b94193a1db261038cef2037462a141f",
+    "figure1b_plot_data.csv": "0b20377d5ba665bc54abda20eeeca7fcb5bc3b6889c5c26ec52933cbe2c1c2e7",
+    "figure1c_plot_data.csv": "16088c1738602e02b0c214297bfcc275c622167386aa2900fd5426282a93a561",
+    "filter_probe_metrics.csv": "6c3cc2d97d2d09dfa991a79614b5208d96af2018c6f938c45f4cd589c362bc6a",
+    "filter_probe_summary.csv": "be381a094ba9487bc50f7624f58f5a0c897412664153b13001426f161d757a40",
+    "node_filter_coverage.csv": "5e0c29d055c9dc4324fd3a9fe408b8c81aa63bcd03de817b156a5e3135c6299f",
+    "node_filter_coverage_summary.csv": "79f591c866640ae57429c4357b16b740f68f0f6259a1a833663a4a79381ba7f3",
+    "predictions/cross_modal_probe/Grocery_seed42.npz": "3a91a807a347a2a15b110f70b84311f85c286bc9fcb2a3f859043b016e6edc42",
+    "predictions/cross_modal_probe/Grocery_seed43.npz": "4be44da3496b077ee80113648a2a79ebf656f24aae8e9682d83827cc86e35a6f",
+    "predictions/cross_modal_probe/Grocery_seed44.npz": "2897c41e6e627b690360a2c127eec2179109c138ed0b5dff6dcbfa204d11d057",
+    "predictions/cross_modal_probe/Movies_seed42.npz": "42d350708ebc1ce7bb00eaf5c63ee617335a7e06eb9c702230d133e4f1a6e04c",
+    "predictions/cross_modal_probe/Movies_seed43.npz": "6237e39a8eb9e88749f3f047e197a46bdf23178abfb89abfa3ae1df2ec9dd925",
+    "predictions/cross_modal_probe/Movies_seed44.npz": "a94ae9c4693336222db8eca749ec30a5f5260f3f95e3119b4ea4d64664e0bc2d",
+    "predictions/cross_modal_probe/Reddit-S_seed42.npz": "a8d28d8f635957b2e46314b957948dd214f1774e47ac6ae8813305e1ffa1b6e9",
+    "predictions/cross_modal_probe/Reddit-S_seed43.npz": "dd71dccae7943a559eddfc3ba6cdd354c9245b052386a155c84b04ed2e3a1034",
+    "predictions/cross_modal_probe/Reddit-S_seed44.npz": "3aa7e11e3046778e35f0b1af5710b755924ad9070e59ef6f82bdf459cd549100",
+    "predictions/cross_modal_probe/Toys_seed42.npz": "0a0217bc486b34d34892a1591e30d2401ec7ed7fddc3bc503d4794fb38dbb732",
+    "predictions/cross_modal_probe/Toys_seed43.npz": "cff3df5b90c40b863b6f9e18d2a43e16e8bdb513e6c4608bd70f3a8106743c80",
+    "predictions/cross_modal_probe/Toys_seed44.npz": "0cf15cda63e1c42ed2a576df6da81e08860e3ce5358ea115253f5b4d4932354c",
+    "predictions/cross_modal_probe/ele-fashion_seed42.npz": "fba7282e933d46f229642748148bbeb9bd5bdd05ead29378120a503d927f523e",
+    "predictions/cross_modal_probe/ele-fashion_seed43.npz": "6d452902da3f51b65593010585da7b27c8a1af9d89e2713689617cd81c4c3e01",
+    "predictions/cross_modal_probe/ele-fashion_seed44.npz": "518b756fa6fc28c181ad6743228a23fd7be350f2dcc548c64e5d299a5c0f5d2b",
+    "predictions/filter_probe/Grocery_seed42.npz": "ff6aecced2cf150f980fe81a264140a2f69d10c872739b84e73552624a9ad9dd",
+    "predictions/filter_probe/Grocery_seed43.npz": "70f504041cb5c7ecf19dec72727228be67b4213e00ed638450461899758c4331",
+    "predictions/filter_probe/Grocery_seed44.npz": "b2d70927ef2991fa2b43924522b9f6bb1418cd76d4b28d2aecfdc1d10711d801",
+    "predictions/filter_probe/Movies_seed42.npz": "4eda971dd86cf77edda08d7211f88a41d9a2c6c015d23c7eefc936cae4e8dd0b",
+    "predictions/filter_probe/Movies_seed43.npz": "e87c62a11ef25c469ccf69fe740ccc0431db440d643eb2cac6e11b133bd158c0",
+    "predictions/filter_probe/Movies_seed44.npz": "50e412d4a29b5575076a8f8059dd49545800f93ac92b19c115b3e5a6c08b339d",
+    "predictions/filter_probe/Reddit-S_seed42.npz": "0df8e08924be5c1987a77a26636d2cd5e8da6410c28a608a06e0d120ccd56c7e",
+    "predictions/filter_probe/Reddit-S_seed43.npz": "64f080834281e9b555f2cfc810010cd86d84ae1bda871806764dc1cb564b7a4a",
+    "predictions/filter_probe/Reddit-S_seed44.npz": "096c08dc6a0e71c87f139141d6810a5a2be6ccaa65ba82396fc9d96669cdd1e0",
+    "predictions/filter_probe/Toys_seed42.npz": "bf8e4847e86e320375743c351116ac454941fb433e949c88e469cfed2ae0db60",
+    "predictions/filter_probe/Toys_seed43.npz": "6ec04f5702283620e88e26dcbddff7b376e768e8ebd23455d4bb7eac31bc34b5",
+    "predictions/filter_probe/Toys_seed44.npz": "e5d72111276d325ce46f826f076cd364282c54f582e3bfd156f9532aa5d63cd4",
+    "predictions/filter_probe/ele-fashion_seed42.npz": "fe9c4c6dd28c3a7f7c13d542fd481d4ff26e2cd4b0e2ae4fe60f1d76c4424879",
+    "predictions/filter_probe/ele-fashion_seed43.npz": "6ee6c5c0e1a8c87ec9600be246092f0f33a6df56b0a07be829ba665cc12f9e43",
+    "predictions/filter_probe/ele-fashion_seed44.npz": "d079d9688be8c6d5aa6d1e7316bf5fb6a37df1e1c31c899c97ccbe0be6a2542c"
+  },
+  "other_file_sha256": {
+    "config.yaml": "33a2ee49914478728e8c0f624e0c33c6e2b45e86d51b0e0e6aa15ae6d5d94c83",
+    "figure1_empirical_report.md": "684ecac738102bfb7f2440bca643b5d5ff573f48ec6baefaac61e54d458d67e3"
+  },
+  "acceptance_checks": {
+    "all_five_datasets_included": true,
+    "all_three_training_seeds_completed": true,
+    "experiment_a_240_logical_runs_complete": true,
+    "experiment_b_90_logical_runs_complete": true,
+    "unique_logical_run_ids": true,
+    "predictions_aligned_to_global_node_ids": true,
+    "metrics_finite_no_nan_inf": true,
+    "self_consistency_passed": true,
+    "filter_formula_test_passed": "see pytest tests/test_mrage_figure1.py",
+    "graph_operator_test_passed": "see pytest tests/test_mrage_figure1.py",
+    "evaluation_masks_independently_recoverable": true,
+    "same_node_neighborhood_param_counts_equal": true,
+    "coverage_ratios_sum_to_one": true,
+    "coverage_gap_nonnegative": true,
+    "accuracy_recomputable_from_correctness": true,
+    "accuracy_delta_recomputable": true,
+    "cross_modal_delta_recomputable": true,
+    "seed_summary_uses_ddof1": true,
+    "pooled_summary_equal_weight": true,
+    "test_evaluation_count_zero": true,
+    "test_evaluation_count": 0,
+    "formal_mrage_unmodified": true,
+    "existing_experiment_data_unmodified": true
+  },
+  "self_consistency_detail": {
+    "Movies_seed42": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 3334,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 3334,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "Movies_seed43": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 3334,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 3334,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "Movies_seed44": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 3334,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 3334,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "Toys_seed42": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 4139,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 4139,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "Toys_seed43": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 4139,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 4139,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "Toys_seed44": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 4139,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 4139,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "Grocery_seed42": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 3415,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 3415,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "Grocery_seed43": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 3415,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 3415,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "Grocery_seed44": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 3415,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 3415,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "Reddit-S_seed42": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 3179,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 3179,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "Reddit-S_seed43": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 3179,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 3179,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "Reddit-S_seed44": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 3179,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 3179,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "ele-fashion_seed42": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 9777,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 9777,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "ele-fashion_seed43": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 9777,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 9777,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    },
+    "ele-fashion_seed44": {
+      "T-P_vs_T-S_mismatch_nodes": 0,
+      "T-P_vs_T-S_n_nodes": 9777,
+      "V-P_vs_V-S_mismatch_nodes": 0,
+      "V-P_vs_V-S_n_nodes": 9777,
+      "total_mismatch_nodes": 0,
+      "passed": true
+    }
+  },
+  "generated_at": "2026-12-14T13:24:44.839443+00:00"
+}
