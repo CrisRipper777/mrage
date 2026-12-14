@@ -1,0 +1,57 @@
+{
+  "contract_version": "1.0",
+  "expert_skill": "sci-skills-scientific-figures",
+  "project_id": null,
+  "paper_family": null,
+  "stage_id": null,
+  "task_id": null,
+  "task_status": "COMPLETE",
+  "inputs_reviewed": [
+    "Figure 4 V3 redesign request",
+    "Accepted mechanism reports and manifest",
+    "CSV fields for scope cross_active_validation and all_validation",
+    "Current branch V2 and inherited Figure 3 expert palette",
+    "V3.1 four-axis layout request; current V3 archive"
+  ],
+  "outputs": [
+    "plot_figure4_v31.py",
+    "qa_figure4_v31.py",
+    "figure4.pdf",
+    "figure4.svg",
+    "figure4.png",
+    "captions.md",
+    "figure4_v31_report.md",
+    "archive/figure4_v3/",
+    "figure4_v31_audit/",
+    "figure4_v31_export_qa.json",
+    "qa/figure4_v3_v31_comparison.png",
+    "Default and historical entry verification logs"
+  ],
+  "evidence_status": [
+    {
+      "status": "EXECUTED_LOCAL",
+      "evidence": "Actual plotting and numerical/export QA PASS; PDF/reading/grayscale/comparison inspected"
+    },
+    {
+      "status": "VERIFIED_USER_MATERIAL",
+      "evidence": "Figure 3 preserved; 16 paired dumbbells and 48 source segments read directly from accepted CSVs"
+    }
+  ],
+  "assumptions": [],
+  "author_input_needed": [
+    "Review V3 visual result before manuscript insertion"
+  ],
+  "manual_actions": [],
+  "quality_checks": [
+    "Exactly four axes; 32 endpoints and 48 source segments equal V3",
+    "All Figure 3 assets and make_figure3 AST unchanged",
+    "Private circles and collaborative diamonds; main/seed height ratio 3.67",
+    "Default CLI outputs V3.1 only; V2/V3 history paths isolated and actually tested",
+    "PDF/SVG vector export and 600 DPI PNG PASS; no overlapping/out-of-page text"
+  ],
+  "conflicts": [],
+  "conflict_resolution_status": "NOT_REQUIRED",
+  "merge_permission": "orchestrator_only",
+  "recommended_next_action": "Review published V3/V3.1 comparison",
+  "stage_acceptance_recommendation": "NOT_ASSESSED"
+}

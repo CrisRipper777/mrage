@@ -1,0 +1,23 @@
+{
+  "figure3.pdf": "f4552bf79254977f15288d786b88145eb654d63c5b2604df4d0dd2cc215bff44",
+  "figure3.png": "a4c3fb43f8aac854db606596e221ea45a002252219f28ea00d098b938ef0312f",
+  "figure3.svg": "d84d3b122a08fe0c9708ccbd0b0f472bef068e48b559e723d3ee841e4f2b0ee0",
+  "figure34_expert_result.json": "6d2de4c0ca61c6fdd9db32ff25dc277faa94d234e98a546fa188a52e26777c1d",
+  "plot_figure34.py": "25e0f9985fcf5a53607f60b84111b240e5fd7337bcc11db155d0cec960714ea5",
+  "qa_figure34.py": "408d98cb5c88db29fb807a30f802de877195b4d25ad34994e330831f6deed96b",
+  "qa/figure3_grayscale.png": "f25666724be1977a4683a97a77b9d37fe12a045462c35756cb81b1f111160b12",
+  "qa/figure3_pdf_preview.png": "abf105c56897425f1b0307af515450d27c85ba7d9e4e50af2e0a39004000e54f",
+  "qa/figure3_reading_size.png": "34f5be4116f4516584b324ece546a17ac944920f0e0f24281f828cf085659b0e",
+  "qa/figure3_v1_v2_comparison.png": "7575be505063e4653870acfe8a8200efd84d100cf11ca51685ad321d1c4f4aab",
+  "archive/figure4_v2/plot_figure34.py": "25e0f9985fcf5a53607f60b84111b240e5fd7337bcc11db155d0cec960714ea5",
+  "archive/figure4_v2/qa_figure34.py": "408d98cb5c88db29fb807a30f802de877195b4d25ad34994e330831f6deed96b",
+  "archive/v1/figure3.pdf": "c2ceedd0c3bd5b11ba598e06a6886d39986647eaa322deee4661fa76763c5057",
+  "archive/v1/figure3.png": "fe4219ef98f963f36480a7053af5e8d4b0c23bf22603e1efeb7fca8b120366af",
+  "archive/v1/figure3.svg": "785cd495d1f73a07ae9e829cf0091203412625a685de37d7fc1acbb5e26124bf",
+  "archive/v1/figure34_expert_result.json": "f5b518f2d03e79cf0d0f45bd8fd7b357e0b3e1df1e36532c474e9b75c13aaec7",
+  "archive/v1/plot_figure34.py": "bd773ab73226bc1215d1868eeec17315d1079cb0b86f1c7bc0f62ff9b75e9d16",
+  "archive/v1/qa_figure34.py": "73031d49c8fce67a1bbb7e8fa6e33ce924d8f72ee8db57f2b304e61d86982f5c",
+  "archive/v1/qa/figure3_grayscale.png": "3c4dfba69921970870cd392136898473f5923a660d06dc6149236900e5918ed5",
+  "archive/v1/qa/figure3_pdf_preview.png": "ac05983d9a9335572481e60b2988c5288bb1b24b81a0fb8947fc413c62419dfc",
+  "archive/v1/qa/figure3_reading_size.png": "b99e8149b0d183db4716e7bcf845fee4ed9c2a4dc94ad1e9979fd2f6660bfa4a"
+}

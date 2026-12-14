@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Render Figure 4 V3 only; preserve every Figure 3 asset and its V2 renderer.
+"""Historical V3 renderer; writes figures/historical/figure4_v3_reproduction/.
 
 python experiments/mrage_figure34_mechanism/figures/plot_figure4_v3.py
+The formal Figure 4 renderer is now plot_figure4_v31.py.
 """
 from __future__ import annotations
 import json
@@ -108,6 +109,10 @@ def make_figure4(s):
 
 def main():
     protected = json.loads((ROOT / "figure4_v3_protected_figure3.json").read_text(encoding="utf-8"))
+    # The shared CLI now dispatches V3.1; its scientific functions remain unchanged.
+    protected.pop("plot_figure34.py", None)
+    output = ROOT / "historical/figure4_v3_reproduction"
+    output.mkdir(parents=True, exist_ok=True)
     for rel, digest in protected.items():
         base.require(base.sha256(ROOT/rel) == digest, "Protected Figure 3 file changed: "+rel)
     selected, hashes, checks, profile = load_data()
@@ -116,7 +121,7 @@ def main():
     fig.canvas.draw()
     output_hashes = {}
     for extension in ("pdf", "svg", "png"):
-        path = ROOT/f"figure4.{extension}"
+        path = output/f"figure4.{extension}"
         fig.savefig(path, dpi=600, facecolor="white")
         output_hashes[path.name] = base.sha256(path)
     base.plt.close(fig)
@@ -133,7 +138,7 @@ def main():
               "figure3_protected_files_unchanged":len(protected),
               "plot_script_sha256":base.sha256(Path(__file__)),
               "reproduce":"python experiments/mrage_figure34_mechanism/figures/plot_figure4_v3.py"}
-    (ROOT/"figure4_v3_data_validation.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    (output/"figure4_v3_data_validation.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"status":"PASS", "size_inches":report["size_inches"], "font":font,
                       "figure3_protected_files_unchanged":len(protected), "output_sha256":output_hashes},indent=2))
 

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Read immutable MRAGE mechanism CSVs, audit them, and reproduce Figures 3/4.
+"""Current CLI: render Figure 4 V3.1 only; preserve the formal Figure 3.
 
 From the repository root:
     python experiments/mrage_figure34_mechanism/figures/plot_figure34.py
+Historical V2 (both figures) requires --historical-v2 and writes under
+figures/historical/figure34_v2_reproduction/ by default.
 No training, new inference, data rewriting, pooling of nodes, or normalization.
 """
 from __future__ import annotations
@@ -408,7 +410,8 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=None)
     args = parser.parse_args()
     experiment = args.experiment_dir.resolve()
-    output = args.output_dir.resolve() if args.output_dir else experiment / "figures"
+    output = args.output_dir.resolve() if args.output_dir else experiment / "figures/historical/figure34_v2_reproduction"
+    require(output != experiment / "figures", "Historical V2 output cannot overwrite the formal figure directory")
     output.mkdir(parents=True, exist_ok=True)
     selected, hashes, checks, profile = load_and_validate(experiment)
     font = set_style()
@@ -447,4 +450,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "--historical-v2" in sys.argv:
+        sys.argv.remove("--historical-v2")
+        main()
+    else:
+        from plot_figure4_v31 import main as render_current_figure4
+        render_current_figure4()

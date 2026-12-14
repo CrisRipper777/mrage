@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "figure_version": "Figure 4 V3.1",
+  "size_inches": [
+    7.1,
+    3.7
+  ],
+  "axes_count": 4,
+  "font": "Times New Roman",
+  "figure3_protected_files_unchanged": 21,
+  "output_sha256": {
+    "figure4.pdf": "d765f8e034b6716fda83b953eeba3b9f182025a78d83dad8a40134323927637b",
+    "figure4.svg": "d56a760fe3138d309c9f5a3a42b5ae7750d03af5727d68b7951fedb1b2197654",
+    "figure4.png": "6d6668cedced0ec14b5e87951f01bd985b4b4fc87808c9dc38b5149f4a0a997d"
+  }
+}

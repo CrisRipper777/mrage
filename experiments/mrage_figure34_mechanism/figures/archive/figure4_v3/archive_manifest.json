@@ -1,0 +1,28 @@
+{
+  "version": "Figure 4 V3",
+  "commit": "1f534554687d15954be5f01c6e0c6d63719d7f40",
+  "sha256": {
+    "plot_figure34.py": "25e0f9985fcf5a53607f60b84111b240e5fd7337bcc11db155d0cec960714ea5",
+    "qa_figure34.py": "408d98cb5c88db29fb807a30f802de877195b4d25ad34994e330831f6deed96b",
+    "plot_figure4_v3.py": "8fa14e9d16cf821d0d912e18e2013a323e695b7e23580bcfa7827611c4f0fccb",
+    "qa_figure4_v3.py": "4caa48ce5539a383965381cf79c785ae61895caf6dcf34aa997ab84bd5d97b4a",
+    "captions.md": "10040bdeb6081b028ff243fa0e07cc4472b0f81b98fe7af4c357d0cca7a79891",
+    "plotting_report.md": "83a7968e9b74a76cc6593a4c47cc572b71fabe8cfe4ab4b308ea3a5d0687add3",
+    "figure4.pdf": "41f33897847b804781232bfa7855d144d992777f349396bae3d3b0211f4b6f23",
+    "figure4.svg": "07d0137c05ad0dee5f66c57c1fb8f978269e0517cacb2a0ae74d756dbce5b621",
+    "figure4.png": "451285209d69a6c9d4bf86a5375e31d62fa23b28fb99d9a3f0b35943c64934cc",
+    "figure4_v3_data_validation.json": "d454110f86fd79a4e18f05421314c1859959b4b032bf8359ba21adf6f7112e88",
+    "figure4_v3_execution_log.txt": "3a063d7a9624feac80e3c7c67fcff224e4d9f0b9940968100a7dad1cc3f8cc2d",
+    "figure4_v3_expert_result.json": "e4b5130ab978ca65df43da6b428b025b8f32458d10e766adf93a8fcb6366677a",
+    "figure4_v3_export_qa.json": "9389fdac8f397f47f0ee172cb7e79e7075257e509706914f1d29526ea84c4031",
+    "figure4_v3_protected_figure3.json": "0dbee887b1c29f452895ed55964164e1bf8dba4f005605323434b17c0b274b20",
+    "figure4_v3_qa_log.txt": "9389fdac8f397f47f0ee172cb7e79e7075257e509706914f1d29526ea84c4031",
+    "figure4_v3_report.md": "6c58a2e669ec0a375f139ab809756187cb7db95916fe240c6edf3e5b50f7a0b5",
+    "figure4_v3_audit/dumbbell_endpoints.csv": "4be234946e8cccf63fc6f8e708ca9d4efe27c1fdcdb090f8d55c65f59509ab15",
+    "figure4_v3_audit/stacked_source_widths.csv": "52969c4d6ce6a1ab3c564f3de2c622745eb2752bc568a537db739b582b2fe356",
+    "qa/figure4_pdf_preview.png": "8316f7091b518c703087ead861f5e2d92e81f8827cdcb48bf9860ce2f9f57c0e",
+    "qa/figure4_reading_size.png": "84791a577e86bf0686bfe67ab7c717f455e6d1460a2a4ba7539bb226185761ad",
+    "qa/figure4_grayscale.png": "ab9901874af01504f382ff19b9282cebb6d6297b0a404772de289388fb25c236",
+    "qa/figure4_v2_v3_comparison.png": "02d57eeff97dee20b9ab29cdb263be853eb0031850fee26a822a7c04399f2bff"
+  }
+}
