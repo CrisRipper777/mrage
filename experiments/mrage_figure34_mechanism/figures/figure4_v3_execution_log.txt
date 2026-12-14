@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "size_inches": [
+    7.1,
+    3.2
+  ],
+  "font": "Times New Roman",
+  "figure3_protected_files_unchanged": 21,
+  "output_sha256": {
+    "figure4.pdf": "41f33897847b804781232bfa7855d144d992777f349396bae3d3b0211f4b6f23",
+    "figure4.svg": "07d0137c05ad0dee5f66c57c1fb8f978269e0517cacb2a0ae74d756dbce5b621",
+    "figure4.png": "451285209d69a6c9d4bf86a5375e31d62fa23b28fb99d9a3f0b35943c64934cc"
+  }
+}

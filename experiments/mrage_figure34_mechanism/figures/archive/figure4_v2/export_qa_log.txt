@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "exports": {
+    "figure3": {
+      "size_inches": [
+        7.100000169542101,
+        3.4000000423855252
+      ],
+      "png_pixels": [
+        4260,
+        2040
+      ],
+      "png_dpi": 600,
+      "fonts": [
+        {
+          "name": "BIWFUN+TimesNewRomanPSMT",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BIWFUN+TimesNewRomanPS-BoldMT",
+          "type": "Type0",
+          "embedded": true
+        }
+      ],
+      "minimum_text_pt": 7.5,
+      "text_bounds_passed": true,
+      "text_overlap_count": 0,
+      "pdf_raster_objects": 0,
+      "svg_raster_objects": 0,
+      "svg_editable_text_nodes": 146,
+      "pdf_vector_paths": 759,
+      "pdf_png_mean_abs_rgb_difference": 2.687898715824358
+    },
+    "figure4": {
+      "size_inches": [
+        7.100000169542101,
+        2.8000000847710504
+      ],
+      "png_pixels": [
+        4260,
+        1680
+      ],
+      "png_dpi": 600,
+      "fonts": [
+        {
+          "name": "BIWFUN+TimesNewRomanPSMT",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BIWFUN+TimesNewRomanPS-BoldMT",
+          "type": "Type0",
+          "embedded": true
+        }
+      ],
+      "minimum_text_pt": 7.5,
+      "text_bounds_passed": true,
+      "text_overlap_count": 0,
+      "pdf_raster_objects": 0,
+      "svg_raster_objects": 0,
+      "svg_editable_text_nodes": 40,
+      "pdf_vector_paths": 185,
+      "pdf_png_mean_abs_rgb_difference": 1.5913967136150236
+    }
+  },
+  "v1_v2_invariance": {
+    "archive_files_verified": 30,
+    "all_6_display_value_tables_byte_identical": true,
+    "statistical_function_asts_unchanged": true,
+    "all_36_seed_marker_y_coordinates_unchanged": true,
+    "seed_markers_with_axis_clip_disabled": 36,
+    "seed_markers_extending_below_axis_but_inside_page": 6
+  },
+  "sha256": {
+    "figure3.pdf": "f4552bf79254977f15288d786b88145eb654d63c5b2604df4d0dd2cc215bff44",
+    "figure3.png": "a4c3fb43f8aac854db606596e221ea45a002252219f28ea00d098b938ef0312f",
+    "figure3.svg": "d84d3b122a08fe0c9708ccbd0b0f472bef068e48b559e723d3ee841e4f2b0ee0",
+    "figure4.pdf": "13c2398e38044e43a8b7a45f0128a09c91f3fea7e61cb34a5eba924839979aec",
+    "figure4.png": "3f1b7a6c7d0a2408a4247dce50a54f608aecac0b7fc01319766a8e96373a0837",
+    "figure4.svg": "588e6f671077a39d3c6f233f044145b1c6a6002b5363ca83d99b3b459f6082c8"
+  }
+}

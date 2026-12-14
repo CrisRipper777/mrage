@@ -1,0 +1,24 @@
+{
+  "version": "Figure 4 V2",
+  "commit": "5b5a0521b40d8b15dbbcff6e03588dd5a387f041",
+  "sha256": {
+    "plot_figure34.py": "25e0f9985fcf5a53607f60b84111b240e5fd7337bcc11db155d0cec960714ea5",
+    "qa_figure34.py": "408d98cb5c88db29fb807a30f802de877195b4d25ad34994e330831f6deed96b",
+    "captions.md": "cffffa2fb8435741ebb371cc39d376687d85b52fcc19f2fb209f0eb45641733e",
+    "plotting_report.md": "7640934640018542dbcd407c240ceaa5b940d8afb099b04dd0b6147dd0db2317",
+    "data_validation.json": "43025bfb384c09f0f7b0cebd720f70c84d955a819de551d89b8c904e32b8856f",
+    "export_qa_report.json": "c1ef554b8900a7b13487c39cb7ac29f9db454c59669f0ab3b2664d4456eea189",
+    "execution_log.txt": "15c5f37af2e65b68504dcc106f6a96acda77214f3cf93c0989e3dd5c710f66b8",
+    "export_qa_log.txt": "c1ef554b8900a7b13487c39cb7ac29f9db454c59669f0ab3b2664d4456eea189",
+    "figure4.pdf": "13c2398e38044e43a8b7a45f0128a09c91f3fea7e61cb34a5eba924839979aec",
+    "figure4.svg": "588e6f671077a39d3c6f233f044145b1c6a6002b5363ca83d99b3b459f6082c8",
+    "figure4.png": "3f1b7a6c7d0a2408a4247dce50a54f608aecac0b7fc01319766a8e96373a0837",
+    "qa/figure4_pdf_preview.png": "eb579fcdb93ea26c8ce32f3a8a09be3e25f482614426cee1ce7c85961250f22c",
+    "qa/figure4_reading_size.png": "0e8542c435e1e52e36ae01b6b678d3d7b9ae2498c7084c1da6dfb75f75c83d69",
+    "qa/figure4_grayscale.png": "3e5d0da9285dafd3d415cbe36a07c9828c1745e2268368667934db56e474c870",
+    "qa/figure4_v1_v2_comparison.png": "93fd340a2be8409208d9e9ae928a83344f08e09f10f63a143760929b37451687",
+    "audit/panel_4a_display_values.csv": "1c4cd029280eff5ab548fb3dae9d90db81ac2202a0afd63a4f0b33d7dd9e24b5",
+    "audit/panel_4b_display_values.csv": "7bd51534dfbddca8902c7a34ae901a81c0da31de6d20cf76e2fb8108cea8eccc",
+    "audit/panel_4b_seeds_display_values.csv": "1d639217ac7a8c81a747c60196726204f28e317e23845d230ad653461fa89d72"
+  }
+}

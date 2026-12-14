@@ -1,3 +1,5 @@
+> 当前版本：Figure 3 保持 V2 不变；Figure 4 已重新设计为 V3，详见 [Figure 4 V3 报告](figure4_v3_report.md) 与单图复现命令。以下为原 V2 绘图记录，完整备份同时保存在 archive/figure4_v2/。
+
 # MRAGE Figure 3 / Figure 4 — v2 绘图报告
 
 本轮为视觉优化。研究者已认可 v1 的科学内容；数据、seed、scope、统计定义及五个面板类型保持不变。未训练、推理或开展新实验，未修改模型、实验原始 CSV 或论文主表。
