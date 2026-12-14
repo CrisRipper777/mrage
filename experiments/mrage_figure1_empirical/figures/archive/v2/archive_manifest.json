@@ -1,0 +1,33 @@
+{
+  "source_commit": "e0e8a5d00ef352953559f4b488c65012f828eb0e",
+  "sha256": {
+    "execution_log.txt": "0293212f9678c5e622a719fa1cab772bc66de9f18163b5d4e619486591d8792c",
+    "export_qa_log.txt": "4f046df357b8012312d2d3571f648d9d731e2f863a0f5eb97d971a276e2fc21c",
+    "export_qa_report.json": "4f046df357b8012312d2d3571f648d9d731e2f863a0f5eb97d971a276e2fc21c",
+    "figure1.pdf": "047ff50ba3737918712865240a104f14ddad1bf97cb27e88fd812d2cd560e74a",
+    "figure1.png": "b9a3cbcc48df8b9d800edd2a78e95269ffb9631cf03051ea40c4591616a23af3",
+    "figure1.svg": "fd5cbc22a281d779d66802a98aa1137f9951531e6bf518608c9a42273a273e82",
+    "figure1a.pdf": "452dc138ddc42f449f2baf73548e2a19eeaf14a14ffef1b577b4ae49d1f737be",
+    "figure1a.png": "4674ff7c0f730293d655651bf0f2c32f250524672f1b33fa974e7e28171196a3",
+    "figure1b.pdf": "95456bc0fa68012628456d78a1f7c7e717ad8de31dd1d6ee182e4a3171aaba08",
+    "figure1b.png": "b2ffb5178865f7aa9dd5392c22fe0d3d527fa8f6f3281ca764388e7529e6b424",
+    "figure1c.pdf": "86b9158a377ba8eb32bf882160920287ed36f0f969f34371875657341885bec3",
+    "figure1c.png": "a6c7c4e1c3ba26f89b7486b686a6337f357ef2c003cef365cc08a56c934cd127",
+    "figure1_caption.md": "711cefe3c973a6076fce8a897a4342b8199ccf2fb8a55f6cb0fbfa350b94f630",
+    "figure1_expert_result.json": "0030fcb1b7ac6d008493cc27e55d0e07e8612a58648d95fd7ffe4f18d19bd046",
+    "plot_mrage_figure1.py": "be7e808a70a5956d7d6d8b356395277bb9fe487b87bf1798777f51c4c07adad5",
+    "qa_mrage_figure1.py": "72cbcc5ec971add4028d541184c751dd5541278570fa947371b7d3eb58610762",
+    "README.md": "8eceb75bd338542d25bfe21474c4b80023f2f5a3cfb32ef3f327514c6f3a7bc1",
+    "refinement_method_audit.json": "9e6e2cd5fc7c9887a124c82f5426350f1189c734fccf554ae432130b8885da54",
+    "validation_report.json": "1c8efb37464d6710d2788bd14b94b6cd8135ebe810441c99e3116a85eb62532e",
+    "visual_qa.md": "48230e515c3731faed3d519161519fc45d15689746d6b7cb952cfcc357c05b06",
+    "qa/figure1a_pdf_preview.png": "a4f7ff55e505d2e5998b0e67b64f7187037915ece016b6b8730100607652282c",
+    "qa/figure1b_pdf_preview.png": "01ef38619bb26cb22cd4e2d8e4e3b0214396d5264e82e6b91247cec4a8cffbc5",
+    "qa/figure1c_pdf_preview.png": "e0a6684101090a5d8a44a1c71fab41e2796d2ca04c120e7231471d6630557d0f",
+    "qa/figure1_grayscale.png": "4165810546fef9d6cf512da49928aa5c59a16cc5bdaa5610f3416198449d184f",
+    "qa/figure1_pdf_preview.png": "8180c50cc431dd6d691b8a947ba7af66a8eb634ae861389080d0bf1891659f52",
+    "qa/figure1_reading_size.png": "d4cb1fbb7e9848a53560547269ef16e46a76c3d6d6d0e397220b3f6f65710446",
+    "qa/figure1_v1_v2_comparison.png": "f2d33403a1f4620d1ec5202466a8c7fc16c5edd0445b50ee095a79db7667f602",
+    "qa/standalone_panels.png": "c35742296c96e00a0128a289e1e8c7a17556613711db98a2d0a6c33364690779"
+  }
+}

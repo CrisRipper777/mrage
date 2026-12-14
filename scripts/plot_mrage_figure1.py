@@ -236,9 +236,16 @@ def draw_dataset_separators(fig, axes, datasets, span=None):
                                   color="#D9E0E6",linewidth=.55,zorder=1))
 
 
-def plot_filtering_heatmap(fig, ax, frame, datasets, colorbar_rect, standalone=False):
+def heatmap_colormap(name):
+    if name == "V2-Blues":
+        return colors.LinearSegmentedColormap.from_list("mrage_accuracy", BLUES)
+    return matplotlib.colormaps[name]
+
+
+def plot_filtering_heatmap(fig, ax, frame, datasets, colorbar_rect, standalone=False,
+                           cmap_name="YlGnBu", best_border="#E6A44E"):
     positions = setup_rows(ax, datasets, contexts=True, dataset_labels=True)
-    cmap = colors.LinearSegmentedColormap.from_list("mrage_accuracy", BLUES)
+    cmap = heatmap_colormap(cmap_name)
     norm = colors.Normalize(0,100)
     for (dataset, context), y in positions.items():
         rows = frame[frame.dataset.eq(dataset) & frame.context.eq(context)].set_index("filter_id").loc[list(FILTERS)]
@@ -249,15 +256,17 @@ def plot_filtering_heatmap(fig, ax, frame, datasets, colorbar_rect, standalone=F
             best = bool(val == vals.max())  # unrounded, exact ties only
             if best:
                 ax.add_patch(Rectangle((j-.5+.025,y-.5+.04), .95,.92, fill=False,
-                                      edgecolor=PALETTE["best"], linewidth=.9, zorder=3))
+                                      edgecolor=best_border, linewidth=.9, zorder=3))
             rgb = np.asarray(rgba[:3])
             linear = np.where(rgb <= .04045, rgb/12.92, ((rgb+.055)/1.055)**2.4)
             lum = linear @ np.array([.2126,.7152,.0722])
             white_contrast = 1.05/(lum+.05)
-            dark_rgb = np.asarray(colors.to_rgb(PALETTE["text"]))
+            # Legacy reference preserves V2 ink; new palettes maximize black/white contrast.
+            dark_ink = PALETTE["text"] if cmap_name == "V2-Blues" else "black"
+            dark_rgb = np.asarray(colors.to_rgb(dark_ink))
             dark_lum = np.where(dark_rgb<=.04045,dark_rgb/12.92,((dark_rgb+.055)/1.055)**2.4) @ np.array([.2126,.7152,.0722])
             dark_contrast=(lum+.05)/(dark_lum+.05)
-            ink = "white" if white_contrast > dark_contrast else PALETTE["text"]
+            ink = "white" if white_contrast > dark_contrast else dark_ink
             ax.text(j,y,f"{val:.1f}",ha="center",va="center",fontsize=7.3,
                     color=ink,fontweight="bold" if best else "normal")
     ax.set_xlim(-.5,3.5)
@@ -274,7 +283,7 @@ def plot_filtering_heatmap(fig, ax, frame, datasets, colorbar_rect, standalone=F
     cb.ax.tick_params(labelsize=7,length=2,pad=1.8)
     cb.set_label("Accuracy (%)",fontsize=8,labelpad=2)
     if standalone:
-        ax.legend(handles=[Patch(facecolor="white",edgecolor=PALETTE["best"],linewidth=.9,label="Best filter")],
+        ax.legend(handles=[Patch(facecolor="white",edgecolor=best_border,linewidth=.9,label="Best filter")],
                   loc="upper center",bbox_to_anchor=(.5,-.275),handlelength=1.05,handleheight=.75,borderaxespad=0)
 
 
@@ -353,7 +362,7 @@ def plot_cross_modal_bars(ax, frame, datasets, standalone=False):
     return drawn
 
 
-def build_combined_figure(selected,datasets):
+def build_combined_figure(selected,datasets,cmap_name="YlGnBu",best_border="#E6A44E"):
     fig=plt.figure(figsize=(7.2,CANVAS_HEIGHT))
     bottom,height=BODY_BOTTOM,BODY_HEIGHT
     a=fig.add_axes([.110,bottom,.270,height])
@@ -362,19 +371,21 @@ def build_combined_figure(selected,datasets):
     c=fig.add_axes([.770,bottom,.217,height])
     for letter,center in zip("abc",(.245,.560,.8685)):
         fig.text(center,.980,TITLES[letter],ha="center",va="top",fontsize=8.5,fontweight="bold",linespacing=1.1)
-    plot_filtering_heatmap(fig,a,selected["a"],datasets,[.125,.145,.240,.017])
+    plot_filtering_heatmap(fig,a,selected["a"],datasets,[.125,.145,.240,.017],
+                          cmap_name=cmap_name,best_border=best_border)
     plot_nodewise_dumbbell(b,gap,selected["b"],datasets)
     plot_cross_modal_bars(c,selected["c"],datasets)
     draw_dataset_separators(fig,[a,b,gap,c],datasets,span=[.110,.987])
     return fig
 
 
-def build_single_figure(letter,selected,datasets):
+def build_single_figure(letter,selected,datasets,cmap_name="YlGnBu",best_border="#E6A44E"):
     fig=plt.figure(figsize=(3.2,CANVAS_HEIGHT))
     fig.text(.55,.980,TITLES[letter],ha="center",va="top",fontsize=8.5,fontweight="bold",linespacing=1.1)
     if letter=="a":
         ax=fig.add_axes([.24,BODY_BOTTOM,.72,BODY_HEIGHT])
-        plot_filtering_heatmap(fig,ax,selected[letter],datasets,[.30,.145,.60,.017],standalone=True)
+        plot_filtering_heatmap(fig,ax,selected[letter],datasets,[.30,.145,.60,.017],standalone=True,
+                              cmap_name=cmap_name,best_border=best_border)
     elif letter=="b":
         ax=fig.add_axes([.24,BODY_BOTTOM,.57,BODY_HEIGHT])
         gap=fig.add_axes([.85,BODY_BOTTOM,.12,BODY_HEIGHT])
@@ -404,10 +415,10 @@ def check_figure_bounds(fig):
     return dict(text_within_canvas=True,canvas_inches=fig.get_size_inches().tolist())
 
 
-def save_figures(selected,datasets,output_dir,dpi,formats):
+def save_figures(selected,datasets,output_dir,dpi,formats,cmap_name="YlGnBu",best_border="#E6A44E"):
     results={}
-    for name,fig in [("figure1",build_combined_figure(selected,datasets))]+[
-            (f"figure1{letter}",build_single_figure(letter,selected,datasets)) for letter in "abc"]:
+    for name,fig in [("figure1",build_combined_figure(selected,datasets,cmap_name,best_border))]+[
+            (f"figure1{letter}",build_single_figure(letter,selected,datasets,cmap_name,best_border)) for letter in "abc"]:
         results[name]=check_figure_bounds(fig)
         for fmt in formats:
             if fmt=="svg" and name!="figure1":
@@ -430,8 +441,11 @@ def main():
     parser.add_argument("--dpi",type=int,default=600)
     parser.add_argument("--formats",nargs="+",choices=["pdf","svg","png"],default=["pdf","svg","png"])
     parser.add_argument("--font-family",default=None)
+    parser.add_argument("--heatmap-cmap",choices=["YlGnBu","viridis","V2-Blues"],default="YlGnBu")
+    parser.add_argument("--best-border",default="#E6A44E",help="Heatmap best-value border color only")
     args=parser.parse_args()
     require(args.dpi>0,"DPI must be positive")
+    require(colors.is_color_like(args.best_border),"Invalid best-filter border color")
     require(args.output_dir.resolve()!=args.input_dir.resolve(),"Output directory must differ from input directory")
     frames,selected,manifest=load_plot_data(args.input_dir,args.datasets)
     report=validate_plot_data(frames,selected,manifest,args.datasets,args.input_dir)
@@ -439,8 +453,11 @@ def main():
     args.output_dir.mkdir(parents=True,exist_ok=True)
     report["font"]=font
     report["palette"]=PALETTE
-    report["heatmap_colormap"]=list(BLUES)
-    report["render_checks"]=save_figures(selected,args.datasets,args.output_dir,args.dpi,args.formats)
+    report["heatmap_colormap"]=args.heatmap_cmap
+    report["heatmap_normalization"]=dict(type="linear",vmin=0,vmax=100)
+    report["best_filter_border"]=dict(color=args.best_border,linewidth_pt=.9)
+    report["render_checks"]=save_figures(selected,args.datasets,args.output_dir,args.dpi,args.formats,
+                                        args.heatmap_cmap,args.best_border)
     for filename,sha in report["input_sha256"].items():
         require(digest(args.input_dir/filename)==sha,f"Input changed during rendering: {filename}")
     report["inputs_unchanged_after_render"]=True

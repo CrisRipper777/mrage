@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "variants": {
+    "V2-Blues": {
+      "cmap": "V2-Blues",
+      "best_border": "#C68139",
+      "normalization": "linear 0\u2013100%",
+      "cells_checked": 48,
+      "best_cells_checked": 12,
+      "minimum_text_contrast": 3.962,
+      "minimum_border_to_best_cell_contrast": 1.003
+    },
+    "V3-YlGnBu": {
+      "cmap": "YlGnBu",
+      "best_border": "#E6A44E",
+      "normalization": "linear 0\u2013100%",
+      "cells_checked": 48,
+      "best_cells_checked": 12,
+      "minimum_text_contrast": 4.661,
+      "minimum_border_to_best_cell_contrast": 1.578
+    },
+    "V3-Viridis": {
+      "cmap": "viridis",
+      "best_border": "#E6A44E",
+      "normalization": "linear 0\u2013100%",
+      "cells_checked": 48,
+      "best_cells_checked": 12,
+      "minimum_text_contrast": 5.866,
+      "minimum_border_to_best_cell_contrast": 1.002
+    },
+    "YlGnBu-border-C68139": {
+      "cmap": "YlGnBu",
+      "best_border": "#C68139",
+      "normalization": "linear 0\u2013100%",
+      "cells_checked": 48,
+      "best_cells_checked": 12,
+      "minimum_text_contrast": 4.661,
+      "minimum_border_to_best_cell_contrast": 1.064
+    }
+  },
+  "body_geometry_unchanged": true,
+  "b_c_rendered_pixels_identical_to_v2": true,
+  "v2_reference_pixels_identical_to_archive": true,
+  "data_loader_validator_and_b_c_functions_unchanged": true,
+  "input_sha256": {
+    "figure1a_plot_data.csv": "8d94c97638b1b37ac2346890f341577b7b94193a1db261038cef2037462a141f",
+    "figure1b_plot_data.csv": "0b20377d5ba665bc54abda20eeeca7fcb5bc3b6889c5c26ec52933cbe2c1c2e7",
+    "figure1c_plot_data.csv": "16088c1738602e02b0c214297bfcc275c622167386aa2900fd5426282a93a561",
+    "filter_probe_metrics.csv": "6c3cc2d97d2d09dfa991a79614b5208d96af2018c6f938c45f4cd589c362bc6a",
+    "node_filter_coverage.csv": "5e0c29d055c9dc4324fd3a9fe408b8c81aa63bcd03de817b156a5e3135c6299f",
+    "cross_modal_probe_metrics.csv": "9cb9deec7e4491a0d8e1ed766d2c62368ea01578b19507eeca3ab8366c66280b",
+    "cross_modal_deltas.csv": "13941dcdb389e9e3a94ccd0bfd9a119762de333658deadeaa38dde1ade03d3d7"
+  },
+  "canvas_inches": [
+    7.2,
+    3.2
+  ],
+  "font": {
+    "family": "Times New Roman",
+    "file": "C:\\Windows\\Fonts\\times.ttf"
+  }
+}

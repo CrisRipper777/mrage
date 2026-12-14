@@ -92,15 +92,16 @@
     "best": "#C68139",
     "text": "#20252B"
   },
-  "heatmap_colormap": [
-    "#F3F7FB",
-    "#DCE8F4",
-    "#B9D2E9",
-    "#87AED1",
-    "#5487B8",
-    "#326499",
-    "#23486F"
-  ],
+  "heatmap_colormap": "YlGnBu",
+  "heatmap_normalization": {
+    "type": "linear",
+    "vmin": 0,
+    "vmax": 100
+  },
+  "best_filter_border": {
+    "color": "#E6A44E",
+    "linewidth_pt": 0.9
+  },
   "render_checks": {
     "figure1": {
       "text_within_canvas": true,
@@ -142,29 +143,33 @@
   "command_argv": [
     "scripts/plot_mrage_figure1.py",
     "--dpi",
-    "600"
+    "600",
+    "--heatmap-cmap",
+    "YlGnBu",
+    "--best-border",
+    "#E6A44E"
   ],
   "dpi": 600,
   "output_files": {
     "figure1.pdf": {
-      "bytes": 83711,
-      "sha256": "047ff50ba3737918712865240a104f14ddad1bf97cb27e88fd812d2cd560e74a"
+      "bytes": 84443,
+      "sha256": "ff347051fe7af453da8633704597243d4de14783ea556be2835d603c2a5a1c9a"
     },
     "figure1.png": {
-      "bytes": 544778,
-      "sha256": "b9a3cbcc48df8b9d800edd2a78e95269ffb9631cf03051ea40c4591616a23af3"
+      "bytes": 546062,
+      "sha256": "f755a5274c930ca8042036859bef734239a940be77789dae45c356e109726c5f"
     },
     "figure1.svg": {
-      "bytes": 118980,
-      "sha256": "fd5cbc22a281d779d66802a98aa1137f9951531e6bf518608c9a42273a273e82"
+      "bytes": 118455,
+      "sha256": "04681ab7244e87573264f0269db4afcb7dbb41916ee01c70fbd599cad99e67cb"
     },
     "figure1a.pdf": {
-      "bytes": 67826,
-      "sha256": "452dc138ddc42f449f2baf73548e2a19eeaf14a14ffef1b577b4ae49d1f737be"
+      "bytes": 68522,
+      "sha256": "21512b99270805652317c5b1bee05e03aafaa6d68be1d90fea73781d3bafdba6"
     },
     "figure1a.png": {
-      "bytes": 288622,
-      "sha256": "4674ff7c0f730293d655651bf0f2c32f250524672f1b33fa974e7e28171196a3"
+      "bytes": 291326,
+      "sha256": "95a2109d164fc6fe681f25f318dbc5e10975c653638004f08ec0b628c113b219"
     },
     "figure1b.pdf": {
       "bytes": 58382,

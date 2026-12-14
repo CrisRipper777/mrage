@@ -101,7 +101,8 @@ def main():
         font_file=json.loads((root/"validation_report.json").read_text())["font"]["file"]
         font=ImageFont.truetype(font_file,24)
         v1=Image.open(archive/"qa/figure1_pdf_preview.png").convert("RGB")
-        v2=Image.open(qa/"figure1_pdf_preview.png").convert("RGB")
+        v2_preview=root/"archive/v2/qa/figure1_pdf_preview.png"
+        v2=Image.open(v2_preview if v2_preview.exists() else qa/"figure1_pdf_preview.png").convert("RGB")
         assert v1.width==v2.width
         header,gap=42,24
         comparison=Image.new("RGB",(v1.width,v1.height+v2.height+2*header+gap),"white")
@@ -119,6 +120,25 @@ def main():
             "canvas_height_reduction_percent":round((1-3.2/3.5)*100,2),
             "v1_main_region_fraction":.565,"v2_main_region_fraction":.65,
             "comparison_preview":"qa/figure1_v1_v2_comparison.png"}
+    v2_archive=root/"archive/v2"
+    if v2_archive.is_dir():
+        archived=json.loads((v2_archive/"archive_manifest.json").read_text())
+        for relative,sha in archived["sha256"].items():
+            assert hashlib.sha256((v2_archive/relative).read_bytes()).hexdigest()==sha,"V2 archive changed"
+        for name in ("figure1b","figure1c"):
+            for suffix in ("pdf","png"):
+                assert (root/f"{name}.{suffix}").read_bytes()==(v2_archive/f"{name}.{suffix}").read_bytes(),"Panel b/c export changed"
+        comparison=root/"colormap_comparison"
+        final_preview=Image.open(qa/"figure1_pdf_preview.png").convert("RGB")
+        preferred=Image.open(comparison/"V3-YlGnBu.png").convert("RGB")
+        assert np.array_equal(np.asarray(final_preview),np.asarray(preferred)),"Final export differs from YlGnBu candidate"
+        review=json.loads((comparison/"comparison_qa.json").read_text())
+        assert review["b_c_rendered_pixels_identical_to_v2"]
+        report["v3_colormap"]={"final_candidate":"YlGnBu","best_border":"#E6A44E","border_width_pt":.9,
+            "linear_normalization":[0,100],"v2_archive_hashes_unchanged":True,
+            "panels_b_c_pdf_png_bytes_identical_to_v2":True,"final_pdf_matches_reviewed_candidate":True,
+            "minimum_cell_text_contrast":review["variants"]["V3-YlGnBu"]["minimum_text_contrast"],
+            "comparison_preview":"colormap_comparison/figure1_colormaps_side_by_side.png"}
     (root/"export_qa_report.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2))
     return 0

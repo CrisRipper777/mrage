@@ -1,0 +1,154 @@
+{
+  "status": "PASS",
+  "exports": {
+    "figure1": {
+      "page_inches": [
+        7.2,
+        3.2
+      ],
+      "fonts": [
+        {
+          "name": "BIWFUN+TimesNewRomanPSMT",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BIWFUN+TimesNewRomanPS-BoldMT",
+          "type": "Type0",
+          "embedded": true
+        }
+      ],
+      "raster_images": 0,
+      "vector_drawing_paths": 695,
+      "png_pixels": [
+        4320,
+        1920
+      ],
+      "png_dpi": 600,
+      "min_text_pt": 7.0,
+      "text_within_page": true,
+      "pdf_png_mean_absolute_rgb_difference": 2.393
+    },
+    "figure1a": {
+      "page_inches": [
+        3.2,
+        3.2
+      ],
+      "fonts": [
+        {
+          "name": "BIWFUN+TimesNewRomanPSMT",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BIWFUN+TimesNewRomanPS-BoldMT",
+          "type": "Type0",
+          "embedded": true
+        }
+      ],
+      "raster_images": 0,
+      "vector_drawing_paths": 583,
+      "png_pixels": [
+        1920,
+        1920
+      ],
+      "png_dpi": 600,
+      "min_text_pt": 7.0,
+      "text_within_page": true,
+      "pdf_png_mean_absolute_rgb_difference": 3.129
+    },
+    "figure1b": {
+      "page_inches": [
+        3.2,
+        3.2
+      ],
+      "fonts": [
+        {
+          "name": "BIWFUN+TimesNewRomanPSMT",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BIWFUN+TimesNewRomanPS-BoldMT",
+          "type": "Type0",
+          "embedded": true
+        }
+      ],
+      "raster_images": 0,
+      "vector_drawing_paths": 53,
+      "png_pixels": [
+        1920,
+        1920
+      ],
+      "png_dpi": 600,
+      "min_text_pt": 7.0,
+      "text_within_page": true,
+      "pdf_png_mean_absolute_rgb_difference": 1.913
+    },
+    "figure1c": {
+      "page_inches": [
+        3.2,
+        3.2
+      ],
+      "fonts": [
+        {
+          "name": "BIWFUN+TimesNewRomanPSMT",
+          "type": "Type0",
+          "embedded": true
+        },
+        {
+          "name": "BIWFUN+TimesNewRomanPS-BoldMT",
+          "type": "Type0",
+          "embedded": true
+        }
+      ],
+      "raster_images": 0,
+      "vector_drawing_paths": 66,
+      "png_pixels": [
+        1920,
+        1920
+      ],
+      "png_dpi": 600,
+      "min_text_pt": 7.0,
+      "text_within_page": true,
+      "pdf_png_mean_absolute_rgb_difference": 1.694
+    }
+  },
+  "automated_checks_only": true,
+  "svg": {
+    "editable_text_nodes": 123,
+    "raster_images": 0
+  },
+  "visual_review_required": [
+    "final-size readability",
+    "alignment",
+    "overlap",
+    "grayscale interpretation"
+  ],
+  "pdf_sha256": {
+    "figure1": "047ff50ba3737918712865240a104f14ddad1bf97cb27e88fd812d2cd560e74a",
+    "figure1a": "452dc138ddc42f449f2baf73548e2a19eeaf14a14ffef1b577b4ae49d1f737be",
+    "figure1b": "95456bc0fa68012628456d78a1f7c7e717ad8de31dd1d6ee182e4a3171aaba08",
+    "figure1c": "86b9158a377ba8eb32bf882160920287ed36f0f969f34371875657341885bec3"
+  },
+  "v1_v2": {
+    "archive_hashes_unchanged": true,
+    "displayed_numeric_values_unchanged": true,
+    "csv_loading_and_numerical_validation_unchanged": true,
+    "minimum_font_size_not_reduced": true,
+    "v1_canvas_inches": [
+      7.2,
+      3.5
+    ],
+    "v2_canvas_inches": [
+      7.2,
+      3.2
+    ],
+    "v1_main_region_height_inches": 1.9775,
+    "v2_main_region_height_inches": 2.08,
+    "canvas_height_reduction_percent": 8.57,
+    "v1_main_region_fraction": 0.565,
+    "v2_main_region_fraction": 0.65,
+    "comparison_preview": "qa/figure1_v1_v2_comparison.png"
+  }
+}

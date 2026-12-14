@@ -9,7 +9,8 @@
   "inputs_reviewed": [
     "User MRAGE Figure 1 plotting brief and visual reference",
     "Commit 22dbf5006e25711a9d55e59dcf3532ca6a85a476: seven CSV files, experiment manifest, experiment README",
-    "Author final visual refinement brief; V1 snapshot at 0ca17acfa0d93f028c83afae8ef3b700cd2ee06a"
+    "Author final visual refinement brief; V1 snapshot at 0ca17acfa0d93f028c83afae8ef3b700cd2ee06a",
+    "Author final colormap refinement request; V2 snapshot at e0e8a5d00ef352953559f4b488c65012f828eb0e"
   ],
   "outputs": [
     "scripts/plot_mrage_figure1.py",
@@ -20,7 +21,10 @@
     "execution_log.txt / export_qa_log.txt / qa/",
     "archive/v1/ with archive_manifest.json",
     "qa/figure1_v1_v2_comparison.png",
-    "refinement_method_audit.json"
+    "refinement_method_audit.json",
+    "scripts/compare_mrage_figure1_colormaps.py",
+    "archive/v2/ with archive_manifest.json",
+    "colormap_comparison/ actual Blues/YlGnBu/Viridis renders, side-by-side PNGs, border and grayscale comparisons, comparison_qa.json"
   ],
   "evidence_status": [
     {
@@ -51,7 +55,10 @@
     "Required data remain unchanged; no training or model editing",
     "Duplicate keys, missing seeds, nonfinite metrics, incorrect paired SD and missing combinations correctly rejected",
     "V1/V2: displayed numbers, minimum type size, CSV loader and validation function syntax trees unchanged",
-    "Source-to-target labels checked against original CSV modality columns; all V1 archive hashes verified"
+    "Source-to-target labels checked against original CSV modality columns; all V1 archive hashes verified",
+    "All 48 real cells, unrounded best values and linear color mapping audited in every alternative",
+    "Legacy reference and b/c pixels match V2; final b/c PDF/PNG bytes unchanged",
+    "Reviewed YlGnBu render equals final PDF; black/white cell contrast >=4.661:1"
   ],
   "conflicts": [],
   "conflict_resolution_status": "NOT_REQUIRED",

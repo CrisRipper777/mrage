@@ -27,7 +27,7 @@
       "png_dpi": 600,
       "min_text_pt": 7.0,
       "text_within_page": true,
-      "pdf_png_mean_absolute_rgb_difference": 2.393
+      "pdf_png_mean_absolute_rgb_difference": 2.4981
     },
     "figure1a": {
       "page_inches": [
@@ -55,7 +55,7 @@
       "png_dpi": 600,
       "min_text_pt": 7.0,
       "text_within_page": true,
-      "pdf_png_mean_absolute_rgb_difference": 3.129
+      "pdf_png_mean_absolute_rgb_difference": 3.388
     },
     "figure1b": {
       "page_inches": [
@@ -126,8 +126,8 @@
     "grayscale interpretation"
   ],
   "pdf_sha256": {
-    "figure1": "047ff50ba3737918712865240a104f14ddad1bf97cb27e88fd812d2cd560e74a",
-    "figure1a": "452dc138ddc42f449f2baf73548e2a19eeaf14a14ffef1b577b4ae49d1f737be",
+    "figure1": "ff347051fe7af453da8633704597243d4de14783ea556be2835d603c2a5a1c9a",
+    "figure1a": "21512b99270805652317c5b1bee05e03aafaa6d68be1d90fea73781d3bafdba6",
     "figure1b": "95456bc0fa68012628456d78a1f7c7e717ad8de31dd1d6ee182e4a3171aaba08",
     "figure1c": "86b9158a377ba8eb32bf882160920287ed36f0f969f34371875657341885bec3"
   },
@@ -150,5 +150,19 @@
     "v1_main_region_fraction": 0.565,
     "v2_main_region_fraction": 0.65,
     "comparison_preview": "qa/figure1_v1_v2_comparison.png"
+  },
+  "v3_colormap": {
+    "final_candidate": "YlGnBu",
+    "best_border": "#E6A44E",
+    "border_width_pt": 0.9,
+    "linear_normalization": [
+      0,
+      100
+    ],
+    "v2_archive_hashes_unchanged": true,
+    "panels_b_c_pdf_png_bytes_identical_to_v2": true,
+    "final_pdf_matches_reviewed_candidate": true,
+    "minimum_cell_text_contrast": 4.661,
+    "comparison_preview": "colormap_comparison/figure1_colormaps_side_by_side.png"
   }
 }
