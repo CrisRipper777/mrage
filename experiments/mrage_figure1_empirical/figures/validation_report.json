@@ -106,28 +106,28 @@
       "text_within_canvas": true,
       "canvas_inches": [
         7.2,
-        3.5
+        3.2
       ]
     },
     "figure1a": {
       "text_within_canvas": true,
       "canvas_inches": [
         3.2,
-        3.5
+        3.2
       ]
     },
     "figure1b": {
       "text_within_canvas": true,
       "canvas_inches": [
         3.2,
-        3.5
+        3.2
       ]
     },
     "figure1c": {
       "text_within_canvas": true,
       "canvas_inches": [
         3.2,
-        3.5
+        3.2
       ]
     }
   },
@@ -141,58 +141,46 @@
   },
   "command_argv": [
     "scripts/plot_mrage_figure1.py",
-    "--input-dir",
-    "experiments/mrage_figure1_empirical/data",
-    "--output-dir",
-    "experiments/mrage_figure1_empirical/figures",
-    "--datasets",
-    "Toys",
-    "Grocery",
-    "Reddit-S",
     "--dpi",
-    "600",
-    "--formats",
-    "pdf",
-    "svg",
-    "png"
+    "600"
   ],
   "dpi": 600,
   "output_files": {
     "figure1.pdf": {
-      "bytes": 83508,
-      "sha256": "c133b43eaaa155bb00c2de82417611ff593771528c3129a202f3fa49e10b1b49"
+      "bytes": 83711,
+      "sha256": "047ff50ba3737918712865240a104f14ddad1bf97cb27e88fd812d2cd560e74a"
     },
     "figure1.png": {
-      "bytes": 579448,
-      "sha256": "9c3fddaac4524fde06be7fa0d698b4161d8e6d8fd1848f3022f469575c522354"
+      "bytes": 544778,
+      "sha256": "b9a3cbcc48df8b9d800edd2a78e95269ffb9631cf03051ea40c4591616a23af3"
     },
     "figure1.svg": {
-      "bytes": 119256,
-      "sha256": "c6bf57544fb7dddedbedb93ff56b42cd243537f1c9c02ccc6b2709229c9c1125"
+      "bytes": 118980,
+      "sha256": "fd5cbc22a281d779d66802a98aa1137f9951531e6bf518608c9a42273a273e82"
     },
     "figure1a.pdf": {
-      "bytes": 68302,
-      "sha256": "32d1b3d4b2ec41c3b5ad73b11ade8015213726b48f8566af36fd794b21b59e55"
+      "bytes": 67826,
+      "sha256": "452dc138ddc42f449f2baf73548e2a19eeaf14a14ffef1b577b4ae49d1f737be"
     },
     "figure1a.png": {
-      "bytes": 294972,
-      "sha256": "1387b07e9160b2a9faf3e4b2d45f6b3f85d0d60c6b691fa4655ebdb149551622"
+      "bytes": 288622,
+      "sha256": "4674ff7c0f730293d655651bf0f2c32f250524672f1b33fa974e7e28171196a3"
     },
     "figure1b.pdf": {
-      "bytes": 56049,
-      "sha256": "0c7abca0d624254c441b7da2a2b0bcc8bede6d1d9cb2ce7bc4ea9f27a82f1a8c"
+      "bytes": 58382,
+      "sha256": "95456bc0fa68012628456d78a1f7c7e717ad8de31dd1d6ee182e4a3171aaba08"
     },
     "figure1b.png": {
-      "bytes": 216603,
-      "sha256": "68084d5af79869b27b1ca47c765109abb6e4c4aed8cce72fe54231438a5ad53d"
+      "bytes": 207324,
+      "sha256": "b2ffb5178865f7aa9dd5392c22fe0d3d527fa8f6f3281ca764388e7529e6b424"
     },
     "figure1c.pdf": {
-      "bytes": 52852,
-      "sha256": "8bd20d0af3a03eae753c9e8c1b20ac27d13d722b1ec350bc44a456120bc7f1c9"
+      "bytes": 49595,
+      "sha256": "86b9158a377ba8eb32bf882160920287ed36f0f969f34371875657341885bec3"
     },
     "figure1c.png": {
-      "bytes": 155348,
-      "sha256": "fa76a44e01c0d3b15bbd4cdf85a40f62f68857a758c221cbb46a2538c2505a19"
+      "bytes": 143052,
+      "sha256": "a6c7c4e1c3ba26f89b7486b686a6337f357ef2c003cef365cc08a56c934cd127"
     }
   }
 }

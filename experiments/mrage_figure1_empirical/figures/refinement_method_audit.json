@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "best_fixed_is_within_seed_maximum": true,
+  "seed_context_records_checked": 36,
+  "source_target_mapping_checked_bars": 12,
+  "full_dataset_target_combinations": 10,
+  "positive_neighborhood_combinations": 6,
+  "original_local_source_blob_hashes_unchanged": 9
+}

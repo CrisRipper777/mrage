@@ -37,9 +37,12 @@ PALETTE = dict(blue="#4477AA", teal="#2A9D8F", orange="#CC8844",
                slate="#64748B", connector="#9AC9BE", grid="#E2E8F0",
                best="#C68139", text="#20252B")
 BLUES = ("#F3F7FB", "#DCE8F4", "#B9D2E9", "#87AED1", "#5487B8", "#326499", "#23486F")
-TITLES = {"a": "(a) Context-dependent\nfiltering utility",
-          "b": "(b) Node-wise filtering\nheterogeneity",
-          "c": "(c) Cross-modal\ncontext utility"}
+TITLES = {"a": "(a) Context-dependent filtering",
+          "b": "(b) Node-wise filter coverage",
+          "c": "(c) Cross-modal gains"}
+CANVAS_HEIGHT = 3.2
+BODY_BOTTOM = .72 / CANVAS_HEIGHT
+BODY_HEIGHT = 2.08 / CANVAS_HEIGHT
 FILES = ("figure1a_plot_data.csv", "figure1b_plot_data.csv", "figure1c_plot_data.csv",
          "filter_probe_metrics.csv", "node_filter_coverage.csv",
          "cross_modal_probe_metrics.csv", "cross_modal_deltas.csv")
@@ -219,7 +222,21 @@ def setup_rows(ax, datasets, contexts=False, dataset_labels=False):
     return positions
 
 
-def plot_filtering_heatmap(fig, ax, frame, datasets, colorbar_rect):
+def draw_dataset_separators(fig, axes, datasets, span=None):
+    """Separate blocks at the midpoint of their existing blank half-row gaps."""
+    ax = axes[0]
+    for i in range(len(datasets)-1):
+        boundary = i*4.5+3.75
+        if span is None:
+            for panel in axes:
+                panel.axhline(boundary,color="#D9E0E6",linewidth=.55,zorder=0)
+        else:
+            y = fig.transFigure.inverted().transform(ax.transData.transform((0,boundary)))[1]
+            fig.add_artist(Line2D(span,[y,y],transform=fig.transFigure,
+                                  color="#D9E0E6",linewidth=.55,zorder=1))
+
+
+def plot_filtering_heatmap(fig, ax, frame, datasets, colorbar_rect, standalone=False):
     positions = setup_rows(ax, datasets, contexts=True, dataset_labels=True)
     cmap = colors.LinearSegmentedColormap.from_list("mrage_accuracy", BLUES)
     norm = colors.Normalize(0,100)
@@ -232,7 +249,7 @@ def plot_filtering_heatmap(fig, ax, frame, datasets, colorbar_rect):
             best = bool(val == vals.max())  # unrounded, exact ties only
             if best:
                 ax.add_patch(Rectangle((j-.5+.025,y-.5+.04), .95,.92, fill=False,
-                                      edgecolor=PALETTE["best"], linewidth=1.1, zorder=3))
+                                      edgecolor=PALETTE["best"], linewidth=.9, zorder=3))
             rgb = np.asarray(rgba[:3])
             linear = np.where(rgb <= .04045, rgb/12.92, ((rgb+.055)/1.055)**2.4)
             lum = linear @ np.array([.2126,.7152,.0722])
@@ -256,8 +273,9 @@ def plot_filtering_heatmap(fig, ax, frame, datasets, colorbar_rect):
     cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=7,length=2,pad=1.8)
     cb.set_label("Accuracy (%)",fontsize=8,labelpad=2)
-    ax.legend(handles=[Patch(facecolor="white",edgecolor=PALETTE["best"],linewidth=1.1,label="Best filter")],
-              loc="upper center",bbox_to_anchor=(.5,-.33),handlelength=1.05,handleheight=.75,borderaxespad=0)
+    if standalone:
+        ax.legend(handles=[Patch(facecolor="white",edgecolor=PALETTE["best"],linewidth=.9,label="Best filter")],
+                  loc="upper center",bbox_to_anchor=(.5,-.275),handlelength=1.05,handleheight=.75,borderaxespad=0)
 
 
 def style_value_axis(ax):
@@ -281,15 +299,15 @@ def plot_nodewise_dumbbell(ax, gap_ax, frame, datasets, standalone=False):
     for (dataset,context), y in positions.items():
         row=frame[frame.dataset.eq(dataset)&frame.context.eq(context)].iloc[0]
         left,right=row.best_global_accuracy_mean*100,row.union_accuracy_mean*100
-        ax.plot([left,right],[y,y],color=PALETTE["connector"],linewidth=2.2,solid_capstyle="round",zorder=2)
+        ax.plot([left,right],[y,y],color=PALETTE["connector"],linewidth=1.8,solid_capstyle="round",zorder=2)
         ax.plot(left,y,"o",ms=4.5,mfc="white",mec=PALETTE["slate"],mew=1,zorder=4)
-        ax.plot(right,y,"o",ms=4.5,mfc=PALETTE["teal"],mec=PALETTE["teal"],mew=.6,zorder=3)
-        gap_ax.text(.5,y,f"{row.coverage_gap_pp_mean:+.1f}",ha="center",va="center",fontsize=7.3,color="#25675E")
+        ax.plot(right,y,"o",ms=4.9,mfc=PALETTE["teal"],mec=PALETTE["teal"],mew=.6,zorder=3)
+        gap_ax.text(.5,y,f"{row.coverage_gap_pp_mean:+.1f}",ha="center",va="center",fontsize=7.3,fontweight="bold",color="#25675E")
     style_value_axis(ax)
-    ax.set_xlabel("Validation coverage (%)",labelpad=5)
+    ax.set_xlabel("Coverage (%)",labelpad=5)
     handles=[Line2D([],[],marker="o",ls="none",mfc="white",mec=PALETTE["slate"],ms=4.5,label="Best fixed filter"),
-             Line2D([],[],marker="o",ls="none",mfc=PALETTE["teal"],mec=PALETTE["teal"],ms=4.5,label="Union coverage")]
-    ax.legend(handles=handles,loc="upper center",bbox_to_anchor=(.55,-.26),ncol=1,
+             Line2D([],[],marker="o",ls="none",mfc=PALETTE["teal"],mec=PALETTE["teal"],ms=4.9,label="Union coverage")]
+    ax.legend(handles=handles,loc="upper center",bbox_to_anchor=(.55,-.20),ncol=1,
               handlelength=1.1,handletextpad=.5,labelspacing=.4,borderaxespad=0)
 
 
@@ -302,7 +320,7 @@ def plot_cross_modal_bars(ax, frame, datasets, standalone=False):
         for j,target in enumerate(TARGETS):
             center=i*4.5+.5+j*2
             yticks.append(center)
-            ylabels.append("Text" if target=="text" else "Visual")
+            ylabels.append("V → T" if target=="text" else "T → V")
             for k,source in enumerate(SOURCES):
                 row=frame[frame.dataset.eq(dataset)&frame.target_modality.eq(target)&frame.context_source.eq(source)].iloc[0]
                 y=center+(-.28 if k==0 else .28)
@@ -324,9 +342,9 @@ def plot_cross_modal_bars(ax, frame, datasets, standalone=False):
     ax.set_xticks(np.arange(ax.get_xlim()[0],ax.get_xlim()[1]+.1,3))
     style_value_axis(ax)
     ax.axvline(0,color="#82909E",linewidth=.7,zorder=1)
-    ax.set_xlabel("Accuracy gain (pp)",labelpad=5)
+    ax.set_xlabel("Gain over intra-modal (pp)",labelpad=5)
     ax.legend(handles=[Patch(facecolor=PALETTE["blue"],label="Same-node"),Patch(facecolor=PALETTE["orange"],label="Neighborhood")],
-              loc="upper center",bbox_to_anchor=(.52,-.26),handlelength=1.25,handleheight=.8,
+              loc="upper center",bbox_to_anchor=(.52,-.20),handlelength=1.25,handleheight=.8,
               labelspacing=.4,borderaxespad=0)
     if standalone:
         for i,dataset in enumerate(datasets):
@@ -336,33 +354,35 @@ def plot_cross_modal_bars(ax, frame, datasets, standalone=False):
 
 
 def build_combined_figure(selected,datasets):
-    fig=plt.figure(figsize=(7.2,3.5))
-    bottom,height=.265,.565
+    fig=plt.figure(figsize=(7.2,CANVAS_HEIGHT))
+    bottom,height=BODY_BOTTOM,BODY_HEIGHT
     a=fig.add_axes([.110,bottom,.270,height])
     b=fig.add_axes([.425,bottom,.215,height])
     gap=fig.add_axes([.655,bottom,.060,height])
     c=fig.add_axes([.770,bottom,.217,height])
     for letter,center in zip("abc",(.245,.560,.8685)):
-        fig.text(center,.975,TITLES[letter],ha="center",va="top",fontsize=8.5,fontweight="bold",linespacing=1.1)
-    plot_filtering_heatmap(fig,a,selected["a"],datasets,[.125,.160,.240,.017])
+        fig.text(center,.980,TITLES[letter],ha="center",va="top",fontsize=8.5,fontweight="bold",linespacing=1.1)
+    plot_filtering_heatmap(fig,a,selected["a"],datasets,[.125,.145,.240,.017])
     plot_nodewise_dumbbell(b,gap,selected["b"],datasets)
     plot_cross_modal_bars(c,selected["c"],datasets)
+    draw_dataset_separators(fig,[a,b,gap,c],datasets,span=[.110,.987])
     return fig
 
 
 def build_single_figure(letter,selected,datasets):
-    fig=plt.figure(figsize=(3.2,3.5))
-    fig.text(.55,.975,TITLES[letter],ha="center",va="top",fontsize=8.5,fontweight="bold",linespacing=1.1)
+    fig=plt.figure(figsize=(3.2,CANVAS_HEIGHT))
+    fig.text(.55,.980,TITLES[letter],ha="center",va="top",fontsize=8.5,fontweight="bold",linespacing=1.1)
     if letter=="a":
-        ax=fig.add_axes([.24,.265,.72,.565])
-        plot_filtering_heatmap(fig,ax,selected[letter],datasets,[.30,.160,.60,.017])
+        ax=fig.add_axes([.24,BODY_BOTTOM,.72,BODY_HEIGHT])
+        plot_filtering_heatmap(fig,ax,selected[letter],datasets,[.30,.145,.60,.017],standalone=True)
     elif letter=="b":
-        ax=fig.add_axes([.24,.265,.57,.565])
-        gap=fig.add_axes([.85,.265,.12,.565])
+        ax=fig.add_axes([.24,BODY_BOTTOM,.57,BODY_HEIGHT])
+        gap=fig.add_axes([.85,BODY_BOTTOM,.12,BODY_HEIGHT])
         plot_nodewise_dumbbell(ax,gap,selected[letter],datasets,standalone=True)
     else:
-        ax=fig.add_axes([.26,.265,.70,.565])
+        ax=fig.add_axes([.26,BODY_BOTTOM,.70,BODY_HEIGHT])
         plot_cross_modal_bars(ax,selected[letter],datasets,standalone=True)
+    draw_dataset_separators(fig,[ax],datasets)
     return fig
 
 

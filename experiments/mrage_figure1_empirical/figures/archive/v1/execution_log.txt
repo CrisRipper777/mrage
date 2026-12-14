@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "counts": {
+    "heatmap_cells": 48,
+    "dumbbells": 12,
+    "gain_bars": 12,
+    "intra_references": 6
+  },
+  "font": {
+    "family": "Times New Roman",
+    "file": "C:\\Windows\\Fonts\\times.ttf"
+  },
+  "outputs": [
+    "figure1.pdf",
+    "figure1.png",
+    "figure1.svg",
+    "figure1a.pdf",
+    "figure1a.png",
+    "figure1b.pdf",
+    "figure1b.png",
+    "figure1c.pdf",
+    "figure1c.png"
+  ]
+}

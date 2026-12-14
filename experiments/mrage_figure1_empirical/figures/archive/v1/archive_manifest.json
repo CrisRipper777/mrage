@@ -1,0 +1,31 @@
+{
+  "source_commit": "0ca17acfa0d93f028c83afae8ef3b700cd2ee06a",
+  "sha256": {
+    "execution_log.txt": "0293212f9678c5e622a719fa1cab772bc66de9f18163b5d4e619486591d8792c",
+    "export_qa_log.txt": "28a58881149f404cbcc869cae672f5c32442c668e5f5f0fd444dfc6f532d4bb1",
+    "export_qa_report.json": "28a58881149f404cbcc869cae672f5c32442c668e5f5f0fd444dfc6f532d4bb1",
+    "figure1.pdf": "c133b43eaaa155bb00c2de82417611ff593771528c3129a202f3fa49e10b1b49",
+    "figure1.png": "9c3fddaac4524fde06be7fa0d698b4161d8e6d8fd1848f3022f469575c522354",
+    "figure1.svg": "c6bf57544fb7dddedbedb93ff56b42cd243537f1c9c02ccc6b2709229c9c1125",
+    "figure1a.pdf": "32d1b3d4b2ec41c3b5ad73b11ade8015213726b48f8566af36fd794b21b59e55",
+    "figure1a.png": "1387b07e9160b2a9faf3e4b2d45f6b3f85d0d60c6b691fa4655ebdb149551622",
+    "figure1b.pdf": "0c7abca0d624254c441b7da2a2b0bcc8bede6d1d9cb2ce7bc4ea9f27a82f1a8c",
+    "figure1b.png": "68084d5af79869b27b1ca47c765109abb6e4c4aed8cce72fe54231438a5ad53d",
+    "figure1c.pdf": "8bd20d0af3a03eae753c9e8c1b20ac27d13d722b1ec350bc44a456120bc7f1c9",
+    "figure1c.png": "fa76a44e01c0d3b15bbd4cdf85a40f62f68857a758c221cbb46a2538c2505a19",
+    "figure1_caption.md": "45eed0a98152caa2cae78a22a2855c503a9ebe674347af05f2850dcecf89b46a",
+    "figure1_expert_result.json": "2d5aa3755fe47e3be020442d19d997dee8e95ba33fec2a94d96aafc1d9a71a06",
+    "plot_mrage_figure1.py": "6c330b005df4dcd10092c7d9be4483ddea9515993429b64a5537913085eea2c1",
+    "qa_mrage_figure1.py": "335c22728d9f2ef480b080793e3cf164d7a8a01ae7b2dd5ea071b3549f391a20",
+    "README.md": "2358b623aeeb950019edf074bca3196b4f8cecfbbdfb85c594669319703f2789",
+    "validation_report.json": "a66170390625f9983b1f0b69c77e38f9ee65e38f86e371c72d7d6dc25de8bb37",
+    "visual_qa.md": "29238167fec28bfe6b82017a1afa67d18fcb3a20d162ee3cd127305ae421f7aa",
+    "qa/figure1a_pdf_preview.png": "2d3e9268d6a95d261fe66040ff43d614445994c365dd129d727677f517197917",
+    "qa/figure1b_pdf_preview.png": "17e6e255ca1b5444957670b782adda0982c6a7dc5dbafc066310860e932603bc",
+    "qa/figure1c_pdf_preview.png": "9515cdb8b2693ac956822eb302a1d97cc8adae5895b42f1c70f2b062c696fe1d",
+    "qa/figure1_grayscale.png": "96ba9727c5bbd95a8e9aaa69b623eda5602c2008ce538e55ad7951d45f1b3d63",
+    "qa/figure1_pdf_preview.png": "0110de2f4ea23d29946901cfe98df9fb8535e1b39f262ba2cdb914fa169632a1",
+    "qa/figure1_reading_size.png": "900729b161a1b129bc0bc7ade75ffa7bc44b6e8a52a510d0784618699253151c",
+    "qa/standalone_panels.png": "99a99f9afe4653463377034cdd1c98ec5d96790a2c95a4499f83026108e915c6"
+  }
+}

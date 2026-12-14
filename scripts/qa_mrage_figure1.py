@@ -2,12 +2,14 @@
 """Optional export QA using already-installed PyMuPDF and Pillow; no network."""
 from __future__ import annotations
 import argparse
+import ast
 import hashlib
 import json
+import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import pymupdf as fitz
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageDraw, ImageFont
 import numpy as np
 
 
@@ -34,6 +36,12 @@ def main():
         assert len(page.get_drawings())>0
         text=page.get_text()
         assert all(label in text for label in ("Toys","Grocery","Reddit-S"))
+        if name in ("figure1","figure1c"):
+            assert text.count("V → T")==3 and text.count("T → V")==3
+        if name=="figure1":
+            assert "Best filter" not in text
+        if name=="figure1a":
+            assert "Best filter" in text
         spans=[s for b in page.get_text("dict")["blocks"] if "lines" in b for l in b["lines"] for s in l["spans"]]
         assert min(s["size"] for s in spans)>=6.5
         for span in spans:
@@ -55,7 +63,7 @@ def main():
             png_pixels=raster_size,png_dpi=600,min_text_pt=min(s["size"] for s in spans),
             text_within_page=True,pdf_png_mean_absolute_rgb_difference=round(mae,4))
         if name=="figure1":
-            small=pdf_image.resize((720,350),Image.Resampling.LANCZOS)
+            small=pdf_image.resize((720,round(page.rect.height/page.rect.width*720)),Image.Resampling.LANCZOS)
             small.save(qa/"figure1_reading_size.png",dpi=(100,100))
             ImageOps.grayscale(pdf_image).save(qa/"figure1_grayscale.png",dpi=(200,200))
         else:
@@ -73,6 +81,44 @@ def main():
     report["svg"]={"editable_text_nodes":len(texts),"raster_images":0}
     report["visual_review_required"]=["final-size readability","alignment","overlap","grayscale interpretation"]
     report["pdf_sha256"]={name:hashlib.sha256((root/f"{name}.pdf").read_bytes()).hexdigest() for name in report["exports"]}
+    archive=root/"archive/v1"
+    if archive.is_dir():
+        archived=json.loads((archive/"archive_manifest.json").read_text())
+        for relative,sha in archived["sha256"].items():
+            assert hashlib.sha256((archive/relative).read_bytes()).hexdigest()==sha,"V1 archive changed"
+        old_source=ast.parse((archive/"plot_mrage_figure1.py").read_text(encoding="utf-8"))
+        new_source=ast.parse((Path(__file__).resolve().parent/"plot_mrage_figure1.py").read_text(encoding="utf-8"))
+        for function in ("load_plot_data","validate_plot_data"):
+            old_node=next(n for n in old_source.body if isinstance(n,ast.FunctionDef) and n.name==function)
+            new_node=next(n for n in new_source.body if isinstance(n,ast.FunctionDef) and n.name==function)
+            assert ast.dump(old_node)==ast.dump(new_node),"CSV loading or numerical validation changed"
+        for name in ("figure1","figure1a","figure1b","figure1c"):
+            with fitz.open(archive/f"{name}.pdf") as old,fitz.open(root/f"{name}.pdf") as new:
+                values=lambda page:sorted(s for s in page.get_text().split() if re.fullmatch(r"[+-]?\d+(?:\.\d+)?",s))
+                assert values(old[0])==values(new[0]),"Displayed numeric values changed"
+                old_sizes=[s["size"] for b in old[0].get_text("dict")["blocks"] if "lines" in b for l in b["lines"] for s in l["spans"]]
+                assert report["exports"][name]["min_text_pt"]>=min(old_sizes)
+        font_file=json.loads((root/"validation_report.json").read_text())["font"]["file"]
+        font=ImageFont.truetype(font_file,24)
+        v1=Image.open(archive/"qa/figure1_pdf_preview.png").convert("RGB")
+        v2=Image.open(qa/"figure1_pdf_preview.png").convert("RGB")
+        assert v1.width==v2.width
+        header,gap=42,24
+        comparison=Image.new("RGB",(v1.width,v1.height+v2.height+2*header+gap),"white")
+        draw=ImageDraw.Draw(comparison)
+        draw.text((18,8),"V1  |  7.2 × 3.5 inches",font=font,fill="#20252B")
+        comparison.paste(v1,(0,header))
+        top=header+v1.height+gap
+        draw.text((18,top+8),"V2  |  7.2 × 3.2 inches  |  same type sizes",font=font,fill="#20252B")
+        comparison.paste(v2,(0,top+header))
+        comparison.save(qa/"figure1_v1_v2_comparison.png",dpi=(200,200))
+        report["v1_v2"]={"archive_hashes_unchanged":True,"displayed_numeric_values_unchanged":True,
+            "csv_loading_and_numerical_validation_unchanged":True,
+            "minimum_font_size_not_reduced":True,"v1_canvas_inches":[7.2,3.5],"v2_canvas_inches":[7.2,3.2],
+            "v1_main_region_height_inches":1.9775,"v2_main_region_height_inches":2.08,
+            "canvas_height_reduction_percent":round((1-3.2/3.5)*100,2),
+            "v1_main_region_fraction":.565,"v2_main_region_fraction":.65,
+            "comparison_preview":"qa/figure1_v1_v2_comparison.png"}
     (root/"export_qa_report.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2))
     return 0
