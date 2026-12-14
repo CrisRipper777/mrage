@@ -1,0 +1,85 @@
+dataset,seed,analysis_task,scope,context,target_modality,n_validation,n_nodes,coverage_ratio,cross_nonzero_count_in_scope,cross_nonzero_ratio_in_scope,fallback_count_in_scope,cross_nonzero_count_over_validation,cross_nonzero_ratio_over_validation,fallback_count_over_validation,semantic_supported_count,semantic_supported_ratio,same_node_supported_count,same_node_supported_ratio,both_sources_count,both_sources_ratio,semantic_only_count,self_only_count,neither_count,forced_none_count,scope_definition
+Grocery,42,shared,all_validation,,,3415,3415,1.0,,,,,,,,,,,,,,,,,all official Validation nodes
+Grocery,42,B/C,common_supported_validation,,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & Physical support & Text-Semantic support & Visual-Semantic support
+Grocery,42,B/C,context_supported_validation,T-P,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Grocery,42,B/C,context_supported_validation,T-S,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Grocery,42,B/C,context_supported_validation,V-P,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Grocery,42,B/C,context_supported_validation,V-S,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Grocery,42,D,physical_supported_validation,,text,3415,3415,1.0,3415,1.0,0,3415,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support
+Grocery,42,D,cross_active_validation,,text,3415,3415,1.0,3415,1.0,0,3415,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero
+Grocery,42,D,physical_supported_validation,,visual,3415,3415,1.0,3415,1.0,0,3415,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support
+Grocery,42,D,cross_active_validation,,visual,3415,3415,1.0,3415,1.0,0,3415,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero
+Grocery,42,E,all_validation,,text,3415,3415,1.0,,,,,,,3415,1.0,3415,1.0,3415,1.0,0,0,0,0,all official Validation nodes
+Grocery,42,E,both_sources_available_validation,,text,3415,3415,1.0,,,,,,,3415,1.0,3415,1.0,3415,1.0,0,0,0,0,Validation & late support_sem & late support_self
+Grocery,42,E,all_validation,,visual,3415,3415,1.0,,,,,,,3415,1.0,3415,1.0,3415,1.0,0,0,0,0,all official Validation nodes
+Grocery,42,E,both_sources_available_validation,,visual,3415,3415,1.0,,,,,,,3415,1.0,3415,1.0,3415,1.0,0,0,0,0,Validation & late support_sem & late support_self
+Grocery,43,shared,all_validation,,,3415,3415,1.0,,,,,,,,,,,,,,,,,all official Validation nodes
+Grocery,43,B/C,common_supported_validation,,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & Physical support & Text-Semantic support & Visual-Semantic support
+Grocery,43,B/C,context_supported_validation,T-P,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Grocery,43,B/C,context_supported_validation,T-S,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Grocery,43,B/C,context_supported_validation,V-P,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Grocery,43,B/C,context_supported_validation,V-S,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Grocery,43,D,physical_supported_validation,,text,3415,3415,1.0,3415,1.0,0,3415,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support
+Grocery,43,D,cross_active_validation,,text,3415,3415,1.0,3415,1.0,0,3415,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero
+Grocery,43,D,physical_supported_validation,,visual,3415,3415,1.0,3415,1.0,0,3415,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support
+Grocery,43,D,cross_active_validation,,visual,3415,3415,1.0,3415,1.0,0,3415,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero
+Grocery,43,E,all_validation,,text,3415,3415,1.0,,,,,,,3415,1.0,3415,1.0,3415,1.0,0,0,0,0,all official Validation nodes
+Grocery,43,E,both_sources_available_validation,,text,3415,3415,1.0,,,,,,,3415,1.0,3415,1.0,3415,1.0,0,0,0,0,Validation & late support_sem & late support_self
+Grocery,43,E,all_validation,,visual,3415,3415,1.0,,,,,,,3415,1.0,3415,1.0,3415,1.0,0,0,0,0,all official Validation nodes
+Grocery,43,E,both_sources_available_validation,,visual,3415,3415,1.0,,,,,,,3415,1.0,3415,1.0,3415,1.0,0,0,0,0,Validation & late support_sem & late support_self
+Grocery,44,shared,all_validation,,,3415,3415,1.0,,,,,,,,,,,,,,,,,all official Validation nodes
+Grocery,44,B/C,common_supported_validation,,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & Physical support & Text-Semantic support & Visual-Semantic support
+Grocery,44,B/C,context_supported_validation,T-P,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Grocery,44,B/C,context_supported_validation,T-S,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Grocery,44,B/C,context_supported_validation,V-P,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Grocery,44,B/C,context_supported_validation,V-S,,3415,3415,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Grocery,44,D,physical_supported_validation,,text,3415,3415,1.0,3415,1.0,0,3415,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support
+Grocery,44,D,cross_active_validation,,text,3415,3415,1.0,3415,1.0,0,3415,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero
+Grocery,44,D,physical_supported_validation,,visual,3415,3415,1.0,3415,1.0,0,3415,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support
+Grocery,44,D,cross_active_validation,,visual,3415,3415,1.0,3415,1.0,0,3415,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero
+Grocery,44,E,all_validation,,text,3415,3415,1.0,,,,,,,3415,1.0,3415,1.0,3415,1.0,0,0,0,0,all official Validation nodes
+Grocery,44,E,both_sources_available_validation,,text,3415,3415,1.0,,,,,,,3415,1.0,3415,1.0,3415,1.0,0,0,0,0,Validation & late support_sem & late support_self
+Grocery,44,E,all_validation,,visual,3415,3415,1.0,,,,,,,3415,1.0,3415,1.0,3415,1.0,0,0,0,0,all official Validation nodes
+Grocery,44,E,both_sources_available_validation,,visual,3415,3415,1.0,,,,,,,3415,1.0,3415,1.0,3415,1.0,0,0,0,0,Validation & late support_sem & late support_self
+Reddit-S,42,shared,all_validation,,,3179,3179,1.0,,,,,,,,,,,,,,,,,all official Validation nodes
+Reddit-S,42,B/C,common_supported_validation,,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & Physical support & Text-Semantic support & Visual-Semantic support
+Reddit-S,42,B/C,context_supported_validation,T-P,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Reddit-S,42,B/C,context_supported_validation,T-S,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Reddit-S,42,B/C,context_supported_validation,V-P,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Reddit-S,42,B/C,context_supported_validation,V-S,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Reddit-S,42,D,physical_supported_validation,,text,3179,3179,1.0,3179,1.0,0,3179,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support
+Reddit-S,42,D,cross_active_validation,,text,3179,3179,1.0,3179,1.0,0,3179,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero
+Reddit-S,42,D,physical_supported_validation,,visual,3179,3179,1.0,3179,1.0,0,3179,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support
+Reddit-S,42,D,cross_active_validation,,visual,3179,3179,1.0,3179,1.0,0,3179,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero
+Reddit-S,42,E,all_validation,,text,3179,3179,1.0,,,,,,,3179,1.0,3179,1.0,3179,1.0,0,0,0,0,all official Validation nodes
+Reddit-S,42,E,both_sources_available_validation,,text,3179,3179,1.0,,,,,,,3179,1.0,3179,1.0,3179,1.0,0,0,0,0,Validation & late support_sem & late support_self
+Reddit-S,42,E,all_validation,,visual,3179,3179,1.0,,,,,,,3179,1.0,3179,1.0,3179,1.0,0,0,0,0,all official Validation nodes
+Reddit-S,42,E,both_sources_available_validation,,visual,3179,3179,1.0,,,,,,,3179,1.0,3179,1.0,3179,1.0,0,0,0,0,Validation & late support_sem & late support_self
+Reddit-S,43,shared,all_validation,,,3179,3179,1.0,,,,,,,,,,,,,,,,,all official Validation nodes
+Reddit-S,43,B/C,common_supported_validation,,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & Physical support & Text-Semantic support & Visual-Semantic support
+Reddit-S,43,B/C,context_supported_validation,T-P,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Reddit-S,43,B/C,context_supported_validation,T-S,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Reddit-S,43,B/C,context_supported_validation,V-P,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Reddit-S,43,B/C,context_supported_validation,V-S,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Reddit-S,43,D,physical_supported_validation,,text,3179,3179,1.0,3179,1.0,0,3179,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support
+Reddit-S,43,D,cross_active_validation,,text,3179,3179,1.0,3179,1.0,0,3179,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero
+Reddit-S,43,D,physical_supported_validation,,visual,3179,3179,1.0,3179,1.0,0,3179,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support
+Reddit-S,43,D,cross_active_validation,,visual,3179,3179,1.0,3179,1.0,0,3179,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero
+Reddit-S,43,E,all_validation,,text,3179,3179,1.0,,,,,,,3179,1.0,3179,1.0,3179,1.0,0,0,0,0,all official Validation nodes
+Reddit-S,43,E,both_sources_available_validation,,text,3179,3179,1.0,,,,,,,3179,1.0,3179,1.0,3179,1.0,0,0,0,0,Validation & late support_sem & late support_self
+Reddit-S,43,E,all_validation,,visual,3179,3179,1.0,,,,,,,3179,1.0,3179,1.0,3179,1.0,0,0,0,0,all official Validation nodes
+Reddit-S,43,E,both_sources_available_validation,,visual,3179,3179,1.0,,,,,,,3179,1.0,3179,1.0,3179,1.0,0,0,0,0,Validation & late support_sem & late support_self
+Reddit-S,44,shared,all_validation,,,3179,3179,1.0,,,,,,,,,,,,,,,,,all official Validation nodes
+Reddit-S,44,B/C,common_supported_validation,,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & Physical support & Text-Semantic support & Visual-Semantic support
+Reddit-S,44,B/C,context_supported_validation,T-P,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Reddit-S,44,B/C,context_supported_validation,T-S,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Reddit-S,44,B/C,context_supported_validation,V-P,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Reddit-S,44,B/C,context_supported_validation,V-S,,3179,3179,1.0,,,,,,,,,,,,,,,,,Validation & support of the current context relation graph
+Reddit-S,44,D,physical_supported_validation,,text,3179,3179,1.0,3179,1.0,0,3179,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support
+Reddit-S,44,D,cross_active_validation,,text,3179,3179,1.0,3179,1.0,0,3179,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero
+Reddit-S,44,D,physical_supported_validation,,visual,3179,3179,1.0,3179,1.0,0,3179,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support
+Reddit-S,44,D,cross_active_validation,,visual,3179,3179,1.0,3179,1.0,0,3179,1.0,0,,,,,,,,,,,Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero
+Reddit-S,44,E,all_validation,,text,3179,3179,1.0,,,,,,,3179,1.0,3179,1.0,3179,1.0,0,0,0,0,all official Validation nodes
+Reddit-S,44,E,both_sources_available_validation,,text,3179,3179,1.0,,,,,,,3179,1.0,3179,1.0,3179,1.0,0,0,0,0,Validation & late support_sem & late support_self
+Reddit-S,44,E,all_validation,,visual,3179,3179,1.0,,,,,,,3179,1.0,3179,1.0,3179,1.0,0,0,0,0,all official Validation nodes
+Reddit-S,44,E,both_sources_available_validation,,visual,3179,3179,1.0,,,,,,,3179,1.0,3179,1.0,3179,1.0,0,0,0,0,Validation & late support_sem & late support_self

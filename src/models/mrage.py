@@ -303,6 +303,11 @@ class Model(nn.Module):
         # context only and are intentionally excluded from checkpoints.
         self._batch_n_id: torch.Tensor | None = None
         self._sampled_semantic_edges: dict[str, tuple[torch.Tensor, torch.Tensor]] | None = None
+        # Optional opt-in, read-only recorder for offline mechanism analysis.
+        # It is intentionally a plain attribute (never a parameter/buffer) so
+        # state_dict, parameter order, training and default inference are
+        # unchanged when it is None.
+        self._mechanism_observer = None
 
     @staticmethod
     def _logit(value: float) -> float:
@@ -457,6 +462,16 @@ class Model(nn.Module):
             top_weights = torch.softmax(top_logits.float(), dim=-1).to(outputs.dtype)
             route_weights = torch.zeros_like(dense).scatter(1, top_ids, top_weights.float()).to(outputs.dtype)
             selected = torch.zeros_like(dense, dtype=torch.bool).scatter(1, top_ids, True)
+            if self._mechanism_observer is not None and not self.training:
+                self._mechanism_observer.record_filter(
+                    modality_id=int(modality_id),
+                    relation_id=int(relation_id),
+                    max_order=int(max_order),
+                    support=support,
+                    route_weights=route_weights,
+                    top_ids=top_ids,
+                    coefficients=coefficients,
+                )
             active = support
             if bool(active.any()):
                 importance = dense[active].mean(dim=0)
@@ -567,6 +582,11 @@ class Model(nn.Module):
                 h[other], self.cross_projections[projection_name], physical_edges,
                 physical_weight, physical_support, bases[modality]["physical"][1],
             )
+            if self._mechanism_observer is not None and not self.training:
+                self._mechanism_observer.record_cross_nonzero(
+                    modality=modality,
+                    cross_nonzero=(cross_context.abs().sum(dim=-1) > 0),
+                )
             collaborative_basis = list(bases[modality]["physical"])
             collaborative_basis[1] = (
                 collaborative_basis[1] + self.beta[modality_id] * cross_context
@@ -684,6 +704,15 @@ class Model(nn.Module):
         none_only = torch.zeros_like(source_weights)
         none_only[:, 2] = 1.0
         source_weights = torch.where(any_support[:, None], source_weights, none_only)
+        if self._mechanism_observer is not None and not self.training:
+            self._mechanism_observer.record_late(
+                target=target,
+                target_id=int(target_id),
+                source=source,
+                source_weights=source_weights,
+                support_sem=support_sem,
+                support_self=support_self,
+            )
         p_accept = source_weights[:, 0] + source_weights[:, 1]
         candidate_cond = (
             source_weights[:, 0:1] * c_sem + source_weights[:, 1:2] * c_self

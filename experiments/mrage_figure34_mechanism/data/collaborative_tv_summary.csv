@@ -1,0 +1,9 @@
+dataset,target_modality,scope,n_seeds,n_nodes,mean_seed,std_seed
+Grocery,text,cross_active_validation,3,3415,0.4482952466710331,0.04253668542868439
+Grocery,text,physical_supported_validation,3,3415,0.4482952466710331,0.04253668542868439
+Grocery,visual,cross_active_validation,3,3415,0.2765292502991439,0.03521393907274446
+Grocery,visual,physical_supported_validation,3,3415,0.2765292502991439,0.03521393907274446
+Reddit-S,text,cross_active_validation,3,3179,0.25700659675431614,0.02125246602886643
+Reddit-S,text,physical_supported_validation,3,3179,0.25700659675431614,0.02125246602886643
+Reddit-S,visual,cross_active_validation,3,3179,0.2202853428687671,0.025196018513263453
+Reddit-S,visual,physical_supported_validation,3,3179,0.2202853428687671,0.025196018513263453

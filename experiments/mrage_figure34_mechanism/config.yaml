@@ -1,0 +1,86 @@
+protocol_version: figure34_mechanism_v1
+experiment: mrage_figure34_mechanism
+
+datasets: [Grocery, Reddit-S]
+training_seeds: [42, 43, 44]
+split_seed: 42
+
+paths:
+  data_root: ${oc.env:MRAGE_DATA_ROOT,/hdd1/DataInHere/YHF/data}
+  split_root: ${oc.env:MRAGE_SPLIT_ROOT,/hdd1/DataInHere/YHF/data/MAGB_split}
+  semantic_cache_root: ${oc.env:MRAGE_SEMANTIC_CACHE_ROOT,/hdd1/DataInHere/YHF/mrage/artifacts/semantic_graphs}
+  server_project_root: ${oc.env:MRAGE_SERVER_PROJECT_ROOT,/hdd1/DataInHere/YHF/mrage}
+  output_root: outputs/mrage_figure34_mechanism
+  data_dir: experiments/mrage_figure34_mechanism/data
+
+checkpoint_sources_file: experiments/mrage_figure34_mechanism/checkpoint_sources.json
+
+semantic_graph:
+  mode: existing
+  knn_k: 8
+  faiss_seed: 2026
+  faiss_threads: 8
+  validate: true
+
+contexts:
+  - {context: T-P, modality: text, modality_id: 0, relation: physical, relation_id: 0, stage: private, max_order: 3}
+  - {context: T-S, modality: text, modality_id: 0, relation: semantic, relation_id: 1, stage: private, max_order: 1}
+  - {context: V-P, modality: visual, modality_id: 1, relation: physical, relation_id: 0, stage: private, max_order: 3}
+  - {context: V-S, modality: visual, modality_id: 1, relation: semantic, relation_id: 1, stage: private, max_order: 1}
+  - {context: T-C, modality: text, modality_id: 0, relation: physical_collaborative, relation_id: 0, stage: collaborative, max_order: 3}
+  - {context: V-C, modality: visual, modality_id: 1, relation: physical_collaborative, relation_id: 0, stage: collaborative, max_order: 3}
+
+private_contexts: [T-P, T-S, V-P, V-S]
+collaborative_contexts: [T-C, V-C]
+target_modalities: [text, visual]
+source_names: [semantic_neighbor, same_node, none]
+
+effective_alpha:
+  relation_max_order: {physical: 3, semantic: 1}
+  eps_source: 1.0e-8
+  order_available:
+    physical: [true, true, true, true]
+    semantic: [true, true, false, false]
+  semantic_high_order_policy: masked_zero_saved_with_available_false_and_NA_in_plot_data
+
+observer:
+  schema_version: figure34_node_records_v1
+  save_dtype: float32
+  raw_float_requirement: FP32_or_FP64
+  validation_only: true
+  require_observer_parity: true
+  parity_tolerance: 1.0e-5
+  weight_tolerance: 1.0e-5
+
+statistics:
+  quantile_method: linear
+  tukey_iqr_factor: 1.5
+  std_seed_ddof: 1
+  std_node_ddof: 1
+  seed_aggregation: equal_weight_over_training_seeds
+  node_pooling_across_seeds: false
+  empty_scope: NA_no_zero_fill
+  node_std_definition: sample_std_across_nodes_ddof=1
+
+scopes:
+  common_supported_validation: "Validation & Physical support & Text-Semantic support & Visual-Semantic support"
+  context_supported_validation: "Validation & support of the current context relation graph"
+  all_validation: "all official Validation nodes"
+  physical_supported_validation: "Validation & Private Physical support & Collaborative Physical support"
+  cross_active_validation: "Validation & Private Physical support & Collaborative Physical support & corresponding-modality cross_nonzero"
+  both_sources_available_validation: "Validation & late support_sem & late support_self"
+  routing_primary: common_supported_validation
+  routing_secondary: context_supported_validation
+  weighted_filter_primary: common_supported_validation
+  collaborative_primary: cross_active_validation
+  collaborative_secondary: physical_supported_validation
+  late_primary: all_validation
+  late_secondary: both_sources_available_validation
+
+run:
+  resume_requires_matching_protocol_and_checkpoint: true
+  refuse_protocol_or_checkpoint_mismatch: true
+  test_evaluation_enabled: false
+  expected_test_evaluation_count: 0
+  no_retraining: true
+  checkpoint_source_category: validation_reference_reused
