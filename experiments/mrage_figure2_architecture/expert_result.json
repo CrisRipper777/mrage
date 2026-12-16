@@ -14,7 +14,9 @@
     "sources/formal_style.json",
     "read-only formal source inspection (source locators recorded in source_mapping.md)",
     "Author Figure 2 V3 drawing brief",
-    "Actual V1/V2 renders, current source SHA, DiP framework, formal Figure 1/3/4 previews"
+    "Actual V1/V2 renders, current source SHA, DiP framework, formal Figure 1/3/4 previews",
+    "Author V4 integrated architecture brief",
+    "Actual V3 PDF and source mapping"
   ],
   "outputs": [
     "figure2.svg",
@@ -39,7 +41,11 @@
     "figure2_v3.pdf",
     "qa/figure2_v2_v3_comparison.png",
     "qa/dataflow_audit.json",
-    "history/v2/"
+    "history/v2/",
+    "draw_figure2_v4.py",
+    "figure2_v4.pdf",
+    "qa/figure2_v3_v4_comparison.png",
+    "history/v3/"
   ],
   "evidence_status": [
     {
@@ -64,7 +70,7 @@
     "User request plus detailed drawing brief authorizes rendering this explanatory overview + A/B decomposition"
   ],
   "author_input_needed": [
-    "Final author review of V3, including the 4.7-inch height tradeoff"
+    "Final author review of the integrated V4 architecture"
   ],
   "manual_actions": [],
   "quality_checks": [
@@ -82,11 +88,18 @@
     "26 scientific criteria reviewed",
     "Canonical/versioned V3 PDFs byte-identical",
     "Opaque scientific primitives",
-    "Explicit response/weight and feature/control paths"
+    "Explicit response/weight and feature/control paths",
+    "29 V4 criteria reviewed",
+    "Integrated A and B with two private/final modality ports",
+    "Same bytes in formal and V4 PDFs",
+    "29 V4 scientific criteria reviewed",
+    "V1/V2/V3 archive hashes verified",
+    "No unrelated arrow/text crossing over 1.2 pt",
+    "V4 canonical/versioned PDF identical"
   ],
   "conflicts": [],
   "conflict_resolution_status": "NOT_REQUIRED",
   "merge_permission": "orchestrator_only",
-  "recommended_next_action": "Author reviews V3 before manuscript insertion",
+  "recommended_next_action": "Author reviews V4 before manuscript insertion",
   "stage_acceptance_recommendation": "NOT_ASSESSED"
 }

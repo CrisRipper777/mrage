@@ -1,5 +1,5 @@
-"""Default renderer: review-ready V3; previous deliveries are archived under history/."""
-from draw_figure2_v3 import main
+"""Default Figure 2 renderer: V4 integrated architecture."""
+from draw_figure2_v4 import main
 
 if __name__ == "__main__":
     main()

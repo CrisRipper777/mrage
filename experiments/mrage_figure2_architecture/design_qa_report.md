@@ -1,62 +1,49 @@
-# Figure 2 V3 — visual clarity, data flow and layout
+# Figure 2 V4 — integrated architecture and spatial refinement
 
-## V2 Issues Identified
+## Layout Redesign
 
-Reopened V1/V2 actual renders, PDF preview, code, mappings, manifest and QA. V2 vec(alpha=.7), mat(alpha=.6) and low-alpha support rings weakened contrast and caused rear-grid ghosting. Router weights ended on Sigma despite separate multiplication nodes. Physical/semantic inputs entered at different bank rows, suggesting expert subsets. An external Router feeding an A badge obscured shared-operator reuse. The late source strip appeared to be the only feature input. Delta, residual base and final output were crowded. P/S, f and Soft lacked functional meaning; condition ports and local spacing were uneven.
+The independent upper overview has been removed entirely. Input → A → B → Fusion/tasks is now one architecture. A and B directly perform the pictured computations; the V3 overview() is never called. There is one projection pair, one complete expert bank, one router, one relation integration, one collaborative AGE reuse, one controlled refinement and one final fusion. The former four repeated private AGE call boxes and duplicated state pipeline are gone.
 
-## V3 Changes
+The generic (m,r) interface is one independent call per modality–relation context, not feature fusion. The visible A result is integrated separately for each modality, then becomes distinct blue/orange U_T^pri and U_V^pri ports. B has two complementary mechanisms in one parent. Its helper computations feed the actual physical-update/refinement path at the lower part of that same parent; this is not an additional complete model overview.
 
-Remote source blobs match V1/V2: model `23cb86591281ab8827f38e9d11ab2d1f40316f77`, LP adapter `c9dbe4becd5b408535ec5d706c022a3cafe5feca`. Relevant actual methods were reread in the local read-only source audit. Formal Figure 1/3/4 previews were checked. The available DiP framework was viewed for visual grammar. Local CAME/MvCGE page images were analysis pages, so they are not claimed as inspected architecture diagrams. No copied algorithms/art or new experiments are introduced.
+Canvas: **7.1 × 4.2 in**, reduced from V3's 4.7-in height without reducing the main functional label target. The permitted 4.2-in upper range was retained to avoid crowding the paired state and candidate/control ports. PNG **4260 × 2520 px at 600 DPI**, reading view **710 × 420 px**.
 
-V2 was completely archived under history/v2 before edits, using its verified V2 PDF for the canonical archive filename. V1/V0 are preserved. The original V2 renderer and primitives remain available. New draw_figure2_v3.py is self-contained and the default entry invokes it.
+Four content widths are approximately 55 / 223 / 152 / 40 pt (input/A/B/output). Excluding gaps, shares are **11.7% / 47.4% / 32.3% / 8.5%**. Input/output are deliberately compact/open, giving the expert bank more width. A/B start at y=4 and end at 298, with coordinated title baselines. Between-region gaps are 8, 10 and 11 pt; side margins about 6 pt. Output is aligned to the actual final-state exit rather than filled with decorative content.
 
-### Functions and scientific objects
+## Content Simplification
 
-- matrix(), vec(), graph(), arrow(), weightbar(), contrast(), overview(), adaptive(), enhancement() and export() implement the new drawing.
-- All scientific shapes are opaque. Pale surfaces are fixed RGB blends. Matrices have an opaque rear plate/front grid, with only the rear top/right edge exposed. Layer order: background/boundaries, topology/rear plates, links, foreground objects, arrowheads/operators, labels.
-- Weak concentric rings became a clear physical B0→B1→B2→B3 recurrence row. Observed topology and Feature KNN are separately labelled. Semantic bases remain B0/B1, with no false zero coefficients.
-- One Current basis: P or S_m interface represents one modality–relation call. One bus fans out to all four experts; it neither fuses P/S nor assigns relation-specific subsets.
-- Expert rows have equal 28-pt spacing and common coefficient axes/scales. Restored Filter coefficients and Expert responses headings distinguish 45-pt coefficient baselines from 24 × 9 pt opaque output vectors.
-- A single Residual transform annotation points to the transform column; the MLP/LN parameters remain separate for each expert.
-- contrast() chooses white or dark ink by actual luminance. E2 uses white labels; the other expert colors use the higher-contrast option. Formal palette values are retained.
+Preserved V3's coffee/text attributes, multimodal topology, opaque matrices/vectors, exact expert palette and physical initialization profiles, candidate responses, two same-context Top-2 strips, physical cross-context graph, same-node/semantic-neighbor/null choices, source strip and task glyphs.
 
-### Computational paths and labels
+Removed the separate overview, repeated AGE/state chains, tall Weighted mixture explanation box, full-width condition-input box and extra residual-detail frames. A compact Sigma_pi plus named pi_i input is explicitly a weighted operation. Node j has no connection to node i's result. Only one complete E1–E4 pool is drawn.
 
-Weighted mixture replaces four disconnected multiplier nodes plus a Sigma target. Its explicit sum_e pi_i,e r_i,e receives all four responses, while a short dashed pi_i route supplies the weights. E2/E4 are nonzero for node i. Node j remains a separate E1/E3 example and never enters R_i. The shared node-wise Router and its node/neighborhood, modality, relation and C input object are explicit.
+The named B^(m,r) interface selects one current relation and fans out to all four experts. A per-modality relation-integration expression visibly adds H_m, D_P and D_S. Independent scaled-sigmoid relation intensities are included in D, never drawn as two-way probabilities. Generic m is independently evaluated for T and V; the paired outputs are not copies or a concatenation of modalities.
 
-Projection uses filled trapezoids, independent of arrowheads. Upper calls say AGE(P), AGE(S_T), AGE(S_V). Relation mix retains the original-H residual. Physical update/Selective refinement have opposite-state references; Modality fusion replaces f. NC has classified node pairs and LP a candidate edge.
+B retains the short B1 conditioning and physical-replacement formulas. The physical update uses new D_P^col from the collaborative Shared AGE call, original H_m/P bases and U_m^pri as separate roles. It retains the private semantic term. The difference equation is the replacement explanation; there is no duplicate before/after vector table or old-physical→new-physical arrow.
 
-B has a real Shared AGE (A) call containing both basis-conditioning and Router-conditioning rows. C has two dashed inputs. Original H_m/P bases enter separately, and D_P^col exits the same call. The difference formula expresses physical replacement and semantic retention without an old-contribution→new-contribution causal arrow.
+Two real late candidate vectors and the three-way source strip independently enter the gated/bounded refinement. None has no feature vector. Target U_T/V^col ports explicitly supply the residual additions; F_T/F_V are the only inputs of Modality fusion. Both directions are named, without claiming all direction-specific projection parameters are tied.
 
-Late refinement has a common-node enclosure with matching i labels, source semantic topology plus candidate arrows, and a null option. Two actual candidate vectors enter allocation/combination on solid paths. None has only a control path. The three-color strip supplies weights. An allocated conditional candidate c_m visibly exits allocation and enters Gated & bounded update; it is not a probability vector used as a feature. Delta is a labelled residual value port on the output path, followed by the target-Ucol bypass and F_m vector.
+## Visual Refinement
 
-### Grid and dimensions
+The expert pool uses a 43-pt common coefficient baseline (V3: 45), 29-pt row spacing (V3: 28), and 22 × 8 pt response vectors (V3: 24 × 9). The core glyphs remain comparable in size, rather than shrinking the entire old figure to fit. Main headings are 9–9.5 pt, functional labels generally 7.5–8.7, auxiliary labels 7–7.3. Opaque V3 glyphs, Times New Roman/STIX, contrast-aware IDs and formal Figure 3/4 colors are unchanged.
 
-Final canvas **7.1 × 4.7 in**, PDF **511.2 × 338.4 pt**, 600 DPI PNG **4260 × 2820 px**, reading view **710 × 470 px**. The added 0.5 in is a deliberate clarity tradeoff to retain short labels and separate feature/control/residual paths without shrinking them.
+After the first actual render, the following issues were repaired:
+1. Removed a source-allocation / D_P^col reference-label overlap by moving the named physical-contribution input below its operator.
+2. Increased T/V state-row separation from 18 to 28 pt so state labels no longer touch the other modality's vectors.
+3. Replaced the long router control line, which crossed the relation-integration column, with matching pi_i reference ports and a short dashed input into Sigma_pi.
+4. Routed the generic response around its R label and ended it downward toward relation integration.
+5. Removed a duplicate arrowhead on each A→B path.
+6. Made the per-modality integration scope explicit, while preserving H_m as an additive term.
+7. Tightened/raised the output task cluster to restore bottom margin.
+8. Explicitly marked C=0 for the private calls.
 
-A/B align at y=100/330; titles align at y=110 with 9.5-pt style. Widths 300/189 pt yield **61.3% / 38.7%** of lower effective width, with 10-pt gap. Overview uses about 28% of canvas height. Side margins are 6/6.2 pt. Main labels 7.5–9 pt, secondary headings 8.5–9, auxiliary labels about 7–7.4. Times New Roman/STIX match formal figures. Main arrows .9–1 pt, local arrows .85–.95, topology .75, boundaries .6–.75; unified arrowheads.
+Actually opened the high-resolution color output, rasterized actual PDF, 710 px view, grayscale and equal-width V3/V4 comparison. The bank remains the first visual center; A and B now form the only model path. Input and output remain quieter than the mechanisms, with no artificial background panels filling their spare area. A segment/label intersection preflight found no unrelated text crossing above its 1.2-pt reporting threshold; this supplements, rather than replaces, visual inspection.
 
 ## Scientific QA
 
-All 26 supplied criteria are itemized in qa/scientific_checklist.json with code locators. Source mappings retain exact normalized signed coefficients, basis limits, independent scaled-sigmoid relation strengths, full expert computation, shared router, correct early/late states, B1-only direct conditioning, physical replacement, semantic retention, source-modality neighborhoods, soft None, gated/bounded residual and final-state fusion.
+Model blob `23cb86591281ab8827f38e9d11ab2d1f40316f77` and LP adapter blob `c9dbe4becd5b408535ec5d706c022a3cafe5feca` match V1/V2/V3 at the current parent commit. Prior exact mappings and actual code were checked. All **29** V4 checklist items are recorded with source locators. They cover integrated architecture, one bank/shared router, signed coefficients, order limits, independent contexts, all expert computation, weighted Top-2, two node examples, initial residual/nonprobabilistic relation strengths, both A outputs, early/late source states, B1-only conditioning, physical replacement/semantic retention, soft None, gated/bounded residual, both B outputs, final fusion/tasks and illustrative status.
 
-qa/dataflow_audit.json records feature/control edges. Assertions check four response inputs and a distinct routing_i control into Weighted mixture, no node-j edge to R_i, and no None feature edge into update. No model, configuration, experiment, result or Figure 1/3/4 is edited.
+V3 was completely archived before changes. Archive SHA-256 checks protect all prior artifacts. No model, configuration, training, experiment, result or Figure 1/3/4 is changed. Final formal/versioned V4 PDFs are byte-identical, pure vector with embedded fonts; SVG remains editable and scientific shapes remain opaque. There is no extra experiment or measured schematic output.
 
-## Visual QA and revisions after rendering
+## Remaining Author Judgement
 
-Actually inspected large color, 710 px, grayscale, actual PDF rasterization and equal-width V2/V3 comparison. The first V3 render exposed upper header/source overlap, a condition-label overflow, a candidate-bus/text conflict and an overhanging Delta label. They were corrected by:
-1. single-line upper headings and separated source references;
-2. a real shared condition input object instead of a floating label/arrow;
-3. an explicit candidate/weight combination block with separate feature and control ports;
-4. routing allocated candidate output below the allocation border, away from Ucol;
-5. placing Delta on its true output value port;
-6. adding local semantic topology edges and maintaining grayscale identities;
-7. verifying byte-identical formal/versioned PDF outputs.
-
-Final export checks cover text overflow/overlap, full opacity, vector-only PDF, embedded fonts, resolution, archive integrity and current-version consistency. These supplement the actual visual review; they are not treated as proof of aesthetics alone.
-
-## Remaining author judgement
-
-V3 is **review-ready**, not manuscript-final. The main author choice is accepting 4.7-in height; a substantially shorter figure would require rethinking information layout, not reducing fonts. No venue-specific compliance is claimed. Detailed Q/K/V, RMS, masks and normalization remain in source_mapping/Methods. Schematic product, tasks, layouts, initialization profiles and weights do not claim measured results.
-
-Measured label contrast ratios: E1 7.502, E2 4.507, E3 5.479, E4 4.854. E3 uses deeper #101820 text because the original main ink gave only 4.057; the formal expert fill is unchanged. All four now meet 4.5:1 with their chosen foregrounds.
+V4 is **review-ready**, not manuscript-final. The tradeoff is using 4.2 rather than forcing 3.5–3.9 in: compact generic-context and named-state ports preserve legibility and avoid duplicate pipelines. The explanatory generic m/r representation must be read as independent invocations, not early modality fusion. The publication source_mapping.md contains a bounded source-locator index; the detailed implementation audit is retained locally outside the publication package. No venue-specific compliance is asserted.

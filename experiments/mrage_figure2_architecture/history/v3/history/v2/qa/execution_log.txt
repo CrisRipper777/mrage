@@ -1,0 +1,64 @@
+{
+  "version": "V2",
+  "executed_local": true,
+  "python": "3.13.5",
+  "matplotlib": "3.10.0",
+  "actual_font": "Times New Roman",
+  "width_inches": 7.1,
+  "height_inches": 4.2,
+  "png_px": [
+    4260,
+    2520
+  ],
+  "png_dpi": [
+    599.9988,
+    599.9988
+  ],
+  "reading_png_px": [
+    710,
+    420
+  ],
+  "pdf_page_pt": [
+    0.0,
+    0.0,
+    511.20001220703125,
+    302.3999938964844
+  ],
+  "pdf_raster_image_count": 0,
+  "warnings": [],
+  "outside_canvas": [],
+  "text_bbox_overlap_candidates": [],
+  "box_text_overflow": [],
+  "expert_palette": [
+    "#BBC4CD",
+    "#477BA7",
+    "#4F9B91",
+    "#CD904D"
+  ],
+  "routing_i": [
+    0,
+    0.6,
+    0,
+    0.4
+  ],
+  "routing_j": [
+    0.35,
+    0,
+    0.65,
+    0
+  ],
+  "source_weights": [
+    0.35,
+    0.5,
+    0.15
+  ],
+  "coefficient_profile": "Actual physical L1-normalized initialization, illustrative",
+  "all_weights": "illustrative, not measured",
+  "final_insertion_approved": false,
+  "status": "review-ready",
+  "panel_widths_pt": {
+    "A": 321,
+    "B": 171
+  },
+  "canonical_pdf_updated": false
+}

@@ -1,163 +1,210 @@
 {
-  "version": "V3",
+  "version": "V4",
   "manual_review": true,
-  "item_count": 26,
+  "item_count": 29,
   "items": [
     {
-      "item": "One shared expert bank",
-      "source": "SharedExpertBank; current-basis full fan-out",
+      "item": "Architecture",
+      "semantics": "One integrated left-to-right model path",
+      "source": "V4 layout functions; no overview() call",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Shared router across contexts/stages",
-      "source": "GraphAwareRouter; filter_bank/router reuse",
+      "item": "Expert bank",
+      "semantics": "Exactly one shared four-expert bank",
+      "source": "SharedExpertBank; one V4 pool",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Signed learnable multi-order coefficients",
+      "item": "Router",
+      "semantics": "Shared context-conditioned router",
+      "source": "GraphAwareRouter; optional C; private C=0",
+      "status": "PASS",
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+    },
+    {
+      "item": "Expert filtering",
+      "semantics": "Signed learnable multi-order coefficients",
       "source": "SharedExpertBank.coefficients/forward",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Physical orders 0–3",
-      "source": "Model._basis; physical_hops=3",
+      "item": "Physical basis",
+      "semantics": "Orders 0–3",
+      "source": "_basis; physical_hops=3",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Semantic orders 0–1",
-      "source": "semantic_hops=1; unavailable higher orders",
+      "item": "Semantic basis",
+      "semantics": "Orders 0–1; higher orders unavailable",
+      "source": "semantic_hops=1",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Independent private physical/semantic calls",
-      "source": "Model.forward relation loop",
+      "item": "Private contexts",
+      "semantics": "Independent modality–relation calls",
+      "source": "Model.forward relation loop; generic B^(m,r)",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Context-conditioned node-wise Top-2",
-      "source": "GraphAwareRouter; _filter",
+      "item": "Expert computation",
+      "semantics": "All four responses computed",
+      "source": "SharedExpertBank.forward; four opaque output vectors",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "All four expert outputs computed",
-      "source": "SharedExpertBank.forward; _m_filter_impl",
+      "item": "Routing",
+      "semantics": "Node-wise Top-2 combination weights",
+      "source": "_filter; shared router and illustrative strips",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Weights applied in weighted summation",
-      "source": "_filter; V3 Weighted mixture",
+      "item": "Mixture",
+      "semantics": "Weighted aggregation, not raw sum",
+      "source": "_filter; Sigma_pi with pi_i reference",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Two illustrative mixtures distinguished",
-      "source": "RI=(0,.6,0,.4), RJ=(.35,0,.65,0); only i linked",
+      "item": "Node examples",
+      "semantics": "Same context, distinct i/j; only i used",
+      "source": "RI/RJ; pi_i port only",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Initial residual in relation integration",
-      "source": "Model.forward private=H+...",
+      "item": "Relation integration",
+      "semantics": "Initial H residual plus P and S contributions",
+      "source": "Model.forward private expression; visible H_m + D_P + D_S",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Relation strengths not two-way Softmax",
-      "source": "JointViewContribution: 2 sigmoid",
+      "item": "Relation strengths",
+      "semantics": "Independent scaled sigmoids, not softmax",
+      "source": "JointViewContribution",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Early source opposite initial projected feature",
-      "source": "_early_cross h[other]",
+      "item": "A output",
+      "semantics": "Two independent private modality representations",
+      "source": "Model.forward; U_T^pri/U_V^pri ports",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Early context conditions B1 and router",
-      "source": "_collaborative_stage; _filter",
+      "item": "Early source",
+      "semantics": "Opposite initial projected H_s",
+      "source": "_early_cross(h[other])",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Other basis orders unchanged",
-      "source": "collaborative_basis=list; only index 1 reassigned",
+      "item": "Early context",
+      "semantics": "C conditions B1 and router",
+      "source": "_collaborative_stage and GraphAwareRouter",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Collaborative reuses same AGE",
+      "item": "Higher-order bases",
+      "semantics": "B0/B2/B3 retained",
+      "source": "Only collaborative_basis[1] changed",
+      "status": "PASS",
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+    },
+    {
+      "item": "Collaborative AGE",
+      "semantics": "Reuse same experts and router",
       "source": "_collaborative_stage -> _filter",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Physical contribution replaced",
-      "source": "private + col physical - pri physical",
+      "item": "Physical contribution",
+      "semantics": "Replacement, not repeated accumulation",
+      "source": "private + col P - pri P",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Private semantic contribution retained",
-      "source": "_collaborative_stage difference only on physical",
+      "item": "Semantic contribution",
+      "semantics": "Private semantic term retained",
+      "source": "Physical-only difference update",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Late target collaborative representation",
+      "item": "Late target",
+      "semantics": "Target collaborative U_m^col",
       "source": "_late query/selector/residual",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Late sources opposite initial/private",
+      "item": "Late sources",
+      "semantics": "Opposite initial/private states",
       "source": "_late h_source/u_private_source",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Source-modality semantic neighborhoods",
-      "source": "_late semantic source edge selection",
+      "item": "Semantic neighborhood",
+      "semantics": "Source modality S_s",
+      "source": "_late source edge selection",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "None soft abstention, not feature",
-      "source": "source_weights/p_accept; None control-only edge",
+      "item": "None",
+      "semantics": "Soft abstention, no feature candidate",
+      "source": "_late p_accept; null glyph without vector",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Residual gated and bounded",
-      "source": "_late gate/scale/return; visible controlled update",
+      "item": "Refinement",
+      "semantics": "Gated/bounded residual Delta",
+      "source": "_late controlled; Delta + Ucol",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Fusion of final refined states",
+      "item": "B output",
+      "semantics": "Both final refined representations",
+      "source": "F_T/F_V; symmetric application label",
+      "status": "PASS",
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+    },
+    {
+      "item": "Fusion",
+      "semantics": "Only final F_T/F_V are combined",
       "source": "Model.forward final/fused",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "NC/LP downstream tasks",
+      "item": "NC / LP",
+      "semantics": "Downstream task types only",
       "source": "Model.forward; mrage_lp.Model",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     },
     {
-      "item": "Illustrative graphics not measured outcomes",
-      "source": "caption and schematic constants declarations",
+      "item": "Illustrative elements",
+      "semantics": "No new measured outcomes",
+      "source": "Caption; declared initialization and illustrative weights",
       "status": "PASS",
-      "evidence": "Actual V3 rendering and unchanged code/V1-V2 map manually reviewed"
+      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
     }
   ]
 }

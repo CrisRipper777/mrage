@@ -1,0 +1,354 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="840" viewBox="0 0 1440 840" font-family="Liberation Serif, STIX, serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#657783"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#4F9B91"/></marker></defs>
+<rect x="0" y="0" width="1440" height="840" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="14" y="12" width="1412" height="258" rx="9" fill="#FFFFFF" stroke="#BCC7CE" stroke-width="1.4"/>
+<text x="30.0" y="38" font-size="23" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="23.00" text-anchor="start">Overall data flow</tspan></text>
+<rect x="24" y="49" width="192" height="207" rx="6" fill="#F6F8FA" stroke="#D1D9DF" stroke-width="1.2"/>
+<text x="66.6125" y="73" font-size="21" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="21.00" text-anchor="start">Input MAG</tspan></text>
+<path d="M49.0 97.84 L78.6 86.0" fill="none" stroke="#61717C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M49.0 97.84 L62.32 125.22" fill="none" stroke="#61717C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M78.6 86.0 L108.94 98.58" fill="none" stroke="#61717C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M78.6 86.0 L62.32 125.22" fill="none" stroke="#61717C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M108.94 98.58 L98.58 128.18" fill="none" stroke="#61717C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M62.32 125.22 L98.58 128.18" fill="none" stroke="#61717C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<circle cx="49.0" cy="97.84" r="3.9219999999999997" fill="white" stroke="#61717C" stroke-width="1.5"/>
+<circle cx="78.6" cy="86.0" r="3.9219999999999997" fill="#61717C" stroke="#61717C" stroke-width="1.5"/>
+<circle cx="108.94" cy="98.58" r="3.9219999999999997" fill="white" stroke="#61717C" stroke-width="1.5"/>
+<circle cx="62.32" cy="125.22" r="3.9219999999999997" fill="white" stroke="#61717C" stroke-width="1.5"/>
+<circle cx="98.58" cy="128.18" r="3.9219999999999997" fill="white" stroke="#61717C" stroke-width="1.5"/>
+<rect x="133" y="87" width="68" height="24" rx="3" fill="#E3EDF5" stroke="#477BA7" stroke-width="1.2"/>
+<text x="151.2578125" y="104" font-size="17" font-weight="bold" fill="#477BA7" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Text</tspan></text>
+<rect x="133" y="117" width="68" height="24" rx="3" fill="#F5E8D6" stroke="#CD904D" stroke-width="1.2"/>
+<text x="144.16875" y="134" font-size="17" font-weight="bold" fill="#CD904D" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Visual</tspan></text>
+<text x="44.005468750000006" y="161" font-size="18" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">Observed topology P</tspan></text>
+<text x="47.650000000000006" y="182" font-size="17" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Feature KNN: S</tspan><tspan dy="3.23" font-size="12.24" text-anchor="start">T</tspan><tspan dy="-3.23" font-size="17.00" text-anchor="start">, S</tspan><tspan dy="3.23" font-size="12.24" text-anchor="start">V</tspan></text>
+<rect x="227" y="49" width="400" height="207" rx="6" fill="#F1F6FA" stroke="#9FB8CA" stroke-width="1.5"/>
+<text x="316.39296875" y="73" font-size="22" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="22.00" text-anchor="start">Adaptive graph experts</tspan></text>
+<circle cx="608" cy="66" r="10" fill="white" stroke="#61717C" stroke-width="1.5"/>
+<text x="602.94453125" y="71" font-size="14" font-weight="bold" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="14.00" text-anchor="start">A</tspan></text>
+<rect x="639" y="49" width="626" height="207" rx="6" fill="#F2F7F4" stroke="#A9BFB3" stroke-width="1.5"/>
+<text x="790.27578125" y="73" font-size="22" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="22.00" text-anchor="start">Cross-modal context enhancement</tspan></text>
+<circle cx="1245" cy="66" r="10" fill="white" stroke="#61717C" stroke-width="1.5"/>
+<text x="1240.33125" y="71" font-size="14" font-weight="bold" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="14.00" text-anchor="start">B</tspan></text>
+<text x="40.0" y="197" font-size="15" font-weight="normal" fill="#273641" text-anchor="start"></text>
+<rect x="237" y="101" width="65" height="40" rx="3" fill="white" stroke="#477BA7" stroke-width="1.4"/>
+<text x="256.296875" y="127.93" font-size="21" font-weight="bold" fill="#477BA7" text-anchor="start"><tspan dy="0.00" font-size="21.00" text-anchor="start">H</tspan><tspan dy="3.99" font-size="15.12" text-anchor="start">T</tspan></text>
+<path d="M216 121 H235" fill="none" stroke="#477BA7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="327" y="81" width="111" height="34" rx="5" fill="white" stroke="#9FB8CA" stroke-width="1.5"/>
+<text x="347.08515625" y="103.61" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">AGE(P, 0)</tspan></text>
+<path d="M302 121 H314 V98 H325" fill="none" stroke="#477BA7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<path d="M438 98 H448 V121" fill="none" stroke="#477BA7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<rect x="327" y="127" width="111" height="34" rx="5" fill="white" stroke="#9FB8CA" stroke-width="1.5"/>
+<text x="346.14296875" y="149.61" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">AGE(S, 0)</tspan></text>
+<path d="M302 121 H314 V144 H325" fill="none" stroke="#477BA7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<path d="M438 144 H448 V121" fill="none" stroke="#477BA7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<rect x="450" y="96" width="85" height="50" rx="5" fill="white" stroke="#9FB8CA" stroke-width="1.5"/>
+<text x="465.39453125" y="117.28" font-size="16" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">Relation</tspan></text>
+<text x="465.765625" y="135.28" font-size="16" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">mix + H</tspan></text>
+<path d="M448 121 H450" fill="none" stroke="#477BA7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="552" y="101" width="65" height="40" rx="3" fill="white" stroke="#477BA7" stroke-width="1.4"/>
+<text x="563.27421875" y="127.6" font-size="20" font-weight="bold" fill="#477BA7" text-anchor="start"><tspan dy="0.00" font-size="20.00" text-anchor="start">U</tspan><tspan dy="-7.00" font-size="14.40" text-anchor="start">pri</tspan><tspan dy="10.80" font-size="14.40" text-anchor="start">T</tspan></text>
+<path d="M535 121 H550" fill="none" stroke="#477BA7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="650" y="95" width="187" height="52" rx="5" fill="white" stroke="#A4BEB0" stroke-width="1.5"/>
+<text x="671.02109375" y="116.61" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Physical contribution</tspan></text>
+<text x="668.20390625" y="136.61" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">update  ·  shared AGE</tspan></text>
+<path d="M617 121 H648" fill="none" stroke="#477BA7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="851" y="101" width="70" height="40" rx="3" fill="white" stroke="#477BA7" stroke-width="1.4"/>
+<text x="865.17890625" y="127.6" font-size="20" font-weight="bold" fill="#477BA7" text-anchor="start"><tspan dy="0.00" font-size="20.00" text-anchor="start">U</tspan><tspan dy="-7.00" font-size="14.40" text-anchor="start">col</tspan><tspan dy="10.80" font-size="14.40" text-anchor="start">T</tspan></text>
+<path d="M837 121 H849" fill="none" stroke="#477BA7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="935" y="95" width="188" height="52" rx="5" fill="white" stroke="#A4BEB0" stroke-width="1.5"/>
+<text x="965.5109375" y="116.61" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Selective semantic</tspan></text>
+<text x="992.1859375" y="136.61" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">refinement</tspan></text>
+<path d="M921 121 H933" fill="none" stroke="#477BA7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="1138" y="101" width="56" height="40" rx="3" fill="white" stroke="#477BA7" stroke-width="1.4"/>
+<text x="1154.55" y="127.93" font-size="21" font-weight="bold" fill="#477BA7" text-anchor="start"><tspan dy="0.00" font-size="21.00" text-anchor="start">F</tspan><tspan dy="3.99" font-size="15.12" text-anchor="start">T</tspan></text>
+<path d="M1123 121 H1136" fill="none" stroke="#477BA7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<path d="M1194 121 H1278 V162 H1292" fill="none" stroke="#477BA7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<text x="707.0703125" y="164" font-size="16" font-weight="normal" fill="#4F9B91" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">from H</tspan><tspan dy="3.04" font-size="11.52" text-anchor="start">V</tspan><tspan dy="-3.04" font-size="16.00" text-anchor="start">, P</tspan></text>
+<text x="968.60078125" y="164" font-size="16" font-weight="normal" fill="#4F9B91" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">from H</tspan><tspan dy="3.04" font-size="11.52" text-anchor="start">V</tspan><tspan dy="-3.04" font-size="16.00" text-anchor="start">, U</tspan><tspan dy="-5.60" font-size="11.52" text-anchor="start">pri</tspan><tspan dy="8.64" font-size="11.52" text-anchor="start">V</tspan><tspan dy="-3.04" font-size="16.00" text-anchor="start">, S</tspan><tspan dy="3.04" font-size="11.52" text-anchor="start">V</tspan></text>
+<text x="40.0" y="242" font-size="15" font-weight="normal" fill="#273641" text-anchor="start"></text>
+<rect x="237" y="187" width="65" height="40" rx="3" fill="white" stroke="#CD904D" stroke-width="1.4"/>
+<text x="255.88046875" y="213.93" font-size="21" font-weight="bold" fill="#CD904D" text-anchor="start"><tspan dy="0.00" font-size="21.00" text-anchor="start">H</tspan><tspan dy="3.99" font-size="15.12" text-anchor="start">V</tspan></text>
+<path d="M216 207 H235" fill="none" stroke="#CD904D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="327" y="167" width="111" height="34" rx="5" fill="white" stroke="#9FB8CA" stroke-width="1.5"/>
+<text x="347.08515625" y="189.61" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">AGE(P, 0)</tspan></text>
+<path d="M302 207 H314 V184 H325" fill="none" stroke="#CD904D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<path d="M438 184 H448 V207" fill="none" stroke="#CD904D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<rect x="327" y="213" width="111" height="34" rx="5" fill="white" stroke="#9FB8CA" stroke-width="1.5"/>
+<text x="346.14296875" y="235.61" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">AGE(S, 0)</tspan></text>
+<path d="M302 207 H314 V230 H325" fill="none" stroke="#CD904D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<path d="M438 230 H448 V207" fill="none" stroke="#CD904D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<rect x="450" y="182" width="85" height="50" rx="5" fill="white" stroke="#9FB8CA" stroke-width="1.5"/>
+<text x="465.39453125" y="203.28" font-size="16" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">Relation</tspan></text>
+<text x="465.765625" y="221.28" font-size="16" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">mix + H</tspan></text>
+<path d="M448 207 H450" fill="none" stroke="#CD904D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="552" y="187" width="65" height="40" rx="3" fill="white" stroke="#CD904D" stroke-width="1.4"/>
+<text x="562.8765625" y="213.6" font-size="20" font-weight="bold" fill="#CD904D" text-anchor="start"><tspan dy="0.00" font-size="20.00" text-anchor="start">U</tspan><tspan dy="-7.00" font-size="14.40" text-anchor="start">pri</tspan><tspan dy="10.80" font-size="14.40" text-anchor="start">V</tspan></text>
+<path d="M535 207 H550" fill="none" stroke="#CD904D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="650" y="181" width="187" height="52" rx="5" fill="white" stroke="#A4BEB0" stroke-width="1.5"/>
+<text x="671.02109375" y="202.61" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Physical contribution</tspan></text>
+<text x="668.20390625" y="222.61" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">update  ·  shared AGE</tspan></text>
+<path d="M617 207 H648" fill="none" stroke="#CD904D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="851" y="187" width="70" height="40" rx="3" fill="white" stroke="#CD904D" stroke-width="1.4"/>
+<text x="864.78125" y="213.6" font-size="20" font-weight="bold" fill="#CD904D" text-anchor="start"><tspan dy="0.00" font-size="20.00" text-anchor="start">U</tspan><tspan dy="-7.00" font-size="14.40" text-anchor="start">col</tspan><tspan dy="10.80" font-size="14.40" text-anchor="start">V</tspan></text>
+<path d="M837 207 H849" fill="none" stroke="#CD904D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="935" y="181" width="188" height="52" rx="5" fill="white" stroke="#A4BEB0" stroke-width="1.5"/>
+<text x="965.5109375" y="202.61" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Selective semantic</tspan></text>
+<text x="992.1859375" y="222.61" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">refinement</tspan></text>
+<path d="M921 207 H933" fill="none" stroke="#CD904D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="1138" y="187" width="56" height="40" rx="3" fill="white" stroke="#CD904D" stroke-width="1.4"/>
+<text x="1154.13359375" y="213.93" font-size="21" font-weight="bold" fill="#CD904D" text-anchor="start"><tspan dy="0.00" font-size="21.00" text-anchor="start">F</tspan><tspan dy="3.99" font-size="15.12" text-anchor="start">V</tspan></text>
+<path d="M1123 207 H1136" fill="none" stroke="#CD904D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<path d="M1194 207 H1278 V162 H1292" fill="none" stroke="#CD904D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<text x="707.71015625" y="248" font-size="16" font-weight="normal" fill="#4F9B91" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">from H</tspan><tspan dy="3.04" font-size="11.52" text-anchor="start">T</tspan><tspan dy="-3.04" font-size="16.00" text-anchor="start">, P</tspan></text>
+<text x="970.5203125" y="248" font-size="16" font-weight="normal" fill="#4F9B91" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">from H</tspan><tspan dy="3.04" font-size="11.52" text-anchor="start">T</tspan><tspan dy="-3.04" font-size="16.00" text-anchor="start">, U</tspan><tspan dy="-5.60" font-size="11.52" text-anchor="start">pri</tspan><tspan dy="8.64" font-size="11.52" text-anchor="start">T</tspan><tspan dy="-3.04" font-size="16.00" text-anchor="start">, S</tspan><tspan dy="3.04" font-size="11.52" text-anchor="start">T</tspan></text>
+<rect x="1293" y="120" width="118" height="84" rx="5" fill="#F2F5F7" stroke="#9DAEB9" stroke-width="1.5"/>
+<text x="1323.0984375" y="145.6" font-size="20" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="20.00" text-anchor="start">Fusion</tspan></text>
+<text x="1345.3296875" y="168.6" font-size="20" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="20.00" text-anchor="start">Z</tspan></text>
+<text x="1316.99921875" y="191.6" font-size="20" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="20.00" text-anchor="start">NC / LP</tspan></text>
+<text x="78.1015625" y="224" font-size="17" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Text / visual</tspan></text>
+<text x="66.65078125" y="244" font-size="17" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">projection → H</tspan></text>
+<circle cx="30" cy="287" r="10" fill="white" stroke="#61717C" stroke-width="1.5"/>
+<text x="24.94453125" y="292" font-size="14" font-weight="bold" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="14.00" text-anchor="start">A</tspan></text>
+<text x="48.0" y="293" font-size="17" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Shared operator detail (all AGE calls)</tspan></text>
+<circle cx="895" cy="287" r="10" fill="white" stroke="#61717C" stroke-width="1.5"/>
+<text x="890.33125" y="292" font-size="14" font-weight="bold" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="14.00" text-anchor="start">B</tspan></text>
+<text x="913.0" y="293" font-size="17" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Cross-modal enhancement detail</tspan></text>
+<rect x="14" y="306" width="864" height="486" rx="8" fill="#F1F6FA" stroke="#91ADC1" stroke-width="1.6"/>
+<text x="34.0" y="334" font-size="25" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="25.00" text-anchor="start">A   Modality–relation adaptive graph experts</tspan></text>
+<text x="34.0" y="357" font-size="18" font-weight="normal" fill="#61717C" text-anchor="start" font-style="italic"><tspan dy="0.00" font-size="18.00" text-anchor="start">Shared filtering capacity, context-specific composition</tspan></text>
+<rect x="28" y="372" width="219" height="231" rx="5" fill="white" stroke="#B6C6D1" stroke-width="1.25"/>
+<text x="45.44453125" y="395" font-size="19" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="19.00" text-anchor="start">Relation-specific bases</tspan></text>
+<path d="M48.0 427.08 L73.2 417.0" fill="none" stroke="#61717C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M48.0 427.08 L59.34 450.39" fill="none" stroke="#61717C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M73.2 417.0 L99.03 427.71" fill="none" stroke="#61717C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M73.2 417.0 L59.34 450.39" fill="none" stroke="#61717C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M99.03 427.71 L90.21000000000001 452.91" fill="none" stroke="#61717C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M59.34 450.39 L90.21000000000001 452.91" fill="none" stroke="#61717C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<circle cx="48.0" cy="427.08" r="3.339" fill="white" stroke="#61717C" stroke-width="1.5"/>
+<circle cx="73.2" cy="417.0" r="3.339" fill="#61717C" stroke="#61717C" stroke-width="1.5"/>
+<circle cx="99.03" cy="427.71" r="3.339" fill="white" stroke="#61717C" stroke-width="1.5"/>
+<circle cx="59.34" cy="450.39" r="3.339" fill="white" stroke="#61717C" stroke-width="1.5"/>
+<circle cx="90.21000000000001" cy="452.91" r="3.339" fill="white" stroke="#61717C" stroke-width="1.5"/>
+<text x="113.25078125" y="432" font-size="18" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">Physical P</tspan></text>
+<text x="116.88359375" y="454" font-size="17" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">orders 0–3</tspan></text>
+<rect x="46" y="469" width="39" height="20" rx="1" fill="white" stroke="#ABC3D5" stroke-width="1"/>
+<rect x="42" y="473" width="39" height="20" rx="1" fill="#ABC3D5" stroke="none" stroke-width="1"/>
+<path d="M49.8 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M57.6 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M65.4 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M73.2 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M42 483.0 h39" fill="none" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+<text x="51.08046875" y="512" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">B0</tspan></text>
+<rect x="95" y="469" width="39" height="20" rx="1" fill="white" stroke="#ABC3D5" stroke-width="1"/>
+<rect x="91" y="473" width="39" height="20" rx="1" fill="#ABC3D5" stroke="none" stroke-width="1"/>
+<path d="M98.8 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M106.6 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M114.4 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M122.2 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M91 483.0 h39" fill="none" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+<text x="100.08046875" y="512" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">B1</tspan></text>
+<rect x="144" y="469" width="39" height="20" rx="1" fill="white" stroke="#ABC3D5" stroke-width="1"/>
+<rect x="140" y="473" width="39" height="20" rx="1" fill="#ABC3D5" stroke="none" stroke-width="1"/>
+<path d="M147.8 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M155.6 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M163.4 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M171.2 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M140 483.0 h39" fill="none" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+<text x="149.08046875" y="512" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">B2</tspan></text>
+<rect x="193" y="469" width="39" height="20" rx="1" fill="white" stroke="#ABC3D5" stroke-width="1"/>
+<rect x="189" y="473" width="39" height="20" rx="1" fill="#ABC3D5" stroke="none" stroke-width="1"/>
+<path d="M196.8 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M204.6 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M212.4 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M220.2 473 v20" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M189 483.0 h39" fill="none" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+<text x="198.08046875" y="512" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">B3</tspan></text>
+<path d="M48.0 536.8 L92.55000000000001 537.35" fill="none" stroke="#477BA7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M48.0 536.8 L57.9 557.15" fill="none" stroke="#477BA7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M70.0 528.0 L57.9 557.15" fill="none" stroke="#477BA7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M70.0 528.0 L84.85 559.35" fill="none" stroke="#477BA7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M92.55000000000001 537.35 L57.9 557.15" fill="none" stroke="#477BA7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<circle cx="48.0" cy="536.8" r="2.915" fill="white" stroke="#477BA7" stroke-width="1.5"/>
+<circle cx="70.0" cy="528.0" r="2.915" fill="#477BA7" stroke="#477BA7" stroke-width="1.5"/>
+<circle cx="92.55000000000001" cy="537.35" r="2.915" fill="white" stroke="#477BA7" stroke-width="1.5"/>
+<circle cx="57.9" cy="557.15" r="2.915" fill="white" stroke="#477BA7" stroke-width="1.5"/>
+<circle cx="84.85" cy="559.35" r="2.915" fill="white" stroke="#477BA7" stroke-width="1.5"/>
+<text x="107.83515625" y="539" font-size="18" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">Semantic S</tspan><tspan dy="3.42" font-size="12.96" text-anchor="start">m</tspan></text>
+<text x="119.88359375" y="559" font-size="17" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">orders 0–1</tspan></text>
+<rect x="113" y="568" width="40" height="17" rx="1" fill="white" stroke="#ABC3D5" stroke-width="1"/>
+<rect x="109" y="572" width="40" height="17" rx="1" fill="#ABC3D5" stroke="none" stroke-width="1"/>
+<path d="M117.0 572 v17" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M125.0 572 v17" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M133.0 572 v17" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M141.0 572 v17" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M109 580.5 h40" fill="none" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+<rect x="164" y="568" width="40" height="17" rx="1" fill="white" stroke="#ABC3D5" stroke-width="1"/>
+<rect x="160" y="572" width="40" height="17" rx="1" fill="#ABC3D5" stroke="none" stroke-width="1"/>
+<path d="M168.0 572 v17" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M176.0 572 v17" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M184.0 572 v17" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M192.0 572 v17" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M160 580.5 h40" fill="none" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+<text x="39.578125" y="590" font-size="16" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">B</tspan><tspan dy="3.04" font-size="11.52" text-anchor="start">0</tspan><tspan dy="-3.04" font-size="16.00" text-anchor="start">, B</tspan><tspan dy="3.04" font-size="11.52" text-anchor="start">1</tspan></text>
+<path d="M247 480 H268" fill="none" stroke="#657783" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="270" y="372" width="299" height="231" rx="5" fill="white" stroke="#8BA9BD" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="310.975" y="396" font-size="21" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="21.00" text-anchor="start">One shared expert bank</tspan></text>
+<rect x="279" y="409" width="280" height="39" rx="4" fill="#FAFBFC" stroke="#9CA9B8" stroke-width="1.4"/>
+<rect x="279" y="409" width="45" height="39" rx="3" fill="#9CA9B8" stroke="none" stroke-width="1"/>
+<text x="289.246875" y="434" font-size="21" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="21.00" text-anchor="start">E1</tspan></text>
+<path d="M338 429 H446" fill="none" stroke="#AEBAC4" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<rect x="343" y="414.12" width="16" height="14.879999999999999" rx="0" fill="#9CA9B8" stroke="none" stroke-width="1.5"/>
+<rect x="368" y="429" width="16" height="6.48" rx="0" fill="#9CA9B8" stroke="none" stroke-width="1.5"/>
+<rect x="393" y="424.68" width="16" height="4.32" rx="0" fill="#9CA9B8" stroke="none" stroke-width="1.5"/>
+<rect x="418" y="429" width="16" height="2.16" rx="0" fill="#9CA9B8" stroke="none" stroke-width="1.5"/>
+<text x="464.4640625" y="434" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">MLP + LN</tspan></text>
+<rect x="279" y="454" width="280" height="39" rx="4" fill="#FAFBFC" stroke="#477BA7" stroke-width="1.4"/>
+<rect x="279" y="454" width="45" height="39" rx="3" fill="#477BA7" stroke="none" stroke-width="1"/>
+<text x="289.246875" y="479" font-size="21" font-weight="bold" fill="white" text-anchor="start"><tspan dy="0.00" font-size="21.00" text-anchor="start">E2</tspan></text>
+<path d="M338 474 H446" fill="none" stroke="#AEBAC4" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<rect x="343" y="474" width="16" height="7.4399999999999995" rx="0" fill="#477BA7" stroke="none" stroke-width="1.5"/>
+<rect x="368" y="460.32" width="16" height="13.68" rx="0" fill="#477BA7" stroke="none" stroke-width="1.5"/>
+<rect x="393" y="474" width="16" height="2.64" rx="0" fill="#477BA7" stroke="none" stroke-width="1.5"/>
+<rect x="418" y="469.44" width="16" height="4.5600000000000005" rx="0" fill="#477BA7" stroke="none" stroke-width="1.5"/>
+<text x="464.4640625" y="479" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">MLP + LN</tspan></text>
+<rect x="279" y="499" width="280" height="39" rx="4" fill="#FAFBFC" stroke="#4F9B91" stroke-width="1.4"/>
+<rect x="279" y="499" width="45" height="39" rx="3" fill="#4F9B91" stroke="none" stroke-width="1"/>
+<text x="289.246875" y="524" font-size="21" font-weight="bold" fill="white" text-anchor="start"><tspan dy="0.00" font-size="21.00" text-anchor="start">E3</tspan></text>
+<path d="M338 519 H446" fill="none" stroke="#AEBAC4" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<rect x="343" y="513.72" width="16" height="5.28" rx="0" fill="#4F9B91" stroke="none" stroke-width="1.5"/>
+<rect x="368" y="515.16" width="16" height="3.84" rx="0" fill="#4F9B91" stroke="none" stroke-width="1.5"/>
+<rect x="393" y="519" width="16" height="12.72" rx="0" fill="#4F9B91" stroke="none" stroke-width="1.5"/>
+<rect x="418" y="512.04" width="16" height="6.959999999999999" rx="0" fill="#4F9B91" stroke="none" stroke-width="1.5"/>
+<text x="464.4640625" y="524" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">MLP + LN</tspan></text>
+<rect x="279" y="544" width="280" height="39" rx="4" fill="#FAFBFC" stroke="#CD904D" stroke-width="1.4"/>
+<rect x="279" y="544" width="45" height="39" rx="3" fill="#CD904D" stroke="none" stroke-width="1"/>
+<text x="289.246875" y="569" font-size="21" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="21.00" text-anchor="start">E4</tspan></text>
+<path d="M338 564 H446" fill="none" stroke="#AEBAC4" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<rect x="343" y="564" width="16" height="4.32" rx="0" fill="#CD904D" stroke="none" stroke-width="1.5"/>
+<rect x="368" y="564" width="16" height="5.5200000000000005" rx="0" fill="#CD904D" stroke="none" stroke-width="1.5"/>
+<rect x="393" y="555.12" width="16" height="8.879999999999999" rx="0" fill="#CD904D" stroke="none" stroke-width="1.5"/>
+<rect x="418" y="552.96" width="16" height="11.040000000000001" rx="0" fill="#CD904D" stroke="none" stroke-width="1.5"/>
+<text x="464.4640625" y="569" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">MLP + LN</tspan></text>
+<path d="M569 428.5 H608" fill="none" stroke="#9CA9B8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+<circle cx="620" cy="428.5" r="11" fill="white" stroke="#9CA9B8" stroke-width="1.6"/>
+<text x="614.58671875" y="434.5" font-size="19" font-weight="bold" fill="#9CA9B8" text-anchor="start"><tspan dy="0.00" font-size="19.00" text-anchor="start">×</tspan></text>
+<text x="646.5" y="434.5" font-size="18" font-weight="normal" fill="#9CA9B8" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">0</tspan></text>
+<path d="M669 428.5 L727 496" fill="none" stroke="#9CA9B8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+<path d="M569 473.5 H608" fill="none" stroke="#477BA7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<circle cx="620" cy="473.5" r="11" fill="white" stroke="#477BA7" stroke-width="1.6"/>
+<text x="614.58671875" y="479.5" font-size="19" font-weight="bold" fill="#477BA7" text-anchor="start"><tspan dy="0.00" font-size="19.00" text-anchor="start">×</tspan></text>
+<text x="643.20625" y="479.5" font-size="18" font-weight="normal" fill="#477BA7" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">π</tspan><tspan dy="3.42" font-size="12.96" text-anchor="start">2</tspan></text>
+<path d="M669 473.5 L727 496" fill="none" stroke="#477BA7" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M569 518.5 H608" fill="none" stroke="#4F9B91" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+<circle cx="620" cy="518.5" r="11" fill="white" stroke="#4F9B91" stroke-width="1.6"/>
+<text x="614.58671875" y="524.5" font-size="19" font-weight="bold" fill="#4F9B91" text-anchor="start"><tspan dy="0.00" font-size="19.00" text-anchor="start">×</tspan></text>
+<text x="646.5" y="524.5" font-size="18" font-weight="normal" fill="#4F9B91" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">0</tspan></text>
+<path d="M669 518.5 L727 496" fill="none" stroke="#4F9B91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+<path d="M569 563.5 H608" fill="none" stroke="#CD904D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<circle cx="620" cy="563.5" r="11" fill="white" stroke="#CD904D" stroke-width="1.6"/>
+<text x="614.58671875" y="569.5" font-size="19" font-weight="bold" fill="#CD904D" text-anchor="start"><tspan dy="0.00" font-size="19.00" text-anchor="start">×</tspan></text>
+<text x="643.20625" y="569.5" font-size="18" font-weight="normal" fill="#CD904D" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">π</tspan><tspan dy="3.42" font-size="12.96" text-anchor="start">4</tspan></text>
+<path d="M669 563.5 L727 496" fill="none" stroke="#CD904D" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<circle cx="740" cy="496" r="16" fill="white" stroke="#657783" stroke-width="1.7"/>
+<text x="731.82734375" y="504" font-size="25" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="25.00" text-anchor="start">Σ</tspan></text>
+<path d="M756 496 H785" fill="none" stroke="#657783" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="794" y="474" width="67" height="34" rx="1" fill="white" stroke="#94AEC2" stroke-width="1"/>
+<rect x="790" y="478" width="67" height="34" rx="1" fill="#94AEC2" stroke="none" stroke-width="1"/>
+<path d="M803.4 478 v34" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M816.8 478 v34" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M830.2 478 v34" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M843.6 478 v34" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M790 495.0 h67" fill="none" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+<text x="813.86171875" y="539" font-size="22" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="22.00" text-anchor="start">R</tspan><tspan dy="4.18" font-size="15.84" text-anchor="start">i</tspan></text>
+<text x="792.84296875" y="560" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Adaptive</tspan></text>
+<text x="794.25859375" y="579" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">response</tspan></text>
+<text x="626.496875" y="395" font-size="18" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">Top-2 weighted mixture</tspan></text>
+<rect x="28" y="617" width="836" height="162" rx="5" fill="#FFFFFF" stroke="#B6C6D1" stroke-width="1.25"/>
+<text x="41.0" y="642" font-size="20" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="20.00" text-anchor="start">Node-wise routing</tspan></text>
+<rect x="39" y="656" width="218" height="109" rx="5" fill="#F5F7F9" stroke="#BAC8D1" stroke-width="1.5"/>
+<text x="94.30703125" y="690.44" font-size="18" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">H</tspan><tspan dy="3.42" font-size="12.96" text-anchor="start">i</tspan><tspan dy="-3.42" font-size="18.00" text-anchor="start">, B</tspan><tspan dy="3.42" font-size="12.96" text-anchor="start">1</tspan><tspan dy="-3.42" font-size="18.00" text-anchor="start">, B</tspan><tspan dy="3.42" font-size="12.96" text-anchor="start">1</tspan><tspan dy="-3.42" font-size="18.00" text-anchor="start"> − H</tspan><tspan dy="3.42" font-size="12.96" text-anchor="start">i</tspan></text>
+<text x="60.763281250000006" y="716.44" font-size="18" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">Modality &amp; relation IDs</tspan></text>
+<text x="56.2109375" y="742.44" font-size="18" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">Optional cross-context C</tspan><tspan dy="3.42" font-size="12.96" text-anchor="start">i</tspan></text>
+<rect x="280" y="677" width="169" height="61" rx="5" fill="#DDE9F3" stroke="#8BA9BD" stroke-width="1.5"/>
+<text x="304.52734375" y="702.77" font-size="19" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="19.00" text-anchor="start">Context-aware</tspan></text>
+<text x="303.02109375" y="724.77" font-size="19" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="19.00" text-anchor="start">router (shared)</tspan></text>
+<path d="M257 707 H278" fill="none" stroke="#657783" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<path d="M449 707 H469" fill="none" stroke="#657783" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="471" y="677" width="101" height="61" rx="5" fill="#E8F0F6" stroke="#9EB6C9" stroke-width="1.5"/>
+<text x="499.3203125" y="702.44" font-size="18" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">Top-2</tspan></text>
+<text x="491.00703125" y="724.44" font-size="18" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">softmax</tspan></text>
+<path d="M572 707 H594" fill="none" stroke="#657783" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<text x="602.0" y="672" font-size="17" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Node i</tspan></text>
+<rect x="664" y="678" width="71.06" height="19" rx="0" fill="#477BA7" stroke="white" stroke-width="0.7"/>
+<rect x="735.06" y="678" width="115.94" height="19" rx="0" fill="#CD904D" stroke="white" stroke-width="0.7"/>
+<text x="758.0" y="715" font-size="14" font-weight="normal" fill="#273641" text-anchor="start"></text>
+<text x="602.0" y="727" font-size="17" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Node j</tspan></text>
+<rect x="664" y="733" width="97.24000000000001" height="19" rx="0" fill="#9CA9B8" stroke="white" stroke-width="0.7"/>
+<rect x="761.24" y="733" width="89.75999999999999" height="19" rx="0" fill="#4F9B91" stroke="white" stroke-width="0.7"/>
+<text x="758.0" y="768" font-size="14" font-weight="normal" fill="#273641" text-anchor="start"></text>
+<path d="M608 580 V590 H675 V580" fill="none" stroke="#4F9B91" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M756 662 V608 H641 V592" fill="none" stroke="#4F9B91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#green)" stroke-dasharray="5 4"/>
+<text x="747.6484375" y="605" font-size="17" font-weight="bold" fill="#4F9B91" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">π</tspan><tspan dy="3.23" font-size="12.24" text-anchor="start">i</tspan></text>
+<text x="614.7640625" y="773" font-size="15" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="15.00" text-anchor="start">Illustrative routing weights</tspan></text>
+<rect x="890" y="306" width="536" height="486" rx="8" fill="#F2F7F4" stroke="#96B5A4" stroke-width="1.6"/>
+<text x="907.0" y="334" font-size="23" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="23.00" text-anchor="start">B   Cross-modal context enhancement</tspan></text>
+<rect x="904" y="348" width="508" height="211" rx="6" fill="white" stroke="#B9CDC0" stroke-width="1.2"/>
+<text x="919.0" y="373" font-size="20" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="20.00" text-anchor="start">Topology-guided collaboration</tspan></text>
+<rect x="918" y="386" width="98" height="33" rx="5" fill="#F5F7F8" stroke="#B4C1C9" stroke-width="1.5"/>
+<text x="933.015625" y="407.78" font-size="16" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">H (source)</tspan></text>
+<rect x="1029" y="386" width="197" height="33" rx="5" fill="#EDF5F1" stroke="#A4BFB0" stroke-width="1.5"/>
+<text x="1054.81015625" y="408.11" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Project + P aggregate</tspan></text>
+<rect x="1239" y="386" width="157" height="33" rx="5" fill="#DCEDE5" stroke="#82AB99" stroke-width="1.5"/>
+<text x="1248.50625" y="408.44" font-size="18" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="18.00" text-anchor="start">Aligned context C</tspan></text>
+<path d="M1016 402 H1027" fill="none" stroke="#657783" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<path d="M1226 402 H1237" fill="none" stroke="#657783" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="919" y="444" width="219" height="38" rx="5" fill="#EDF5F1" stroke="#A4BFB0" stroke-width="1.5"/>
+<text x="953.94140625" y="468.28" font-size="16" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">B</tspan><tspan dy="3.04" font-size="11.52" text-anchor="start">1</tspan><tspan dy="-3.04" font-size="16.00" text-anchor="start"> + βC  (only order 1)</tspan></text>
+<rect x="1150" y="444" width="246" height="38" rx="5" fill="#EDF5F1" stroke="#A4BFB0" stroke-width="1.5"/>
+<text x="1186.265625" y="468.28" font-size="16" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">Router: existing inputs + C</tspan></text>
+<path d="M1317 419 V431 H1029 V442" fill="none" stroke="#4F9B91" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#green)" stroke-dasharray="4 3"/>
+<path d="M1317 431 H1273 V442" fill="none" stroke="#4F9B91" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#green)" stroke-dasharray="4 3"/>
+<rect x="1001" y="491" width="308" height="29" rx="5" fill="#E1EDF4" stroke="#9EB7C9" stroke-width="1.5"/>
+<text x="1012.78671875" y="511.11" font-size="17" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Reuse AGE → collaborative P response</tspan></text>
+<path d="M1029 482 V486 H1100 V489" fill="none" stroke="#657783" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<path d="M1273 482 V486 H1211 V489" fill="none" stroke="#657783" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<text x="1052.2234375" y="545" font-size="20" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="20.00" text-anchor="start">U</tspan><tspan dy="-7.00" font-size="14.40" text-anchor="start">col</tspan><tspan dy="7.00" font-size="20.00" text-anchor="start"> = U</tspan><tspan dy="-7.00" font-size="14.40" text-anchor="start">pri</tspan><tspan dy="7.00" font-size="20.00" text-anchor="start"> + D</tspan><tspan dy="-7.00" font-size="14.40" text-anchor="start">Pcol</tspan><tspan dy="7.00" font-size="20.00" text-anchor="start"> − D</tspan><tspan dy="-7.00" font-size="14.40" text-anchor="start">Ppri</tspan></text>
+<path d="M1155 520 V527" fill="none" stroke="#657783" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="904" y="570" width="508" height="209" rx="6" fill="white" stroke="#B9CDC0" stroke-width="1.2"/>
+<text x="919.0" y="595" font-size="20" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="20.00" text-anchor="start">Semantic-guided selective refinement</tspan></text>
+<text x="1043.8234375" y="616" font-size="17" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Source: H, U</tspan><tspan dy="-5.95" font-size="12.24" text-anchor="start">pri</tspan><tspan dy="5.95" font-size="17.00" text-anchor="start">, S   |   Target: U</tspan><tspan dy="-5.95" font-size="12.24" text-anchor="start">col</tspan></text>
+<rect x="918" y="628" width="145" height="44" rx="4" fill="white" stroke="#477BA7" stroke-width="1.6"/>
+<text x="950.36171875" y="646" font-size="17" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Same-node</tspan></text>
+<text x="957.6359375" y="664" font-size="15" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="15.00" text-anchor="start">source U</tspan><tspan dy="-5.25" font-size="10.80" text-anchor="start">pri</tspan></text>
+<path d="M990.5 672 V679 H1158" fill="none" stroke="#657783" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<rect x="1073" y="628" width="181" height="44" rx="4" fill="white" stroke="#CD904D" stroke-width="1.6"/>
+<text x="1095.26328125" y="646" font-size="17" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Semantic neighbor</tspan></text>
+<text x="1109.7625" y="664" font-size="15" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="15.00" text-anchor="start">source S attention</tspan></text>
+<path d="M1163.5 672 V679 H1158" fill="none" stroke="#657783" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<rect x="1264" y="628" width="126" height="44" rx="4" fill="white" stroke="#B2B7BD" stroke-width="1.6"/>
+<text x="1308.11171875" y="646" font-size="17" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">None</tspan></text>
+<text x="1292.228125" y="664" font-size="15" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="15.00" text-anchor="start">zero update</tspan></text>
+<path d="M1327.0 672 V679 H1158" fill="none" stroke="#657783" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<rect x="918" y="688" width="170" height="39" rx="5" fill="#F2F6F9" stroke="#B0C0CC" stroke-width="1.5"/>
+<text x="925.246875" y="713.11" font-size="17" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Soft source allocation</tspan></text>
+<path d="M1158 679 H1003 V686" fill="none" stroke="#657783" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="1101" y="688" width="164" height="39" rx="5" fill="#EDF5F1" stroke="#A4BFB0" stroke-width="1.5"/>
+<text x="1116.59375" y="713.11" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Gate + norm bound</tspan></text>
+<path d="M1088 707 H1099" fill="none" stroke="#657783" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<circle cx="1288" cy="707" r="11" fill="white" stroke="#657783" stroke-width="1.6"/>
+<text x="1281.73203125" y="713" font-size="22" font-weight="bold" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="22.00" text-anchor="start">+</tspan></text>
+<path d="M1265 707 H1275" fill="none" stroke="#657783" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<path d="M1288 742 V720" fill="none" stroke="#657783" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<text x="1274.409375" y="759" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">U</tspan><tspan dy="-5.95" font-size="12.24" text-anchor="start">col</tspan></text>
+<path d="M1299 707 H1323" fill="none" stroke="#657783" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<rect x="1325" y="689" width="72" height="36" rx="3" fill="white" stroke="#4F9B91" stroke-width="1.4"/>
+<text x="1354.89140625" y="713.6" font-size="20" font-weight="bold" fill="#4F9B91" text-anchor="start"><tspan dy="0.00" font-size="20.00" text-anchor="start">F</tspan></text>
+<text x="918.0" y="755" font-size="16" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="16.00" text-anchor="start">None reduces acceptance; not a hard choice.</tspan></text>
+<path d="M29 810 H69" fill="none" stroke="#657783" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#arrow)"/>
+<text x="78.0" y="816" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Feature / state flow</tspan></text>
+<path d="M285 810 H325" fill="none" stroke="#4F9B91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1" marker-end="url(#green)" stroke-dasharray="5 4"/>
+<text x="334.0" y="816" font-size="17" font-weight="normal" fill="#273641" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Condition / weight</tspan></text>
+<text x="547.4390625" y="816" font-size="17" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">A = same shared AGE and router in every call</tspan></text>
+<text x="1135.709375" y="816" font-size="17" font-weight="normal" fill="#61717C" text-anchor="start"><tspan dy="0.00" font-size="17.00" text-anchor="start">Details shown for either target modality.</tspan></text>
+</svg>

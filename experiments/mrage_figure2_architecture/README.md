@@ -1,19 +1,18 @@
-# MRAGE Figure 2 V3 — review-ready
+# MRAGE Figure 2 V4 — integrated architecture, review-ready
 
 ```powershell
 python experiments/mrage_figure2_architecture/draw_figure2.py
 python experiments/mrage_figure2_architecture/verify_figure2.py
 ```
 
-Existing dependencies: Python, matplotlib, numpy, Pillow, PyMuPDF. No training, inference, installation or network request.
+Existing packages: Python, matplotlib, numpy, Pillow, PyMuPDF. No training, inference, installation or network request.
 
-- `draw_figure2_v3.py`: self-contained composition, opaque vector primitives, data/control audit and exports. Default entry is `draw_figure2.py`.
-- `figure2.pdf` and `figure2_v3.pdf`: byte-identical vector PDFs with embedded fonts.
-- `figure2.svg`: editable text/vectors. `figure2.png`: 600 DPI, 4260 × 2820 px. Size 7.1 × 4.7 in.
-- `figure2_reading_size.png`: 710 × 470 px.
-- `qa/figure2_v2_v3_comparison.png`: equal-width side-by-side comparison. Color, grayscale and actual PDF previews are also in `qa/`.
-- Caption, source mapping, design review, 26-item checklist and export verification accompany the outputs.
-- `history/v2/`: complete V2 delivery, including its correct canonical V2 PDF and sources/QA. V1/V0 are also preserved.
-- `sources/`: Figure 2-only constants and source locators; no full model or protected plotting scripts.
+- `draw_figure2_v4.py` defines the integrated layout and imports the unchanged opaque glyph primitives from `draw_figure2_v3.py`. The V3 overview/body renderers are not called.
+- `figure2.pdf` and `figure2_v4.pdf` are byte-identical vector PDFs with embedded fonts.
+- `figure2.svg`: editable text/vectors. PNG: 600 DPI, 4260 × 2520 px. Size: 7.1 × 4.2 in.
+- Reading view: 710 × 420 px. Color, grayscale, actual PDF and V3/V4 side-by-side previews are in `qa/`.
+- Caption, source-locator index, 29-item scientific checklist, data-flow and geometry/file checks accompany the figure.
+- `history/v3/` preserves the complete V3 delivery and its nested histories. Earlier V1/V2/V0 archives remain intact.
+- `sources/` contains only Figure 2 constants and source locators.
 
-Version-labelled V2 assets are historical, not the default output. Current formal figure2.pdf is V3 and matches figure2_v3.pdf. V3 is **review-ready**, not manuscript-final. No manuscript insertion has occurred.
+Only the default/current figure2 outputs and versioned V4 PDF are formal V4 deliverables. Older version-labelled scripts/PDFs are retained for traceability. State is **review-ready**, pending author review for manuscript insertion.
