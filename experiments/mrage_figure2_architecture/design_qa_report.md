@@ -1,28 +1,14 @@
-# Figure 2 V3.3 — conceptual simplification
+# Figure 2 V3.3 — finalization QA
 
-The Final Patch composition and core expert graphics were retained. B now uses one unified refinement envelope. Two candidate vectors, the mixed vector, Mix, the explicit acceptance scalar/path, two repeated target-state labels and separate allocation/update boxes were removed. The two real source glyphs feed the module directly; None remains a selection option. One target port branches to module conditioning and residual addition. Normalization, acceptance, target-conditioned source processing and bounded control are encapsulated, not changed or deleted; detailed calculation remains in Methods.
+1. Changed the header to Weighted relation integration at the existing 7.5-pt size. A single line fits naturally above the relation-call/integration group after a small heading-only horizontal adjustment. No node, residual path or relation-weight computation object was added.
+2. Defined D_(m,P) as the weighted physical-relation contribution in caption/source mapping. The AGE-labelled output path includes subsequent relation weighting at the figure's abstraction level; the response R and weighted contribution D are not equated. The replacement equation is retained.
+3. Clarified that profiles illustrate physical initialization orders 0–3, while semantic calls use applicable orders 0–1 of the same experts. Learned feature transforms remain part of the experts. Coefficients and profiles are unchanged.
+4. Defined allocation-bar blue/orange/gray as same-node/semantic-neighbor/none source types, rather than modality identity. Weights remain illustrative; None remains abstention.
+5. Retained Per-context basis, the unified refinement coordinates, all source glyphs and the residual/output ports. Existing header-to-strip and strip-to-update gaps are about 3.2/2.2 pt and are adequate. Adding a Weighted contribution label or increasing the module height would add crowding without clarifying more than caption/source mapping. These optional changes were therefore omitted.
+6. Updated the caption with profile scope, weighted D and source-color semantics. Detailed strength, candidate, gate and norm-bound formulas remain in Methods. No V3.4 or new design exploration was introduced.
+7. All 25 author-supplied final scientific criteria were reviewed locally against the actual model. Independent strengths are not interpreted as a two-way Softmax. The V3.3 functional abstraction remains intact. No model execution or new experiment was needed.
+8. Actually opened the final high-resolution PNG, PDF raster, 710-px view, grayscale and original/final comparison. Geometry preflight reports no overlap, clipping or unrelated arrow/text intersection. Raster comparison confirms all pixels below the top 30-pt header band are identical to original V3.3; text-object and arrow counts are unchanged. The required header word adds precision without adding diagram objects.
+9. Kept 7.1 × 4.7 in, Times New Roman/STIX and existing main sizes. PDF is vector-only with embedded fonts; SVG text remains editable; PNG is 600 DPI. Standard/manuscript PDF, SVG and PNG pairs match byte-for-byte. Original V3.3 and the older figure2_final.pdf are preserved. The new archive contains 33 essential files with no recursive history copy.
+10. No target-conference LaTeX template was identified in the available repository files. The actual manuscript layout and author approval of this exact render remain for the writing/insertion stage; no layout size is invented. Status is manuscript-final-candidate, not manuscript-final. No paper stage is advanced.
 
-Measured in the identical lower-right crop:
-
-| Item | Final Patch | V3.3 |
-|---|---:|---:|
-| Independent candidate vectors | 2 | 0 |
-| Other intermediate vectors | 1 | 0 |
-| Computation nodes including addition | 2 | 1 |
-| Functional module boxes | 2 | 1 |
-| Target-state labels | 3 | 1 |
-| Feature / condition arrows | 13 / 7 | 9 / 2 |
-| Total arrows | 20 | 11 |
-| Arrow segments | 30 | 14 |
-| Total arrow length, pt | 455.33 | 313.13 |
-| Text objects | 19 | 15 |
-
-Local arrows decreased 45.0%. These are rendered-object counts, including retained source-glyph internal arrows; ordinary graph edges are excluded. The metric is drawing complexity, not a reduction in model computations. The JSON/Markdown audit and its executable measurement script state the counting convention.
-
-Overview is restored at the upper-left start above the input heading. Repeated late-source state lists became direction labels while early-source H labels remain. A's gray basis vector became a symbolic input port, and the separate Residual transform note/leader was removed. The caption still identifies learned feature transforms. Router conditions, profiles, Top-2 examples and all four responses remain. The upper AGE unchanged-orders note was removed; its box is 10 pt shorter, while its two C paths and replacement equation remain.
-
-Canvas remains 7.1 × 4.7 in; no main type or core graphic was reduced. White space separates the two B mechanisms and the unified module. Main modality rows and A/B proportions are unchanged. Actual full/local comparisons, 710-px view, PDF raster, grayscale and high-resolution PNG were reviewed. B reads as a source/selection/residual mechanism instead of a detailed chain. A remains the visual center. The compact basis port was retained after actual comparison because it remains legible without implying relation or modality fusion.
-
-Export/geometry checks pass: vector PDF, embedded fonts, editable SVG, 600-DPI PNG and identical standard/versioned PDFs. Source review follows the author's abstraction boundary; unshown internal operations are not treated as absent. No model, experiment or other-figure file was modified. Final Patch is retained in Git and a current-version essentials archive, without recursive history copying.
-
-Status: final-review-ready. Author judgement remains necessary for overall abstraction level and readability in the actual manuscript layout. No paper stage or final insertion approval is advanced.
+Primary next action: author confirms the final rendered manuscript files for insertion. Further figure work is limited to actual-template sizing or terminology alignment.

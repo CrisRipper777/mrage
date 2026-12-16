@@ -1,12 +1,12 @@
 {
   "figure_class": "EXPLANATORY",
-  "version": "V3.3",
-  "baseline_version": "V3.2 Final Patch",
+  "version": "V3.3 Finalization",
+  "baseline_version": "V3.3",
   "scope": "Figure 2 drawing assets only",
   "constants_changed": false,
   "model_configuration_results_other_figures_changed": false,
   "source_identity_verified_locally": true,
   "detailed_source_locators": "retained locally outside publication package",
   "third_party_keys_or_custom_endpoints_used": false,
-  "status": "final-review-ready"
+  "status": "manuscript-final-candidate"
 }

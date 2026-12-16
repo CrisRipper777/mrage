@@ -1,9 +1,9 @@
 {
-  "version": "V3.3",
+  "version": "V3.3 Finalization",
   "outside_canvas": [],
   "text_bbox_overlap_candidates": [],
   "box_text_overflow": [],
   "text_object_count": 102,
-  "alphabetic_runs": 211,
+  "alphabetic_runs": 212,
   "detailed_label_coordinates": "not included in publication package"
 }

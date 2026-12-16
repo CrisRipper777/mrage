@@ -7,10 +7,10 @@
   "qa_passed": true,
   "manuscript_insertion_status": "pending_author_review",
   "paper_stage_advanced": false,
-  "next_action": "Author reviews V3.3 conceptual abstraction for manuscript insertion",
-  "version": "V3.3",
-  "status": "final-review-ready",
+  "next_action": "Author confirms the final rendered manuscript files for insertion",
+  "version": "V3.3 Finalization",
+  "status": "manuscript-final-candidate",
   "manuscript_final": false,
-  "canonical_pdf_version": "V3.3",
+  "canonical_pdf_version": "V3.3 Finalization",
   "architecture": "V3_overview_plus_AB"
 }

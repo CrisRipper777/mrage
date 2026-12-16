@@ -1,0 +1,10 @@
+{
+  "version": "V3.3",
+  "kind": "author_acceptance_summary",
+  "manual_review": true,
+  "item_count": 22,
+  "passed_count": 22,
+  "failed_count": 0,
+  "criteria_origin": "V3.3 brief section 12; abstraction-aware review",
+  "detailed_review": "Retained locally outside publication package"
+}

@@ -1,0 +1,21 @@
+{
+  "version": "V3.3",
+  "review_type": "actual visual inspection by assistant",
+  "artifacts_opened": [
+    "figure2.png",
+    "qa/figure2_pdf_preview.png",
+    "figure2_reading_size.png",
+    "qa/figure2_grayscale.png",
+    "qa/figure2_final_v3_3_comparison.png",
+    "qa/figure2_final_v3_3_detail_comparison.png"
+  ],
+  "observations": [
+    "B now has one functional envelope with real source inputs and one target branch",
+    "Three candidate/intermediate vectors and the Mix node are absent",
+    "None remains a selection option; only two real source feature inputs enter",
+    "Residual bypass and Delta output remain clear",
+    "A expert/routing graphics remain dominant; compact symbolic basis port reads clearly",
+    "Overview restored above input heading; shortened source direction tags maintain row alignment"
+  ],
+  "author_review_pending": true
+}

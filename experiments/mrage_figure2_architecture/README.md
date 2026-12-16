@@ -1,11 +1,10 @@
-# MRAGE Figure 2 V3.3 — Conceptual Simplification
+# MRAGE Figure 2 V3.3 — Finalization
 
-Status: final-review-ready; manuscript insertion awaits author review.
+Status: manuscript-final-candidate. The author has not yet confirmed this exact final render for insertion.
 
 ```powershell
 python experiments/mrage_figure2_architecture/draw_figure2.py
-python experiments/mrage_figure2_architecture/measure_refinement_density.py
 python experiments/mrage_figure2_architecture/verify_figure2.py
 ```
 
-Default entry: draw_figure2_v3_3.py. Standard PDF equals figure2_v3_3.pdf. The overall layout and core expert graphics are retained while lower B is abstracted into one refinement group. Full/local Final Patch comparisons and actual object-density metrics are in qa/. Detailed source checks stay local. Earlier versions remain in Git and existing archives; the new archive copies version essentials only.
+Default renderer: draw_figure2_manuscript.py. The manuscript PDF/SVG/PNG and their standard aliases are byte-identical. The mature V3.3 layout is frozen; the relation-integration heading and scientific caption/definitions are clarified. Original V3.3 and the historical Final Patch remain unchanged. The essentials archive copies no nested history. Final comparisons and export/geometry/frozen-body checks are in qa/. Detailed source review stays local.

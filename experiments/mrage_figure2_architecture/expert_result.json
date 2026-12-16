@@ -7,20 +7,21 @@
   "task_id": null,
   "task_status": "COMPLETE",
   "inputs_reviewed": [
-    "Author V3.3 conceptual simplification brief",
-    "Final Patch renderer and actual full/detail comparisons",
-    "Read-only formal collaboration/refinement source and LP adapter review",
-    "Actual rendered objects and structural-density comparison"
+    "Author V3.3 finalization brief",
+    "Original V3.3 renderer and actual PDF/reading view",
+    "Read-only basis/filter/collaboration/refinement/forward source and LP adapter review",
+    "25 final scientific criteria and original/final comparison"
   ],
   "outputs": [
     "draw_figure2.py",
-    "draw_figure2_v3_3.py",
-    "measure_refinement_density.py",
+    "draw_figure2_manuscript.py",
     "verify_figure2.py",
     "figure2.pdf",
-    "figure2_v3_3.pdf",
     "figure2.svg",
     "figure2.png",
+    "figure2_manuscript.pdf",
+    "figure2_manuscript.svg",
+    "figure2_manuscript.png",
     "figure2_reading_size.png",
     "caption.md",
     "source_mapping.md",
@@ -28,24 +29,24 @@
     "artifact_manifest.json",
     "figure_state.json",
     "qa/",
-    "history/v3_2_final/"
+    "history/v3_3/"
   ],
   "evidence_status": [
     {
       "label": "VERIFIED_USER_MATERIAL",
-      "item": "V3.3 brief explicitly authorizes conceptual abstraction, density comparison and commit/push"
+      "item": "Finalization brief authorizes semantic corrections, official aliases and commit/push"
     },
     {
       "label": "VERIFIED_SOURCE",
-      "item": "22 abstraction-boundary criteria reviewed locally; internal mechanisms remain encapsulated"
+      "item": "25 final criteria locally verified, including independent strengths and weighted contribution meaning"
     },
     {
       "label": "EXECUTED_LOCAL",
-      "item": "Renderer, object-density measurement, export/geometry preflight, local semantic checks and six visual reviews executed"
+      "item": "Renderer, alias/font/vector/geometry/archive checks, frozen-body comparison and five actual visual reviews completed"
     },
     {
       "label": "AUTHOR_INPUT_NEEDED",
-      "item": "Author judgement on final conceptual abstraction and manuscript insertion"
+      "item": "Author confirmation of this exact final candidate for insertion"
     }
   ],
   "assumptions": [
@@ -53,23 +54,22 @@
     "Author-requested explanatory refinement is authorized for rendering and publication to the existing branch"
   ],
   "author_input_needed": [
-    "Author review of V3.3 conceptual abstraction"
+    "Author confirmation of the exact final manuscript render"
   ],
   "manual_actions": [],
   "quality_checks": [
-    "Local candidate/intermediate vectors 3 to 0; Mix 1 to 0; boxes 2 to 1; target labels 3 to 1",
-    "Lower-right arrows 20 to 11, segments 30 to 14; measured from actual artists",
-    "22 source/abstraction criteria passed, with unshown internals accepted as encapsulated",
-    "All four expert responses and two node-wise Top-2 examples preserved",
-    "One target port branches into module conditioning and real residual addition",
-    "Vector/font-embedded PDF, editable SVG, 600DPI PNG; canonical/versioned PDFs equal",
-    "No overlap, clipping or unrelated arrow/text crossing",
-    "Six actual whole/local/color/grayscale/PDF/reading previews reviewed",
-    "30-file essentials archive; no recursive history copy"
+    "25 final scientific criteria pass",
+    "Weighted integration header, weighted D, profile-order scope and source-color semantics clarified",
+    "All body pixels below 30pt match original V3.3; 102 text objects and existing arrows retained",
+    "PDF/SVG/PNG manuscript/default pairs are byte-identical",
+    "Vector PDF with embedded fonts; editable SVG; 600DPI PNG",
+    "No overlap, clipping or unrelated wire/text crossing",
+    "Five final PNG/PDF/reading/grayscale/comparison views inspected",
+    "33-file essentials archive; no recursive history copy; V3.3 and old Final Patch preserved"
   ],
   "conflicts": [],
   "conflict_resolution_status": "NOT_REQUIRED",
   "merge_permission": "orchestrator_only",
-  "recommended_next_action": "Author reviews V3.3 conceptual abstraction for manuscript insertion",
+  "recommended_next_action": "Author confirms the final rendered manuscript files for insertion",
   "stage_acceptance_recommendation": "NOT_ASSESSED"
 }

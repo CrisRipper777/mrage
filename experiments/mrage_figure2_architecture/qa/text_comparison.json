@@ -1,11 +1,11 @@
 {
-  "rule": "Rendered text object counts and alphabetic runs after stripping LaTeX commands; whole-figure descriptive counts",
-  "Final Patch": {
-    "text_object_count": 107,
-    "alphabetic_runs": 235
-  },
-  "V3.3": {
+  "rule": "Rendered text counts and alphabetic runs; one required header word adds semantics, not another object",
+  "V3.3 original": {
     "text_object_count": 102,
     "alphabetic_runs": 211
+  },
+  "Finalization": {
+    "text_object_count": 102,
+    "alphabetic_runs": 212
   }
 }

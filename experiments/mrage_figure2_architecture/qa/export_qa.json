@@ -1,6 +1,6 @@
 {
-  "version": "V3.3",
-  "status": "final-review-ready",
+  "version": "V3.3 Finalization",
+  "status": "manuscript-final-candidate",
   "width_inches": 7.1,
   "height_inches": 4.699999999999999,
   "png_px": [
@@ -53,7 +53,7 @@
   "box_text_overflow": [],
   "text_bbox_overlap_candidates": [],
   "nonopaque_scientific_shapes": [],
-  "canonical_pdf_equal_v3_3": true,
+  "canonical_pdf_equal_manuscript": true,
   "expert_palette": [
     "#BBC4CD",
     "#477BA7",

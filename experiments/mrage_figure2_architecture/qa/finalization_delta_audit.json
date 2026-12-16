@@ -1,0 +1,13 @@
+{
+  "version": "V3.3 Finalization",
+  "raster_comparison": "All pixels below the top 30pt header band are identical to the original V3.3",
+  "frozen_body_pixel_identical": true,
+  "text_objects_before": 102,
+  "text_objects_after": 102,
+  "feature_arrows_before": 64,
+  "feature_arrows_after": 64,
+  "condition_arrows_before": 11,
+  "condition_arrows_after": 11,
+  "new_graphical_objects": 0,
+  "new_nodes_or_edges": 0
+}

@@ -1,5 +1,5 @@
 {
-  "rule": "Whitespace-separated words; descriptive only",
-  "Final Patch": 129,
-  "V3.3": 130
+  "rule": "Whitespace-separated word count, descriptive only",
+  "V3.3 original": 130,
+  "Finalization": 162
 }

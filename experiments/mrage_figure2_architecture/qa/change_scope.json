@@ -1,10 +1,10 @@
 {
-  "version": "V3.3",
+  "version": "V3.3 Finalization",
   "allowed_prefix": "experiments/mrage_figure2_architecture/",
-  "added_file_count": 37,
-  "modified_file_count": 29,
+  "added_file_count": 40,
+  "modified_file_count": 28,
   "deleted_file_count": 0,
-  "new_archive_files": 30,
+  "new_archive_files": 33,
   "recursive_history_copies": 0,
   "scope": "Figure 2 only; remote tree comparison before/after commit"
 }
