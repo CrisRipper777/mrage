@@ -1,0 +1,38 @@
+{
+  "version": "V3",
+  "passed": true,
+  "pdfs_byte_identical": true,
+  "archives_verified": {
+    "v1": 26,
+    "v2": 59
+  },
+  "flow_checks": "4 responses + routing_i to Weighted mixture; None control-only; candidate + allocated feature routes; dual C conditioning; Ucol residual",
+  "opacity": "No nonopaque scientific patches or SVG fill/stroke opacity",
+  "expert_foreground_contrast": [
+    {
+      "expert": "E1",
+      "fill": "#BBC4CD",
+      "foreground": "#26313B",
+      "contrast_ratio": 7.502
+    },
+    {
+      "expert": "E2",
+      "fill": "#477BA7",
+      "foreground": "white",
+      "contrast_ratio": 4.507
+    },
+    {
+      "expert": "E3",
+      "fill": "#4F9B91",
+      "foreground": "#101820",
+      "contrast_ratio": 5.479
+    },
+    {
+      "expert": "E4",
+      "fill": "#CD904D",
+      "foreground": "#26313B",
+      "contrast_ratio": 4.854
+    }
+  ],
+  "limits": "Source checklist and visual review are manual evidence; file/dataflow assertions do not prove aesthetics."
+}

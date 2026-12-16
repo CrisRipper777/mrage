@@ -1,18 +1,21 @@
-# MRAGE Figure 2 V4 — integrated architecture, review-ready
+# MRAGE Figure 2 V3.1 — Simplified and Balanced Layout
+
+Current version: **V3.1**, status: **review-ready**. Methods architecture figure; manuscript insertion awaits author review.
+
+Run from the repository root:
 
 ```powershell
 python experiments/mrage_figure2_architecture/draw_figure2.py
 python experiments/mrage_figure2_architecture/verify_figure2.py
 ```
 
-Existing packages: Python, matplotlib, numpy, Pillow, PyMuPDF. No training, inference, installation or network request.
+The default entry invokes the self-contained `draw_figure2_v3_1.py`, copied directly from the reproduced `history/v3/draw_figure2_v3.py`. It does not import V4. The canvas stays 7.1 × 4.7 in with the V3 overview, two modality paths, and lower A/B hierarchy. Only local aggregation, surrounding boxes, spacing and visual weight were refined.
 
-- `draw_figure2_v4.py` defines the integrated layout and imports the unchanged opaque glyph primitives from `draw_figure2_v3.py`. The V3 overview/body renderers are not called.
-- `figure2.pdf` and `figure2_v4.pdf` are byte-identical vector PDFs with embedded fonts.
-- `figure2.svg`: editable text/vectors. PNG: 600 DPI, 4260 × 2520 px. Size: 7.1 × 4.2 in.
-- Reading view: 710 × 420 px. Color, grayscale, actual PDF and V3/V4 side-by-side previews are in `qa/`.
-- Caption, source-locator index, 29-item scientific checklist, data-flow and geometry/file checks accompany the figure.
-- `history/v3/` preserves the complete V3 delivery and its nested histories. Earlier V1/V2/V0 archives remain intact.
-- `sources/` contains only Figure 2 constants and source locators.
+- `figure2.pdf` and `figure2_v3_1.pdf` are byte-identical vector PDFs with embedded fonts.
+- `figure2.svg` keeps editable text; `figure2.png` is 600 DPI; `figure2_reading_size.png` is 710 × 470 px.
+- `qa/figure2_pdf_preview.png` is rasterized from the actual PDF; grayscale and V3/V3.1 and V3/V4/V3.1 comparisons are included.
+- The caption, bounded source-locator index, 25-item scientific checklist and execution/file/data-flow checks accompany the figure.
+- Complete V1–V4 packages remain under `history/`, including their original manifests. Versioned older files are historical, not current defaults.
+- Scientific profiles and illustrative weights are unchanged. No model execution, training, new result data, or Figure 1/3/4 edits are involved.
 
-Only the default/current figure2 outputs and versioned V4 PDF are formal V4 deliverables. Older version-labelled scripts/PDFs are retained for traceability. State is **review-ready**, pending author review for manuscript insertion.
+See `design_qa_report.md` for measured changes and review limitations.

@@ -1,16 +1,15 @@
 {
-  "version": "V4",
+  "version": "V3.1",
   "status": "review-ready",
-  "architecture": "single_integrated_left_to_right",
   "width_inches": 7.1,
-  "height_inches": 4.2,
+  "height_inches": 4.699999999999999,
   "png_px": [
     4260,
-    2520
+    2820
   ],
   "reading_png_px": [
     710,
-    420
+    470
   ],
   "png_dpi": [
     599.9988,
@@ -20,7 +19,7 @@
     0.0,
     0.0,
     511.20001220703125,
-    302.3999938964844
+    338.3999938964844
   ],
   "pdf_fonts": [
     {
@@ -29,6 +28,10 @@
     },
     {
       "basefont": "FTXWZA+STIXGeneral-Italic",
+      "embedded": true
+    },
+    {
+      "basefont": "EUPODS+STIXNonUnicode-Italic",
       "embedded": true
     },
     {
@@ -45,12 +48,12 @@
     }
   ],
   "pdf_raster_image_count": 0,
-  "canonical_pdf_equal_v4": true,
-  "nonopaque_scientific_shapes": [],
   "warnings": [],
   "outside_canvas": [],
-  "text_bbox_overlap_candidates": [],
   "box_text_overflow": [],
+  "text_bbox_overlap_candidates": [],
+  "nonopaque_scientific_shapes": [],
+  "canonical_pdf_equal_v3_1": true,
   "expert_palette": [
     "#BBC4CD",
     "#477BA7",

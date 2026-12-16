@@ -7,99 +7,67 @@
   "task_id": null,
   "task_status": "COMPLETE",
   "inputs_reviewed": [
-    "history/v0/Figure2_Codex_Drawing_Brief.md",
-    "history/v0/Figure2_MRAGE_design_v0.svg",
-    "history/v0/Figure2_MRAGE_design_v0.png",
-    "sources/model_figure_constants.json",
-    "sources/formal_style.json",
-    "read-only formal source inspection (source locators recorded in source_mapping.md)",
-    "Author Figure 2 V3 drawing brief",
-    "Actual V1/V2 renders, current source SHA, DiP framework, formal Figure 1/3/4 previews",
-    "Author V4 integrated architecture brief",
-    "Actual V3 PDF and source mapping"
+    "Author V3.1 refinement brief",
+    "Complete V3/V4 scripts and actual renderings",
+    "V1/V2/V3/V4 history manifests",
+    "Read-only model and formal style verification",
+    "V3 source mapping and design QA report"
   ],
   "outputs": [
-    "figure2.svg",
+    "draw_figure2.py",
+    "draw_figure2_v3_1.py",
+    "verify_figure2.py",
     "figure2.pdf",
+    "figure2_v3_1.pdf",
+    "figure2.svg",
     "figure2.png",
     "figure2_reading_size.png",
-    "draw_figure2.py",
-    "verify_figure2.py",
     "caption.md",
     "source_mapping.md",
     "design_qa_report.md",
-    "qa/export_qa.json",
-    "qa/verification.json",
-    "draw_figure2_v2.py",
-    "vector_primitives.py",
-    "figure2_v2.pdf",
-    "qa/figure2_v1_v2_comparison.png",
-    "qa/text_comparison.json",
-    "qa/scientific_checklist.json",
-    "history/v1/",
-    "draw_figure2_v3.py",
-    "figure2_v3.pdf",
-    "qa/figure2_v2_v3_comparison.png",
-    "qa/dataflow_audit.json",
-    "history/v2/",
-    "draw_figure2_v4.py",
-    "figure2_v4.pdf",
-    "qa/figure2_v3_v4_comparison.png",
-    "history/v3/"
+    "artifact_manifest.json",
+    "figure_state.json",
+    "qa/",
+    "history/v4/"
   ],
   "evidence_status": [
     {
+      "label": "VERIFIED_USER_MATERIAL",
+      "item": "V3.1 brief specifies rendering, baseline, artifacts and commit/push"
+    },
+    {
       "label": "VERIFIED_SOURCE",
-      "item": "Formal model and style blobs verified in local read-only audit before extracting Figure 2-only constants"
+      "item": "Unchanged model/style identities, local read-only semantic review and 25-item checklist"
     },
     {
       "label": "EXECUTED_LOCAL",
-      "item": "Rendered and opened SVG/PDF/PNG, source hashes and export checks passed"
-    },
-    {
-      "label": "VERIFIED_USER_MATERIAL",
-      "item": "Detailed brief and V0 inspected and preserved"
+      "item": "V3 exact reproduction; V3.1 renderer and preflight executed; six actual visual previews opened"
     },
     {
       "label": "AUTHOR_INPUT_NEEDED",
-      "item": "Final author review of V1 for manuscript insertion"
+      "item": "Final manuscript insertion judgement"
     }
   ],
   "assumptions": [
-    "Methods overview position; dimensions follow the brief, target venue unspecified",
-    "User request plus detailed drawing brief authorizes rendering this explanatory overview + A/B decomposition"
+    "Methods Figure 2; target venue unspecified",
+    "Author-requested explanatory refinement is authorized for rendering and publication to the existing branch"
   ],
   "author_input_needed": [
-    "Final author review of the integrated V4 architecture"
+    "Final author review of V3.1 in manuscript layout"
   ],
   "manual_actions": [],
   "quality_checks": [
-    "Scientific source map reviewed",
-    "Two normalized illustrative Top-2 vectors, matching node-i mixture",
-    "PDF pure vector and every font embedded",
-    "SVG text editable and no raster objects",
-    "600 DPI 4260x2520 PNG and 710x420 preview",
-    "No glyph warnings, canvas clipping, box overflow or text-bbox overlap candidates",
-    "Color, reading-size, grayscale and actual PDF previews visually inspected",
-    "Complete V1 archive hashes verified",
-    "21 scientific criteria reviewed",
-    "V2 text burden reduced 38%",
-    "Actual PDF, color, 710 px and grayscale inspected",
-    "26 scientific criteria reviewed",
-    "Canonical/versioned V3 PDFs byte-identical",
-    "Opaque scientific primitives",
-    "Explicit response/weight and feature/control paths",
-    "29 V4 criteria reviewed",
-    "Integrated A and B with two private/final modality ports",
-    "Same bytes in formal and V4 PDFs",
-    "29 V4 scientific criteria reviewed",
-    "V1/V2/V3 archive hashes verified",
-    "No unrelated arrow/text crossing over 1.2 pt",
-    "V4 canonical/versioned PDF identical"
+    "25 author-supplied semantic checks",
+    "V3 PDF/SVG/PNG reproduced byte-for-byte",
+    "V1–V4 archive manifest hashes pass",
+    "Vector PDF, embedded fonts, editable SVG, 600 DPI PNG",
+    "Matching node-i weight references and all four responses",
+    "No text overflow/overlap, clipping, nonopaque patches or unrelated arrow/text crossing",
+    "Actual PNG/PDF/710px/grayscale/two-version/three-version previews inspected"
   ],
   "conflicts": [],
   "conflict_resolution_status": "NOT_REQUIRED",
   "merge_permission": "orchestrator_only",
-  "recommended_next_action": "Author reviews V4 before manuscript insertion",
+  "recommended_next_action": "Author reviews V3.1 before manuscript insertion",
   "stage_acceptance_recommendation": "NOT_ASSESSED"
 }

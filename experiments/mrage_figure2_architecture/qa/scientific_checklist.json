@@ -1,210 +1,183 @@
 {
-  "version": "V4",
+  "version": "V3.1",
   "manual_review": true,
-  "item_count": 29,
+  "item_count": 25,
   "items": [
     {
-      "item": "Architecture",
-      "semantics": "One integrated left-to-right model path",
-      "source": "V4 layout functions; no overview() call",
+      "item": "Shared experts",
+      "semantics": "Exactly one shared expert bank",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
-    },
-    {
-      "item": "Expert bank",
-      "semantics": "Exactly one shared four-expert bank",
-      "source": "SharedExpertBank; one V4 pool",
-      "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Router",
       "semantics": "Shared context-conditioned router",
-      "source": "GraphAwareRouter; optional C; private C=0",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
-      "item": "Expert filtering",
+      "item": "Expert coefficients",
       "semantics": "Signed learnable multi-order coefficients",
-      "source": "SharedExpertBank.coefficients/forward",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
-      "item": "Physical basis",
-      "semantics": "Orders 0–3",
-      "source": "_basis; physical_hops=3",
+      "item": "Physical orders",
+      "semantics": "0\u20133",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
-      "item": "Semantic basis",
-      "semantics": "Orders 0–1; higher orders unavailable",
-      "source": "semantic_hops=1",
+      "item": "Semantic orders",
+      "semantics": "0\u20131",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Private contexts",
-      "semantics": "Independent modality–relation calls",
-      "source": "Model.forward relation loop; generic B^(m,r)",
+      "semantics": "Independent modality\u2013relation calls",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Expert computation",
-      "semantics": "All four responses computed",
-      "source": "SharedExpertBank.forward; four opaque output vectors",
+      "semantics": "All four expert outputs computed",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Routing",
-      "semantics": "Node-wise Top-2 combination weights",
-      "source": "_filter; shared router and illustrative strips",
+      "semantics": "Node-wise Top-2 weights",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
-      "item": "Mixture",
-      "semantics": "Weighted aggregation, not raw sum",
-      "source": "_filter; Sigma_pi with pi_i reference",
+      "item": "Weighted mixture",
+      "semantics": "Corresponding expert responses are weighted and summed",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Node examples",
-      "semantics": "Same context, distinct i/j; only i used",
-      "source": "RI/RJ; pi_i port only",
+      "semantics": "Distinct combinations for node i and node j",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Relation integration",
-      "semantics": "Initial H residual plus P and S contributions",
-      "source": "Model.forward private expression; visible H_m + D_P + D_S",
+      "semantics": "Initial residual included",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Relation strengths",
-      "semantics": "Independent scaled sigmoids, not softmax",
-      "source": "JointViewContribution",
+      "semantics": "Independent strengths, not a two-way Softmax",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
-    },
-    {
-      "item": "A output",
-      "semantics": "Two independent private modality representations",
-      "source": "Model.forward; U_T^pri/U_V^pri ports",
-      "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Early source",
-      "semantics": "Opposite initial projected H_s",
-      "source": "_early_cross(h[other])",
+      "semantics": "Opposite initial projected features",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
-      "item": "Early context",
-      "semantics": "C conditions B1 and router",
-      "source": "_collaborative_stage and GraphAwareRouter",
+      "item": "Early conditioning",
+      "semantics": "First-order basis and Router",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
-      "item": "Higher-order bases",
-      "semantics": "B0/B2/B3 retained",
-      "source": "Only collaborative_basis[1] changed",
+      "item": "Other basis orders",
+      "semantics": "Remain unchanged",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Collaborative AGE",
-      "semantics": "Reuse same experts and router",
-      "source": "_collaborative_stage -> _filter",
+      "semantics": "Reuses the same experts and Router",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Physical contribution",
-      "semantics": "Replacement, not repeated accumulation",
-      "source": "private + col P - pri P",
+      "semantics": "Replacement rather than duplicate accumulation",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Semantic contribution",
-      "semantics": "Private semantic term retained",
-      "source": "Physical-only difference update",
+      "semantics": "Retained",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Late target",
-      "semantics": "Target collaborative U_m^col",
-      "source": "_late query/selector/residual",
+      "semantics": "Collaborative representation",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Late sources",
-      "semantics": "Opposite initial/private states",
-      "source": "_late h_source/u_private_source",
+      "semantics": "Opposite initial and private representations",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Semantic neighborhood",
-      "semantics": "Source modality S_s",
-      "source": "_late source edge selection",
+      "semantics": "Source modality semantic relation",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "None",
-      "semantics": "Soft abstention, no feature candidate",
-      "source": "_late p_accept; null glyph without vector",
+      "semantics": "Soft abstention, not a feature candidate",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Refinement",
-      "semantics": "Gated/bounded residual Delta",
-      "source": "_late controlled; Delta + Ucol",
+      "semantics": "Gated and bounded residual",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
-    },
-    {
-      "item": "B output",
-      "semantics": "Both final refined representations",
-      "source": "F_T/F_V; symmetric application label",
-      "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
       "item": "Fusion",
-      "semantics": "Only final F_T/F_V are combined",
-      "source": "Model.forward final/fused",
+      "semantics": "Final refined representations",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     },
     {
-      "item": "NC / LP",
-      "semantics": "Downstream task types only",
-      "source": "Model.forward; mrage_lp.Model",
+      "item": "Illustrative graphics",
+      "semantics": "Not measured experimental outcomes",
+      "source": "Author-supplied V3.1 brief, section 14",
       "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
-    },
-    {
-      "item": "Illustrative elements",
-      "semantics": "No new measured outcomes",
-      "source": "Caption; declared initialization and illustrative weights",
-      "status": "PASS",
-      "evidence": "Actual V4 rendering and unchanged source/mapping reviewed"
+      "evidence": "Manual local review completed. This publication record repeats the author-supplied criterion; detailed source audit stays local."
     }
-  ]
+  ],
+  "criteria_origin": "All 25 English criteria are reproduced from the user-supplied V3.1 task brief, section 14; no private implementation/source-location detail is included."
 }

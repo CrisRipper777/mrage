@@ -1,0 +1,16 @@
+{
+  "figure_class": "EXPLANATORY",
+  "readiness": "RENDER_READY",
+  "bounded_direct_task": true,
+  "rendering_approval": "User requested drawing according to supplied detailed brief",
+  "rendered": true,
+  "qa_passed": true,
+  "manuscript_insertion_status": "pending_author_review",
+  "paper_stage_advanced": false,
+  "next_action": "Author reviews integrated V4 architecture",
+  "version": "V4",
+  "status": "review-ready",
+  "manuscript_final": false,
+  "canonical_pdf_version": "V4",
+  "architecture": "single_integrated_left_to_right"
+}

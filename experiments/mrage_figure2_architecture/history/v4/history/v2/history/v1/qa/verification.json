@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "extracted Figure 2 constants reference the audited formal model/style Git blobs",
+    "600 DPI PNG size and metadata verified",
+    "710 px preview size verified",
+    "editable SVG text retained, no embedded raster image",
+    "PDF one page, correct physical size, zero raster images, all fonts embedded",
+    "no missing-glyph warning, text clipping, box overflow, or text-bbox overlap candidate",
+    "formal expert color mapping verified",
+    "two illustrative Top-2 routing vectors normalized and node i matches the mixture"
+  ],
+  "limits": "Automatic preflight supplements manual visual and scientific review."
+}
