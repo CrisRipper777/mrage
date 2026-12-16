@@ -1,44 +1,54 @@
-# Figure 2 V1 — design and QA report
+# MRAGE Figure 2 V2 — scientific architecture visual redesign
 
-## Outcome
+## Scope and scientific source
 
-Created one explanatory architecture figure with a compact upper pipeline and lower A/B details. A is wider (306 pt), B narrower (186 pt). B uses one unified background and two internal operation labels. No model, configuration, experimental result or formal Figure 1/3/4 file was edited. The supplied V0 is retained under `history/v0/`.
+Parent: `866d5d2222b40247739fa6a8bd92ace6c32d3865`, branch `codex/mrage-figure2-architecture`. Remote model blob `23cb86591281ab8827f38e9d11ab2d1f40316f77` and LP adapter blob `c9dbe4becd5b408535ec5d706c022a3cafe5feca` still match V1. Previously read source and V1 mappings remain valid. The actual V1 vector/raster outputs and formal Figure 1/3/4 previews were inspected. No model, configuration, experiment, result or protected figure is edited. No new training or inference.
 
-The source model blob exactly matches the brief (`23cb86591281ab8827f38e9d11ab2d1f40316f77`). The Figure 3/4 palette was read from the formal renderer rather than inferred from V0. In particular, E1 was changed from V0's slate to the actual formal `#BBC4CD`.
+V1 output, renderer, constants, caption, source map, QA and manifest were archived before redesign into `history/v1/`. V0 remains in `history/v0/`. Only Figure 2 constants are packaged, not full unrelated source scripts.
 
-## Scientific checks
+## V1 issues and layout selection
 
-- P and S are separate calls with the same original H, followed by independent scaled-sigmoid relation strengths and an H residual.
-- Exactly one four-expert bank is shown. Router and response paths are parallel. All expert outputs are calculated; only the combination is Top-2. Bars show signed physical initialization coefficients and a zero baseline; they are not training outcomes or named frequency-band filters.
-- Semantic bases are only orders 0/1. Orders 2/3 are unavailable, not learned zeros. The coefficient truncation and absolute-sum normalization are explicit; details are in `source_mapping.md`.
-- The two illustrative node rows use the same context and different expert pairs. Node i uses E2=.6 and E4=.4, matching the weighted sum. Segment expert labels supplement color for grayscale readability.
-- C is derived from opposite INITIAL H through projection, P aggregation and RMS alignment. It modifies only B1 and conditions the shared router. The contribution replacement formula retains the semantic contribution and avoids physical double counting.
-- Refinement states the target Ucol query/residual, opposite Upri key/same-node source, source S neighborhood and the projected 0.7 H + 0.3 Upri attention value. None is a soft abstention option. Acceptance, channel gating and norm bounding precede a residual update to F.
-- NC/LP output is supported at the architecture level: the separate existing `mrage_lp.py` subclass enables sampled LP and shares the encoder. No LP experiment was run for this drawing.
+V1 relied on repeated boxes, implementation sentences, four residual-transform labels, a router-input formula and three late-stage input lines. Expert outputs were visually weak. The KNN phrase beneath all relation thumbnails risked applying to P.
 
-## Export and visual QA
+Two layout concepts were compared during planning: a single horizontal mechanisms row, and a compact overview above a larger A/smaller B. The single-row idea left too little space for readable candidate glyphs and expert responses. The hierarchical option was selected. A shorter-height layout would crowd the two B operations, so the permitted 4.2-in height was retained; no unrendered compact layout is claimed to have passed QA.
 
-- Physical size: 7.1 × 4.2 inches; PDF 511.2 × 302.4 pt.
-- Submission PNG: 4260 × 2520 px, 600 DPI (PNG metadata approximately 599.9988 because pixels-per-meter is integer).
-- Reading preview: 710 × 420 px. Also delivered a larger preview, a PDF-rendered preview and grayscale preview.
-- Actual fonts: Times New Roman and STIX math. Main labels 7.5–8.5 pt; titles 9–10.5 pt. Auxiliary references / footnotes 6.5–7.1 pt. No dense implementation paragraph was added to the figure to meet the size constraint.
-- SVG retains editable text; PDF contains no raster image objects. All PDF fonts are embedded.
-- The final renderer's automatic audit reports zero missing-glyph warnings, canvas clipping, box-text overflows and text-bbox overlap candidates.
-- Manually inspected the full color figure, the 710 px reading view, grayscale view and the rasterized actual PDF. Checked graph node consistency, coefficient signs/zero baselines, source/target stage labels, arrow endpoints, A/B hierarchy, superscripts/subscripts, panel spacing and footer boundaries.
-- `verify_figure2.py` independently opens the delivered SVG/PDF/PNG files, checks the extracted constants’ recorded source identities, dimensions, fonts, colors and routing declarations. The full source blob identities were checked during the read-only local extraction audit. It does not run training or assert experimental performance.
+## Main redesign
 
-## Deliberate limits / remaining review
+- Removed the standalone MRAGE title, large upper tinted containers, repeated sentences, explicit routing percentages, normalization formulas, B0 LayerNorm, detailed router inputs and Q/K/V prose.
+- The overview now uses pre-extracted feature matrices, projection glyphs, independent P/S_m calls, initial-H residual addition, compact B operations, final modality matrices, fusion, Z and NC/LP task glyphs.
+- Added a multimodal graph with text and schematic cup attributes. No modality encoder or claimed dataset image is introduced.
+- The shared bank uses large signed physical initialization profiles with explicit zero lines and four 22 × 9 pt candidate response vectors. Baseline width grows from roughly 32 to 46 pt; coefficient scale from 9 to 22 pt.
+- Repeated transform labels become one annotation, denoting common form, not shared MLP parameters.
+- A graphical node/neighborhood, T/P and C input conditions a parallel node-wise Router. Two same-context strips show different expert pairs. Only node i conditions the displayed combination; all four responses exist.
+- Observed P is clearly separated from feature-KNN S_T/S_V. Physical bases show B0–B3, semantic B0/B1 only. Faint physical supports are conceptual, not exact hop shells.
+- Early cross becomes a source H_s physical neighborhood, context C, separate basis/router conditioning, reused A and two additive contribution rows. Only physical contribution changes.
+- Late cross becomes three parallel source glyphs, a blue/orange/gray soft strip, a gated/bounded update and explicit target-Ucol residual addition. None is abstention.
+- Technical details moved to source_mapping.md; they were not removed from the scientific account.
 
-- Graph layouts, feature matrices and routing weights are schematic. Only coefficient mini profiles derive from actual initialization, and these too are labelled illustrative. No mechanism outcome or metric is claimed.
-- The framework compresses support masks, source availability, training dropout, rho/gamma scales and the full selector inputs. `source_mapping.md` records the exact semantics and should be used with the Methods equations.
-- Circled A is a shared-operator reference, not a dataflow stage. Dashed arrows indicate conditioning/weights, not feature flow or execution order.
-- The target venue was not specified; physical dimensions follow the brief, without claiming venue-specific compliance. Another machine may need Times New Roman/STIX to edit the SVG with identical typography; the PDF is self-contained.
-- This is a reviewable V1. Final author approval for manuscript insertion remains pending. No manuscript insertion or paper-stage acceptance is claimed.
+## Final dimensions and hierarchy
 
-## Version control
+7.1 × 4.2 in; PDF 511.2 × 302.4 pt; PNG 4260 × 2520 px at 600 DPI (PNG metadata approximately 599.9988). Reading preview 710 × 420 px.
 
-Publish under `codex/mrage-figure2-architecture`, based on `ab029a619a40f524392a8c340063e78690824f5e` of `codex/mrage-figure34-plotting`. Only additions under `experiments/mrage_figure2_architecture/` are permitted in this delivery. The verified resulting commit and file-tree comparison are recorded in the local `delivery_status_figure2.json` after publication.
+A occupies 321 × 210 pt; B 171 × 210 pt, a 1.88:1 area ratio. Approximate canvas shares: A 43.6%, B 23.2%, overview 25%. Main labels 7.5–9 pt; A title 10, B title 9. Auxiliary labels 7–7.2; only four coefficient-order digits are 6.8 pt. Font: Times New Roman with STIX math, matching the formal style.
 
-## Publication scope adjustment
+Exact expert/modality/source colors are retained. IDs, P/S symbols, source names and glyph types supplement color.
 
-Automatic approval review rejected upload of the complete Figure 3/4 plotting script because it exceeded the Figure 2-only scope. The rejected full script is not included in the published tree. The same conservative boundary is applied to model snapshots: only independently useful Figure 2 constants, recorded source blob identities and a source map are shipped. Full read-only audit copies remain outside this delivery directory locally. This change preserves all figure content and reproducibility while excluding unrelated plotting code and dataset details.
+## Text burden and density
+
+`qa/text_comparison.json` compares both versions using the same lexical rule: strip LaTeX command names, then count alphabetic runs including variable letters. This is a reproducible burden proxy, not a linguistic readability score. Text objects are counted separately. The lexical burden falls by about 40%; many retained text objects are necessary short state labels replacing long explanations.
+
+## Scientific and visual QA
+
+The 21 supplied scientific criteria were reviewed against unchanged source and V1 mapping; see `qa/scientific_checklist.json`. All pass: one bank; signed coefficients; correct orders; all four responses; node-wise Top-2; independent relation strengths and initial residual; correct early source and first-order-only modification; explicit router conditioning; physical replacement; semantic retention; correct late states and source relation; soft None; controlled residual; final-state fusion; downstream tasks; illustrative graphics.
+
+Opened and reviewed the actual color output, 710 px output, grayscale output and rasterized actual PDF. Checked core-bank prominence, signed profiles, node-specific weights, A reuse, three source meanings, state references, arrowheads, arithmetic and final-size legibility. Local arrow/text issues identified during drafting were corrected. The grouping backgrounds and boundaries are lighter and fewer than V1, while graphical objects carry more information.
+
+Automatic preflight reports no glyph warning, canvas clipping, box overflow or text-bbox overlap candidate. PDF has zero raster image objects and embedded fonts; SVG retains editable text. The verifier checks actual files, illustrative weight declarations and full V1 archive integrity. Automated checks supplement manual review.
+
+## Remaining author judgement
+
+The tradeoff is retaining 4.2-in height for readable source glyphs/state references. Schematics and weights do not represent new observations. Projection/RMS, masks, coefficient normalization, complete router inputs and Q/K/V details belong in Methods/source mapping. V2 is **review-ready**, not manuscript-final, awaiting author review for later insertion.
+
+## Local file handling
+
+The old local figure2.pdf is held open by a reader. It was preserved rather than forcibly closing the reader. The verified V2 is also available as figure2_v2.pdf; remote figure2.pdf and the review ZIP are normalized to those same V2 bytes. The export audit records whether the local canonical copy succeeded. This is a filename-availability limitation, not a rendering or scientific-QA failure.

@@ -8,5 +8,8 @@
   "lp_file_blob": "c9dbe4becd5b408535ec5d706c022a3cafe5feca",
   "figure_class": "EXPLANATORY",
   "third_party_keys_or_custom_endpoints_used": false,
-  "delivery_scope": "Figure 2-only constants and source locators; full model and Figure 3/4 scripts excluded"
+  "delivery_scope": "Figure 2-only constants and source locators; full model and Figure 3/4 scripts excluded",
+  "figure2_v2_parent_commit": "866d5d2222b40247739fa6a8bd92ace6c32d3865",
+  "model_rechecked_unchanged": true,
+  "lp_rechecked_unchanged": true
 }

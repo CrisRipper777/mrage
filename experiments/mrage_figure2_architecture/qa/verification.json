@@ -1,5 +1,6 @@
 {
   "passed": true,
+  "version": "V2",
   "checks": [
     "extracted Figure 2 constants reference the audited formal model/style Git blobs",
     "600 DPI PNG size and metadata verified",
@@ -8,7 +9,26 @@
     "PDF one page, correct physical size, zero raster images, all fonts embedded",
     "no missing-glyph warning, text clipping, box overflow, or text-bbox overlap candidate",
     "formal expert color mapping verified",
-    "two illustrative Top-2 routing vectors normalized and node i matches the mixture"
+    "two illustrative Top-2 routing vectors normalized and node i matches the mixture",
+    "illustrative three-source weights normalized",
+    "complete V1 archive matches every original SHA-256",
+    "lexical burden reduced by over 30% with the same rule"
   ],
+  "text_comparison": {
+    "rule": "Strip LaTeX commands, count alphabetic runs incl. variables; text objects counted separately",
+    "V1": {
+      "text_objects": 114,
+      "alphabetic_runs": 297,
+      "character_count": 1687
+    },
+    "V2": {
+      "text_objects": 109,
+      "alphabetic_runs": 184,
+      "character_count": 1038
+    },
+    "lexical_reduction": 0.3804713804713805
+  },
+  "canonical_pdf_updated": false,
+  "pdf_verified": "figure2_v2.pdf (also published under canonical figure2.pdf)",
   "limits": "Automatic preflight supplements manual visual and scientific review."
 }

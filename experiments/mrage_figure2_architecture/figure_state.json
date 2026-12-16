@@ -7,5 +7,8 @@
   "qa_passed": true,
   "manuscript_insertion_status": "pending_author_review",
   "paper_stage_advanced": false,
-  "next_action": "Review Figure 2 V1"
+  "next_action": "Author reviews the rendered V2",
+  "version": "V2",
+  "status": "review-ready",
+  "manuscript_final": false
 }

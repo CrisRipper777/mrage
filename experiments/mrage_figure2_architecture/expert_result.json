@@ -25,7 +25,14 @@
     "source_mapping.md",
     "design_qa_report.md",
     "qa/export_qa.json",
-    "qa/verification.json"
+    "qa/verification.json",
+    "draw_figure2_v2.py",
+    "vector_primitives.py",
+    "figure2_v2.pdf",
+    "qa/figure2_v1_v2_comparison.png",
+    "qa/text_comparison.json",
+    "qa/scientific_checklist.json",
+    "history/v1/"
   ],
   "evidence_status": [
     {
@@ -52,7 +59,9 @@
   "author_input_needed": [
     "Review the rendered V1 before final manuscript insertion"
   ],
-  "manual_actions": [],
+  "manual_actions": [
+    "Close old local figure2.pdf reader to allow its canonical filename to be updated; V2 artifact is already provided separately and published canonically"
+  ],
   "quality_checks": [
     "Scientific source map reviewed",
     "Two normalized illustrative Top-2 vectors, matching node-i mixture",
@@ -60,11 +69,15 @@
     "SVG text editable and no raster objects",
     "600 DPI 4260x2520 PNG and 710x420 preview",
     "No glyph warnings, canvas clipping, box overflow or text-bbox overlap candidates",
-    "Color, reading-size, grayscale and actual PDF previews visually inspected"
+    "Color, reading-size, grayscale and actual PDF previews visually inspected",
+    "Complete V1 archive hashes verified",
+    "21 scientific criteria reviewed",
+    "V2 text burden reduced 38%",
+    "Actual PDF, color, 710 px and grayscale inspected"
   ],
   "conflicts": [],
   "conflict_resolution_status": "NOT_REQUIRED",
   "merge_permission": "orchestrator_only",
-  "recommended_next_action": "Author reviews the rendered Figure 2 V1; do not insert automatically.",
+  "recommended_next_action": "Review Figure 2 V2; final manuscript insertion remains pending",
   "stage_acceptance_recommendation": "NOT_ASSESSED"
 }

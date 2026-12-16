@@ -1,30 +1,26 @@
-# MRAGE Figure 2 — architecture V1
+# MRAGE Figure 2 V2 — review-ready
 
-Figure 2 belongs in the Methods section at the initial MRAGE overview. It communicates one core mechanism (A) and one complementary mechanism (B), with the latter's two operations kept on a single background.
+The Methods overview emphasizes **shared multi-order graph experts + context-conditioned node-wise routing**. Cross-modal enhancement is one subordinate parent region with two operations.
 
-## Files
-
-- `figure2.svg`: editable text and vector shapes.
-- `figure2.pdf`: vector publication file with embedded fonts.
-- `figure2.png`: 600 DPI, 4260 × 2520 px.
-- `figure2_reading_size.png`: 710 × 420 px reading preview.
-- `draw_figure2.py`: reproducible local Python renderer.
-- `caption.md`: proposed publication caption and manuscript callout.
-- `source_mapping.md`: source-to-drawing semantics, exact colors, illustrative-value declarations.
-- `design_qa_report.md`, `qa/export_qa.json`, `qa/layout_audit.json`: human and machine QA.
-- `sources/`: Figure 2-only model/style constants and provenance; full source scripts are excluded.
-- `history/v0/`: unmodified user-provided design history, including the original brief.
-
-## Reproduce
-
-From the repository root:
+Run from the repository root:
 
 ```powershell
 python experiments/mrage_figure2_architecture/draw_figure2.py
+python experiments/mrage_figure2_architecture/verify_figure2.py
 ```
 
-Uses existing Python packages: matplotlib, numpy, Pillow, PyMuPDF. No training, model inference, downloads, credentials or additional installations are required. All destinations stay in this Figure 2 directory. Re-running does not touch Figures 1/3/4.
+Existing dependencies: Python, matplotlib, numpy, Pillow, PyMuPDF. No training, inference, network request or installation.
 
-Both final vectors are 7.1 × 4.2 in. Main labels are 7.5–8.5 pt; panel titles are 9–9.5 pt. Auxiliary references and footnotes are smaller. Math uses STIX and remains vector; SVG text may require the named fonts on another computer, while the PDF embeds them.
+- `draw_figure2_v2.py`: composition/exports; `vector_primitives.py`: shared vector primitives and layout audit. `draw_figure2.py` is the default V2 entry.
+- `figure2.svg`, `figure2.pdf`, `figure2.png`: editable SVG, vector PDF with embedded fonts, 600 DPI PNG (4260 × 2520 px), 7.1 × 4.2 in.
+- `figure2_reading_size.png`: 710 × 420 px.
+- `qa/figure2_v1_v2_comparison.png`, `qa/figure2_grayscale.png`, `qa/figure2_pdf_preview.png`: comparison at equal width, grayscale, actual PDF preview.
+- `caption.md`, `source_mapping.md`, `design_qa_report.md`: caption, exact scientific mapping and review.
+- `sources/`: Figure 2-only constants and source locators; no full model or protected-figure scripts.
+- `history/v1/`: complete prior V1 delivery, independently reproducible there. Unchanged V0 remains in `history/v0/`.
 
-The output is ready for author review. Insertion into the manuscript has not been performed.
+V2 is **review-ready**, not manuscript-final. It has not been inserted into a manuscript. SVG editing elsewhere may require Times New Roman/STIX; the PDF embeds fonts.
+
+## Local PDF reader lock
+
+If the old local figure2.pdf is open in a reader, the renderer writes figure2_v2.pdf and reports canonical_pdf_updated=false. The remote canonical figure2.pdf and the review ZIP use the verified V2 bytes. The old local file is preserved until its reader is closed; this does not block V2 rendering or publication.

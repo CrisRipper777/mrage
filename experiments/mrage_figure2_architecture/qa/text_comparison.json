@@ -1,0 +1,14 @@
+{
+  "rule": "Strip LaTeX commands, count alphabetic runs incl. variables; text objects counted separately",
+  "V1": {
+    "text_objects": 114,
+    "alphabetic_runs": 297,
+    "character_count": 1687
+  },
+  "V2": {
+    "text_objects": 109,
+    "alphabetic_runs": 184,
+    "character_count": 1038
+  },
+  "lexical_reduction": 0.3804713804713805
+}
