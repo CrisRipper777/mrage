@@ -1,13 +1,28 @@
-# Figure 2 V3.2 Final Patch — final QA summary
+# Figure 2 V3.3 — conceptual simplification
 
-1. Unified the contribution label to D_(m,P)^col, matching the retained replacement equation; adjusted its position without reducing type size.
-2. Replaced N_pi with the compact Mix node; retained the actual candidate vector and removed its redundant c_m label. No new computation stage was added.
-3. Checked normalized candidate combination and acceptance against the local source review. Their brief meaning remains in the caption; full formulas stay in Methods.
-4. Removed the independent Delta rectangle. Delta is now an inline residual-flow label before the addition. Retained a slightly lighter allocation boundary: shrinking it would require extra crossing connections.
-5. Kept the layout, source glyphs, routing examples, input bus, profiles and formal fills. Darkened only E1 response connections; capitalized Coffee; removed the redundant in-figure Overview marker. Final output/tag positions have more right-side room.
-6. Shortened the caption and removed implementation-level explanations, while retaining matching ports, context, direction and illustrative-value notes. Word counts are recorded separately.
-7. Kept 7.1 × 4.7 in, Times New Roman/STIX and main type sizes. Vector PDF has embedded fonts; SVG retains editable text; PNG is 600 DPI. Standard and final PDFs match byte-for-byte.
-8. Actual review covered large PNG, PDF raster, 710-px view, grayscale, full comparison and the lower-right detail comparison. The lower-right area is lighter and more direct; the core expert panel remains dominant. Export/geometry preflight found no clipping, text overlap or unrelated wire/text crossings. Intentional inline value labels are distinguished from unrelated crossings.
-9. Status is final-review-ready. The remaining author judgement is legibility in the manuscript template and final insertion approval. No paper stage is advanced.
+The Final Patch composition and core expert graphics were retained. B now uses one unified refinement envelope. Two candidate vectors, the mixed vector, Mix, the explicit acceptance scalar/path, two repeated target-state labels and separate allocation/update boxes were removed. The two real source glyphs feed the module directly; None remains a selection option. One target port branches to module conditioning and residual addition. Normalization, acceptance, target-conditioned source processing and bounded control are encapsulated, not changed or deleted; detailed calculation remains in Methods.
 
-All 26 author-supplied final scientific criteria were reviewed locally. Detailed source and item-level audit records remain local; publication QA contains summaries. No model, experiment or other-figure change was made. Original V3.2 remains in Git and a 30-file essentials archive; no history directory was recursively copied.
+Measured in the identical lower-right crop:
+
+| Item | Final Patch | V3.3 |
+|---|---:|---:|
+| Independent candidate vectors | 2 | 0 |
+| Other intermediate vectors | 1 | 0 |
+| Computation nodes including addition | 2 | 1 |
+| Functional module boxes | 2 | 1 |
+| Target-state labels | 3 | 1 |
+| Feature / condition arrows | 13 / 7 | 9 / 2 |
+| Total arrows | 20 | 11 |
+| Arrow segments | 30 | 14 |
+| Total arrow length, pt | 455.33 | 313.13 |
+| Text objects | 19 | 15 |
+
+Local arrows decreased 45.0%. These are rendered-object counts, including retained source-glyph internal arrows; ordinary graph edges are excluded. The metric is drawing complexity, not a reduction in model computations. The JSON/Markdown audit and its executable measurement script state the counting convention.
+
+Overview is restored at the upper-left start above the input heading. Repeated late-source state lists became direction labels while early-source H labels remain. A's gray basis vector became a symbolic input port, and the separate Residual transform note/leader was removed. The caption still identifies learned feature transforms. Router conditions, profiles, Top-2 examples and all four responses remain. The upper AGE unchanged-orders note was removed; its box is 10 pt shorter, while its two C paths and replacement equation remain.
+
+Canvas remains 7.1 × 4.7 in; no main type or core graphic was reduced. White space separates the two B mechanisms and the unified module. Main modality rows and A/B proportions are unchanged. Actual full/local comparisons, 710-px view, PDF raster, grayscale and high-resolution PNG were reviewed. B reads as a source/selection/residual mechanism instead of a detailed chain. A remains the visual center. The compact basis port was retained after actual comparison because it remains legible without implying relation or modality fusion.
+
+Export/geometry checks pass: vector PDF, embedded fonts, editable SVG, 600-DPI PNG and identical standard/versioned PDFs. Source review follows the author's abstraction boundary; unshown internal operations are not treated as absent. No model, experiment or other-figure file was modified. Final Patch is retained in Git and a current-version essentials archive, without recursive history copying.
+
+Status: final-review-ready. Author judgement remains necessary for overall abstraction level and readability in the actual manuscript layout. No paper stage or final insertion approval is advanced.

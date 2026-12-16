@@ -7,17 +7,18 @@
   "task_id": null,
   "task_status": "COMPLETE",
   "inputs_reviewed": [
-    "Author V3.2 Final Patch brief",
-    "Original V3.2 at commit 13b4893462ea60e0445e4381bb85d86cc81da309",
-    "Read-only formal model and LP review",
-    "V3.2 actual PDF/reading preview and final comparisons"
+    "Author V3.3 conceptual simplification brief",
+    "Final Patch renderer and actual full/detail comparisons",
+    "Read-only formal collaboration/refinement source and LP adapter review",
+    "Actual rendered objects and structural-density comparison"
   ],
   "outputs": [
     "draw_figure2.py",
-    "draw_figure2_final.py",
+    "draw_figure2_v3_3.py",
+    "measure_refinement_density.py",
     "verify_figure2.py",
     "figure2.pdf",
-    "figure2_final.pdf",
+    "figure2_v3_3.pdf",
     "figure2.svg",
     "figure2.png",
     "figure2_reading_size.png",
@@ -27,24 +28,24 @@
     "artifact_manifest.json",
     "figure_state.json",
     "qa/",
-    "history/v3_2/"
+    "history/v3_2_final/"
   ],
   "evidence_status": [
     {
       "label": "VERIFIED_USER_MATERIAL",
-      "item": "Detailed Final Patch brief authorizes bounded changes, export and commit/push"
+      "item": "V3.3 brief explicitly authorizes conceptual abstraction, density comparison and commit/push"
     },
     {
       "label": "VERIFIED_SOURCE",
-      "item": "26 final criteria reviewed locally; no model or experimental changes"
+      "item": "22 abstraction-boundary criteria reviewed locally; internal mechanisms remain encapsulated"
     },
     {
       "label": "EXECUTED_LOCAL",
-      "item": "Renderer, local semantic assertions, public geometry/export preflight and six visual reviews completed"
+      "item": "Renderer, object-density measurement, export/geometry preflight, local semantic checks and six visual reviews executed"
     },
     {
       "label": "AUTHOR_INPUT_NEEDED",
-      "item": "Final author confirmation for manuscript insertion"
+      "item": "Author judgement on final conceptual abstraction and manuscript insertion"
     }
   ],
   "assumptions": [
@@ -52,21 +53,23 @@
     "Author-requested explanatory refinement is authorized for rendering and publication to the existing branch"
   ],
   "author_input_needed": [
-    "Author confirmation of V3.2 Final Patch"
+    "Author review of V3.3 conceptual abstraction"
   ],
   "manual_actions": [],
   "quality_checks": [
-    "26 final scientific criteria reviewed",
-    "Original V3.2 script and PDF remain byte-identical to the archive",
-    "30-file essentials archive, with no recursive history copy",
-    "Default/final PDF bytes match; fonts embedded; editable SVG; 600DPI PNG",
-    "No text overlap, clipping, overflow or unrelated arrow/text intersections",
-    "One intentional inline residual-flow label handled explicitly",
-    "Actual PNG/PDF/710px/grayscale/whole/local comparison previews inspected"
+    "Local candidate/intermediate vectors 3 to 0; Mix 1 to 0; boxes 2 to 1; target labels 3 to 1",
+    "Lower-right arrows 20 to 11, segments 30 to 14; measured from actual artists",
+    "22 source/abstraction criteria passed, with unshown internals accepted as encapsulated",
+    "All four expert responses and two node-wise Top-2 examples preserved",
+    "One target port branches into module conditioning and real residual addition",
+    "Vector/font-embedded PDF, editable SVG, 600DPI PNG; canonical/versioned PDFs equal",
+    "No overlap, clipping or unrelated arrow/text crossing",
+    "Six actual whole/local/color/grayscale/PDF/reading previews reviewed",
+    "30-file essentials archive; no recursive history copy"
   ],
   "conflicts": [],
   "conflict_resolution_status": "NOT_REQUIRED",
   "merge_permission": "orchestrator_only",
-  "recommended_next_action": "Author confirms the Final Patch for manuscript insertion",
+  "recommended_next_action": "Author reviews V3.3 conceptual abstraction for manuscript insertion",
   "stage_acceptance_recommendation": "NOT_ASSESSED"
 }

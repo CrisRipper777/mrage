@@ -1,0 +1,42 @@
+{
+  "region_pt": [
+    316,
+    218,
+    505,
+    330
+  ],
+  "counting_rule": "Actual drawing artists in the same lower-right crop. Source glyphs and final output are preserved. Candidate/intermediate vectors are conceptual glyphs, not their grid cells. Nodes include Mix/addition but exclude source graph nodes. Ordinary topology edges are not arrows. All arrow objects, including source-glyph internal arrows, are counted.",
+  "Final Patch": {
+    "independent_candidate_vectors": 2,
+    "other_intermediate_vectors": 1,
+    "independent_computation_nodes_including_addition": 2,
+    "intermediate_operation_nodes": 1,
+    "functional_module_boxes": 2,
+    "target_state_labels": 3,
+    "duplicate_target_state_labels": 2,
+    "feature_arrows": 13,
+    "conditioning_arrows": 7,
+    "all_arrows": 20,
+    "arrow_segments": 30,
+    "total_arrow_length_pt": 455.33,
+    "text_objects": 19,
+    "alphabetic_runs": 42
+  },
+  "V3.3": {
+    "independent_candidate_vectors": 0,
+    "other_intermediate_vectors": 0,
+    "independent_computation_nodes_including_addition": 1,
+    "intermediate_operation_nodes": 0,
+    "functional_module_boxes": 1,
+    "target_state_labels": 1,
+    "duplicate_target_state_labels": 0,
+    "feature_arrows": 9,
+    "conditioning_arrows": 2,
+    "all_arrows": 11,
+    "arrow_segments": 14,
+    "total_arrow_length_pt": 313.13,
+    "text_objects": 15,
+    "alphabetic_runs": 33
+  },
+  "all_arrow_reduction_percent": 45.0
+}

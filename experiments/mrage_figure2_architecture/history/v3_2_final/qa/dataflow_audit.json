@@ -1,0 +1,8 @@
+{
+  "version": "V3.2 Final Patch",
+  "kind": "drawing_arrow_summary",
+  "feature_arrows": 68,
+  "condition_arrows": 16,
+  "detailed_edge_records": "not included in publication package",
+  "verification": "verify_figure2.py checks actual drawing objects in memory"
+}

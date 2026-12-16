@@ -1,5 +1,5 @@
 {
-  "version": "V3.2 Final Patch",
+  "version": "V3.3",
   "passed": true,
   "pdfs_byte_identical": true,
   "vector_pdf": true,
@@ -12,11 +12,12 @@
     "v3": 123,
     "v4": 251,
     "v3_1": 511,
-    "v3_2": 29
+    "v3_2": 29,
+    "v3_2_final": 29
   },
-  "text_objects_measured": 107,
-  "intentional_inline_flow_labels": 1,
+  "text_objects_measured": 102,
+  "intentional_inline_flow_labels": 0,
   "unrelated_arrow_text_crossings": 0,
-  "manual_acceptance_count": 26,
+  "manual_acceptance_count": 22,
   "scope": "Export/geometry preflight plus author-acceptance summary; detailed review retained locally"
 }
