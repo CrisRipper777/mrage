@@ -1,13 +1,13 @@
-# Figure 2 V3.2 — visual QA summary
+# Figure 2 V3.2 Final Patch — final QA summary
 
-V3.2 keeps the V3.1 composition. The prior package and older versions are preserved in history.
+1. Unified the contribution label to D_(m,P)^col, matching the retained replacement equation; adjusted its position without reducing type size.
+2. Replaced N_pi with the compact Mix node; retained the actual candidate vector and removed its redundant c_m label. No new computation stage was added.
+3. Checked normalized candidate combination and acceptance against the local source review. Their brief meaning remains in the caption; full formulas stay in Methods.
+4. Removed the independent Delta rectangle. Delta is now an inline residual-flow label before the addition. Retained a slightly lighter allocation boundary: shrinking it would require extra crossing connections.
+5. Kept the layout, source glyphs, routing examples, input bus, profiles and formal fills. Darkened only E1 response connections; capitalized Coffee; removed the redundant in-figure Overview marker. Final output/tag positions have more right-side room.
+6. Shortened the caption and removed implementation-level explanations, while retaining matching ports, context, direction and illustrative-value notes. Word counts are recorded separately.
+7. Kept 7.1 × 4.7 in, Times New Roman/STIX and main type sizes. Vector PDF has embedded fonts; SVG retains editable text; PNG is 600 DPI. Standard and final PDFs match byte-for-byte.
+8. Actual review covered large PNG, PDF raster, 710-px view, grayscale, full comparison and the lower-right detail comparison. The lower-right area is lighter and more direct; the core expert panel remains dominant. Export/geometry preflight found no clipping, text overlap or unrelated wire/text crossings. Intentional inline value labels are distinguished from unrelated crossings.
+9. Status is final-review-ready. The remaining author judgement is legibility in the manuscript template and final insertion approval. No paper stage is advanced.
 
-Changes: aligned input icons and feature rows; clarified the semantic-order grouping; separated the expert input bus from its border; shortened peripheral labels; aligned the routing examples; improved auxiliary contrast; added the requested scientific labels and local input ports. The caption explains the updated notation.
-
-Final size: **7.1 × 4.7 in**. Main fonts and core graphics were not reduced. Formal colors are preserved. Times New Roman and STIX remain in use.
-
-Actual review covered the high-resolution PNG, PDF raster, 710-px preview, grayscale, V3.1/V3.2 comparison and a local detail. Export/geometry checks pass with no overlap, clipping or unrelated arrow/text crossings. PDF is vector-only with embedded fonts; SVG text is editable; PNG is 600 DPI. Standard and versioned PDFs match. Prior archive hashes pass. The 43 author-supplied acceptance criteria were reviewed locally and passed.
-
-Detailed design, source-verification, coordinate and item-level review records are retained locally outside this publication package.
-
-Status: **review-ready**. No paper stage is advanced. Author judgement remains necessary for readability in the target manuscript template. Next action: author reviews V3.2 before manuscript insertion.
+All 26 author-supplied final scientific criteria were reviewed locally. Detailed source and item-level audit records remain local; publication QA contains summaries. No model, experiment or other-figure change was made. Original V3.2 remains in Git and a 30-file essentials archive; no history directory was recursively copied.

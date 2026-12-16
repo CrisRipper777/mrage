@@ -1,12 +1,10 @@
 {
-  "version": "V3.2",
+  "version": "V3.2 Final Patch",
   "kind": "author_acceptance_summary",
   "manual_review": true,
-  "item_count": 43,
-  "inherited_count": 25,
-  "focused_count": 18,
-  "passed_count": 43,
+  "item_count": 26,
+  "passed_count": 26,
   "failed_count": 0,
-  "criteria_origin": "Author-supplied V3.1 criteria and V3.2 task brief section 15",
+  "criteria_origin": "Author-supplied Final Patch brief, section 12",
   "detailed_review": "Retained locally outside publication package"
 }

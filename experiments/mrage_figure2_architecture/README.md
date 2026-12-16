@@ -1,10 +1,10 @@
-# MRAGE Figure 2 V3.2
+# MRAGE Figure 2 V3.2 Final Patch
 
-Status: review-ready. Final manuscript insertion awaits author review.
+Status: final-review-ready. Final manuscript insertion awaits author confirmation.
 
 ```powershell
 python experiments/mrage_figure2_architecture/draw_figure2.py
 python experiments/mrage_figure2_architecture/verify_figure2.py
 ```
 
-The default entry uses draw_figure2_v3_2.py. Outputs include the standard/versioned PDF, editable SVG, 600-DPI PNG, 710-px preview, caption and QA summaries. Prior versions remain in history. Detailed review records are retained locally outside the publication package.
+Default entry: draw_figure2_final.py. Standard PDF equals figure2_final.pdf. Outputs include editable SVG, 600-DPI PNG, 710-px preview and full/local V3.2 comparisons. Original V3.2 is preserved under history/v3_2 and in Git; the new archive contains only version essentials. Existing older histories remain in place. Detailed source review stays local outside the publication package.

@@ -7,18 +7,17 @@
   "task_id": null,
   "task_status": "COMPLETE",
   "inputs_reviewed": [
-    "Author V3.2 final polish brief",
-    "Complete V3.1 delivery and 512-file archive",
-    "Read-only formal model and LP source verification",
-    "Actual finalized Figure 1/3/4 visual previews",
-    "Model._late source and author-provided focused criteria"
+    "Author V3.2 Final Patch brief",
+    "Original V3.2 at commit 13b4893462ea60e0445e4381bb85d86cc81da309",
+    "Read-only formal model and LP review",
+    "V3.2 actual PDF/reading preview and final comparisons"
   ],
   "outputs": [
     "draw_figure2.py",
-    "draw_figure2_v3_2.py",
+    "draw_figure2_final.py",
     "verify_figure2.py",
     "figure2.pdf",
-    "figure2_v3_2.pdf",
+    "figure2_final.pdf",
     "figure2.svg",
     "figure2.png",
     "figure2_reading_size.png",
@@ -28,24 +27,24 @@
     "artifact_manifest.json",
     "figure_state.json",
     "qa/",
-    "history/v3_1/"
+    "history/v3_2/"
   ],
   "evidence_status": [
     {
       "label": "VERIFIED_USER_MATERIAL",
-      "item": "V3.2 brief authorizes local refinement, export and commit/push"
+      "item": "Detailed Final Patch brief authorizes bounded changes, export and commit/push"
     },
     {
       "label": "VERIFIED_SOURCE",
-      "item": "Unchanged model/LP blobs, local source review and 43 author-supplied criteria"
+      "item": "26 final criteria reviewed locally; no model or experimental changes"
     },
     {
       "label": "EXECUTED_LOCAL",
-      "item": "Renderer and verification executed; actual overview/expert artists measured; six final whole/local previews opened"
+      "item": "Renderer, local semantic assertions, public geometry/export preflight and six visual reviews completed"
     },
     {
       "label": "AUTHOR_INPUT_NEEDED",
-      "item": "Final manuscript insertion judgement"
+      "item": "Final author confirmation for manuscript insertion"
     }
   ],
   "assumptions": [
@@ -53,22 +52,21 @@
     "Author-requested explanatory refinement is authorized for rendering and publication to the existing branch"
   ],
   "author_input_needed": [
-    "Final author review of V3.2 in the target manuscript template"
+    "Author confirmation of V3.2 Final Patch"
   ],
   "manual_actions": [],
   "quality_checks": [
-    "25 inherited + 18 focused scientific criteria manually reviewed",
-    "12 overview artists measured on two fixed modality centerlines",
-    "Four expert zero baselines, centers and response vectors aligned; four equal 14pt input branches",
-    "Target/candidate selector inputs, normalized candidate and acceptance control, target-conditioned update and residual base",
-    "Standard/versioned PDF bytes match; vector PDF, embedded fonts, editable SVG, 600DPI PNG",
-    "No text overlap, clipping, overflow, transparent patches or unrelated arrow/text crossings",
-    "V1/V2/V3/V4/V3.1 archive manifests verified",
-    "Actual PNG/PDF/710px/grayscale/V3.1-V3.2/local-detail previews inspected"
+    "26 final scientific criteria reviewed",
+    "Original V3.2 script and PDF remain byte-identical to the archive",
+    "30-file essentials archive, with no recursive history copy",
+    "Default/final PDF bytes match; fonts embedded; editable SVG; 600DPI PNG",
+    "No text overlap, clipping, overflow or unrelated arrow/text intersections",
+    "One intentional inline residual-flow label handled explicitly",
+    "Actual PNG/PDF/710px/grayscale/whole/local comparison previews inspected"
   ],
   "conflicts": [],
   "conflict_resolution_status": "NOT_REQUIRED",
   "merge_permission": "orchestrator_only",
-  "recommended_next_action": "Author reviews V3.2 for manuscript insertion",
+  "recommended_next_action": "Author confirms the Final Patch for manuscript insertion",
   "stage_acceptance_recommendation": "NOT_ASSESSED"
 }

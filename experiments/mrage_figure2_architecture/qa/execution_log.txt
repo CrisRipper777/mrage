@@ -1,6 +1,6 @@
 {
-  "version": "V3.2",
-  "status": "review-ready",
+  "version": "V3.2 Final Patch",
+  "status": "final-review-ready",
   "width_inches": 7.1,
   "height_inches": 4.699999999999999,
   "png_px": [
@@ -27,7 +27,7 @@
   "box_text_overflow": [],
   "text_bbox_overlap_candidates": [],
   "nonopaque_scientific_shapes": [],
-  "canonical_pdf_equal_v3_2": true,
+  "canonical_pdf_equal_final": true,
   "expert_palette": [
     "#BBC4CD",
     "#477BA7",

@@ -1,0 +1,16 @@
+{
+  "figure_class": "EXPLANATORY",
+  "readiness": "REVISION_READY",
+  "bounded_direct_task": true,
+  "rendering_approval": "User requested drawing according to supplied detailed brief",
+  "rendered": true,
+  "qa_passed": true,
+  "manuscript_insertion_status": "pending_author_review",
+  "paper_stage_advanced": false,
+  "next_action": "Author reviews V3.2 for manuscript insertion",
+  "version": "V3.2",
+  "status": "review-ready",
+  "manuscript_final": false,
+  "canonical_pdf_version": "V3.2",
+  "architecture": "V3_overview_plus_AB"
+}

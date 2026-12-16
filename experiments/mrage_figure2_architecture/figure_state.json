@@ -7,10 +7,10 @@
   "qa_passed": true,
   "manuscript_insertion_status": "pending_author_review",
   "paper_stage_advanced": false,
-  "next_action": "Author reviews V3.2 for manuscript insertion",
-  "version": "V3.2",
-  "status": "review-ready",
+  "next_action": "Author confirms the Final Patch for manuscript insertion",
+  "version": "V3.2 Final Patch",
+  "status": "final-review-ready",
   "manuscript_final": false,
-  "canonical_pdf_version": "V3.2",
+  "canonical_pdf_version": "V3.2 Final Patch",
   "architecture": "V3_overview_plus_AB"
 }
