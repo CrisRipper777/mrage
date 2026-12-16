@@ -1,75 +1,88 @@
-"""Independent delivered-file preflight. Run after draw_figure2.py."""
+"""Independent V3 delivered-file preflight; supplements human visual/scientific review."""
 from pathlib import Path
-import hashlib
-import json
-import re
-import xml.etree.ElementTree as ET
+import hashlib, json, re
 import numpy as np
 from PIL import Image
 import pymupdf
+import xml.etree.ElementTree as ET
 
 root=Path(__file__).resolve().parent
-qa=json.loads((root/'qa/export_qa.json').read_text())
-snapshot=json.loads((root/'sources/remote_snapshot.json').read_text())
-
-model=json.loads((root/'sources/model_figure_constants.json').read_text())
-style=json.loads((root/'sources/formal_style.json').read_text())
-assert model['source_blob']==snapshot['model_blob']=='23cb86591281ab8827f38e9d11ab2d1f40316f77'
-assert style['source_blob']==snapshot['formal_style_blob']=='79b0396590199162df6208b50f09918ed2ff7c8e'
-assert np.asarray(model['initial_theta']).shape==(4,4)
-assert (model['physical_max_order'],model['semantic_max_order'])==(3,1)
-assert Image.open(root/'figure2.png').size == (4260,2520)
-assert Image.open(root/'figure2_reading_size.png').size == (710,420)
+q=json.loads((root/'qa/export_qa.json').read_text(encoding='utf-8'))
+assert q['version']=='V3' and q['status']=='review-ready' and not q['final_insertion_approved']
+assert not q['warnings'] and not q['outside_canvas'] and not q['box_text_overflow']
+assert not q['text_bbox_overlap_candidates'] and not q['nonopaque_scientific_shapes']
+assert Image.open(root/'figure2.png').size==(4260,2820)
+assert Image.open(root/'figure2_reading_size.png').size==(710,470)
 assert all(abs(x-600)<.01 for x in Image.open(root/'figure2.png').info['dpi'])
-svg=ET.parse(root/'figure2.svg')
-assert not list(svg.iter('{http://www.w3.org/2000/svg}image'))
-assert len(list(svg.iter('{http://www.w3.org/2000/svg}text'))) > 100
-pdf_path=root/'figure2_v2.pdf'
-doc=pymupdf.open(pdf_path)
-assert len(doc)==1 and np.allclose([doc[0].rect.width,doc[0].rect.height],[511.2,302.4],atol=.001)
+assert (root/'figure2.pdf').read_bytes()==(root/'figure2_v3.pdf').read_bytes()
+doc=pymupdf.open(root/'figure2.pdf')
+assert len(doc)==1 and np.allclose([doc[0].rect.width,doc[0].rect.height],[511.2,338.4],atol=.001)
 assert not doc[0].get_images()
 assert all(doc.extract_font(f[0])[3] for f in doc[0].get_fonts(full=True))
-assert not qa['warnings'] and not qa['outside_canvas'] and not qa['box_text_overflow']
-assert not qa['text_bbox_overlap_candidates']
-assert qa['expert_palette'] == ['#BBC4CD','#477BA7','#4F9B91','#CD904D']
-for row in (qa['routing_i'],qa['routing_j']):
-    assert sum(w>0 for w in row)==2 and abs(sum(row)-1)<1e-12
-assert qa['routing_i']==[0,.6,0,.4]
-assert qa['version']=='V2' and qa['status']=='review-ready'
-assert abs(sum(qa['source_weights'])-1)<1e-12 and len(qa['source_weights'])==3
-assert not qa['final_insertion_approved']
-if qa.get('canonical_pdf_updated'):
-    assert (root/'figure2.pdf').read_bytes()==pdf_path.read_bytes()
-archive=root/'history/v1'
-prior_manifest=json.loads((archive/'artifact_manifest.json').read_text(encoding='utf-8'))
-for f in prior_manifest['files']:
-    assert hashlib.sha256((archive/f['path']).read_bytes()).hexdigest()==f['sha256'],f['path']
+svg=(root/'figure2.svg').read_text(encoding='utf-8')
+tree=ET.fromstring(svg)
+assert not list(tree.iter('{http://www.w3.org/2000/svg}image'))
+assert len(list(tree.iter('{http://www.w3.org/2000/svg}text')))>100
+assert not re.search(r'(?:fill|stroke)-opacity',svg)
+assert q['expert_palette']==['#BBC4CD','#477BA7','#4F9B91','#CD904D']
+for weights in [q['routing_i'],q['routing_j']]:
+    assert sum(x>0 for x in weights)==2 and abs(sum(weights)-1)<1e-12
+assert q['routing_i']==[0,.6,0,.4] and q['routing_j']==[.35,0,.65,0]
+assert len(q['source_weights'])==3 and abs(sum(q['source_weights'])-1)<1e-12
+
+flow=json.loads((root/'qa/dataflow_audit.json').read_text())
+edges=flow['edges']
+for i in range(1,5):
+    assert any(e['source']==f'response_{i}' and e['target']=='weighted_mixture' and e['type']=='feature' for e in edges)
+assert any(e['source']=='routing_i' and e['target']=='weighted_mixture' and e['type']=='condition' for e in edges)
+assert not any(e['source']=='routing_j' and e['target'] in ['weighted_mixture','R_i'] for e in edges)
+assert not any(e['source']=='none_option' and e['type']=='feature' for e in edges)
+assert any(e['source']=='same_node_candidate' and e['type']=='feature' for e in edges)
+assert any(e['source']=='semantic_candidate' and e['type']=='feature' for e in edges)
+assert any(e['source']=='allocated_candidate' and e['target']=='gated_bounded_update' and e['type']=='feature' for e in edges)
+assert any(e['source']=='C' and e['target']=='shared_AGE_basis' for e in edges)
+assert any(e['source']=='C' and e['target']=='shared_AGE_router' for e in edges)
+assert any(e['source']=='target_Ucol' and e['target']=='residual_addition' for e in edges)
+
+archives={}
+for version in ['v1','v2']:
+    a=root/'history'/version
+    m=json.loads((a/'artifact_manifest.json').read_text(encoding='utf-8'))
+    for f in m['files']:
+        assert hashlib.sha256((a/f['path']).read_bytes()).hexdigest()==f['sha256'],(version,f['path'])
+    archives[version]=len(m['files'])
+
+snap=json.loads((root/'sources/remote_snapshot.json').read_text(encoding='utf-8'))
+model=json.loads((root/'sources/model_figure_constants.json').read_text(encoding='utf-8'))
+assert snap['model_blob']==model['source_blob']=='23cb86591281ab8827f38e9d11ab2d1f40316f77'
+science=json.loads((root/'qa/scientific_checklist.json').read_text(encoding='utf-8'))
+assert science['item_count']==26 and all(x['status']=='PASS' for x in science['items'])
+
 def burden(path):
-    obj=json.loads(path.read_text(encoding='utf-8'))
-    strings=[x['text'] for x in obj['label_extents']]
-    cleaned=re.sub(r'\\[a-zA-Z]+',' ',' '.join(strings))
-    return {'text_objects':len(strings),'alphabetic_runs':len(re.findall(r'[a-zA-Z]+',cleaned)),
-            'character_count':sum(len(s) for s in strings)}
-before=burden(archive/'qa/layout_audit.json');after=burden(root/'qa/layout_audit.json')
-comparison={'rule':'Strip LaTeX commands, count alphabetic runs incl. variables; text objects counted separately',
-            'V1':before,'V2':after,'lexical_reduction':1-after['alphabetic_runs']/before['alphabetic_runs']}
-assert comparison['lexical_reduction']>.30
+    o=json.loads(path.read_text(encoding='utf-8'))
+    text=' '.join(x['text'] for x in o['label_extents'])
+    return {'text_objects':len(o['label_extents']),
+            'alphabetic_runs':len(re.findall(r'[a-zA-Z]+',re.sub(r'\\[a-zA-Z]+',' ',text)))}
+comparison={'rule':'Strip LaTeX command names then count alphabetic runs; no V3 reduction target',
+            'V2':burden(root/'history/v2/qa/layout_audit.json'),'V3':burden(root/'qa/layout_audit.json')}
 (root/'qa/text_comparison.json').write_text(json.dumps(comparison,indent=2),encoding='utf-8')
 
-checks=['extracted Figure 2 constants reference the audited formal model/style Git blobs',
-        '600 DPI PNG size and metadata verified',
-        '710 px preview size verified',
-        'editable SVG text retained, no embedded raster image',
-        'PDF one page, correct physical size, zero raster images, all fonts embedded',
-        'no missing-glyph warning, text clipping, box overflow, or text-bbox overlap candidate',
-        'formal expert color mapping verified',
-        'two illustrative Top-2 routing vectors normalized and node i matches the mixture',
-        'illustrative three-source weights normalized',
-        'complete V1 archive matches every original SHA-256',
-        'lexical burden reduced by over 30% with the same rule']
-result={'passed':True,'version':'V2','checks':checks,'text_comparison':comparison,
-        'canonical_pdf_updated':qa.get('canonical_pdf_updated',False),
-        'pdf_verified':'figure2_v2.pdf (also published under canonical figure2.pdf)',
-        'limits':'Automatic preflight supplements manual visual and scientific review.'}
+def lum(h):
+    a=np.array([int(h[i:i+2],16)/255 for i in [1,3,5]])
+    a=np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4)
+    return float(a@[.2126,.7152,.0722])
+def ratio(a,b):
+    x,y=sorted([lum(a),lum(b)]);return (y+.05)/(x+.05)
+contrast=[]
+for i,(col,fg) in enumerate(zip(q['expert_palette'],q['expert_label_foregrounds'])):
+    actual='#FFFFFF' if fg=='white' else fg
+    actual_ratio=ratio(actual,col)
+    assert actual_ratio>=4.5
+    contrast.append({'expert':f'E{i+1}','fill':col,'foreground':fg,'contrast_ratio':round(actual_ratio,3)})
+result={'version':'V3','passed':True,'pdfs_byte_identical':True,'archives_verified':archives,
+        'flow_checks':'4 responses + routing_i to Weighted mixture; None control-only; candidate + allocated feature routes; dual C conditioning; Ucol residual',
+        'opacity':'No nonopaque scientific patches or SVG fill/stroke opacity',
+        'expert_foreground_contrast':contrast,
+        'limits':'Source checklist and visual review are manual evidence; file/dataflow assertions do not prove aesthetics.'}
 (root/'qa/verification.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result,indent=2))

@@ -1,0 +1,153 @@
+{
+  "version": "V2",
+  "manual_review": true,
+  "items": [
+    {
+      "item": "Expert bank",
+      "semantics": "One shared E1–E4 pool",
+      "source": "SharedExpertBank; one filter_bank",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Expert filtering",
+      "semantics": "Signed learnable multi-order coefficients; physical initialization illustrated",
+      "source": "SharedExpertBank.coefficients/forward",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Physical basis",
+      "semantics": "Orders 0–3",
+      "source": "Model._basis; physical_hops=3",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Semantic basis",
+      "semantics": "Orders 0–1; higher orders unavailable",
+      "source": "semantic_hops=1",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Routing",
+      "semantics": "Context-conditioned node-wise Top-2 weights",
+      "source": "GraphAwareRouter; Model._filter",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Expert computation",
+      "semantics": "All four outputs computed before sparse combination",
+      "source": "SharedExpertBank.forward; _m_filter_impl",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Private contexts",
+      "semantics": "Independent physical and semantic calls",
+      "source": "Model.forward relation loop",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Relation integration",
+      "semantics": "Independent scaled-sigmoid strengths and H residual",
+      "source": "JointViewContribution; Model.forward",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Early source",
+      "semantics": "Opposite initial H_s",
+      "source": "_collaborative_stage -> _early_cross",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Early basis conditioning",
+      "semantics": "Only B1 directly modified",
+      "source": "_collaborative_stage collaborative_basis[1]",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Early router conditioning",
+      "semantics": "C explicit plus modified neighbor input",
+      "source": "_filter; GraphAwareRouter",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Collaborative update",
+      "semantics": "Replace private physical contribution",
+      "source": "_collaborative_stage difference update",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Semantic contribution",
+      "semantics": "Original semantic contribution retained",
+      "source": "_collaborative_stage private plus physical difference",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Late target",
+      "semantics": "Target U_m^col query/selector/residual",
+      "source": "_late",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Late sources",
+      "semantics": "Opposite U_s^pri and H_s",
+      "source": "_late query/key/value/c_self",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Semantic neighborhood",
+      "semantics": "Source relation S_s",
+      "source": "_late semantic edge selection",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "None",
+      "semantics": "Soft abstention, not feature or hard selection",
+      "source": "_late source_weights/p_accept",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Refinement",
+      "semantics": "Acceptance, channel gate and norm bound residual",
+      "source": "_late unbounded/scale/return",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Fusion",
+      "semantics": "Final refined modality states",
+      "source": "Model.forward final/fused",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "NC / LP",
+      "semantics": "Downstream task glyphs, existing LP adapter",
+      "source": "Model.forward; mrage_lp.Model",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    },
+    {
+      "item": "Illustrative graphics",
+      "semantics": "Not measured model/dataset outcomes",
+      "source": "caption; diagram constants declarations",
+      "status": "PASS",
+      "review": "Source mapping and actual rendered V2 reviewed; no new experiment"
+    }
+  ]
+}

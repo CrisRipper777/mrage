@@ -7,8 +7,9 @@
   "qa_passed": true,
   "manuscript_insertion_status": "pending_author_review",
   "paper_stage_advanced": false,
-  "next_action": "Author reviews the rendered V2",
-  "version": "V2",
+  "next_action": "Author reviews V3 layout and 4.7-inch height",
+  "version": "V3",
   "status": "review-ready",
-  "manuscript_final": false
+  "manuscript_final": false,
+  "canonical_pdf_version": "V3"
 }

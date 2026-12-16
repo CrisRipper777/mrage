@@ -1,26 +1,19 @@
-# MRAGE Figure 2 V2 — review-ready
-
-The Methods overview emphasizes **shared multi-order graph experts + context-conditioned node-wise routing**. Cross-modal enhancement is one subordinate parent region with two operations.
-
-Run from the repository root:
+# MRAGE Figure 2 V3 — review-ready
 
 ```powershell
 python experiments/mrage_figure2_architecture/draw_figure2.py
 python experiments/mrage_figure2_architecture/verify_figure2.py
 ```
 
-Existing dependencies: Python, matplotlib, numpy, Pillow, PyMuPDF. No training, inference, network request or installation.
+Existing dependencies: Python, matplotlib, numpy, Pillow, PyMuPDF. No training, inference, installation or network request.
 
-- `draw_figure2_v2.py`: composition/exports; `vector_primitives.py`: shared vector primitives and layout audit. `draw_figure2.py` is the default V2 entry.
-- `figure2.svg`, `figure2.pdf`, `figure2.png`: editable SVG, vector PDF with embedded fonts, 600 DPI PNG (4260 × 2520 px), 7.1 × 4.2 in.
-- `figure2_reading_size.png`: 710 × 420 px.
-- `qa/figure2_v1_v2_comparison.png`, `qa/figure2_grayscale.png`, `qa/figure2_pdf_preview.png`: comparison at equal width, grayscale, actual PDF preview.
-- `caption.md`, `source_mapping.md`, `design_qa_report.md`: caption, exact scientific mapping and review.
-- `sources/`: Figure 2-only constants and source locators; no full model or protected-figure scripts.
-- `history/v1/`: complete prior V1 delivery, independently reproducible there. Unchanged V0 remains in `history/v0/`.
+- `draw_figure2_v3.py`: self-contained composition, opaque vector primitives, data/control audit and exports. Default entry is `draw_figure2.py`.
+- `figure2.pdf` and `figure2_v3.pdf`: byte-identical vector PDFs with embedded fonts.
+- `figure2.svg`: editable text/vectors. `figure2.png`: 600 DPI, 4260 × 2820 px. Size 7.1 × 4.7 in.
+- `figure2_reading_size.png`: 710 × 470 px.
+- `qa/figure2_v2_v3_comparison.png`: equal-width side-by-side comparison. Color, grayscale and actual PDF previews are also in `qa/`.
+- Caption, source mapping, design review, 26-item checklist and export verification accompany the outputs.
+- `history/v2/`: complete V2 delivery, including its correct canonical V2 PDF and sources/QA. V1/V0 are also preserved.
+- `sources/`: Figure 2-only constants and source locators; no full model or protected plotting scripts.
 
-V2 is **review-ready**, not manuscript-final. It has not been inserted into a manuscript. SVG editing elsewhere may require Times New Roman/STIX; the PDF embeds fonts.
-
-## Local PDF reader lock
-
-If the old local figure2.pdf is open in a reader, the renderer writes figure2_v2.pdf and reports canonical_pdf_updated=false. The remote canonical figure2.pdf and the review ZIP use the verified V2 bytes. The old local file is preserved until its reader is closed; this does not block V2 rendering or publication.
+Version-labelled V2 assets are historical, not the default output. Current formal figure2.pdf is V3 and matches figure2_v3.pdf. V3 is **review-ready**, not manuscript-final. No manuscript insertion has occurred.

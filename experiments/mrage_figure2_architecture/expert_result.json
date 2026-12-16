@@ -12,7 +12,9 @@
     "history/v0/Figure2_MRAGE_design_v0.png",
     "sources/model_figure_constants.json",
     "sources/formal_style.json",
-    "read-only formal source inspection (source locators recorded in source_mapping.md)"
+    "read-only formal source inspection (source locators recorded in source_mapping.md)",
+    "Author Figure 2 V3 drawing brief",
+    "Actual V1/V2 renders, current source SHA, DiP framework, formal Figure 1/3/4 previews"
   ],
   "outputs": [
     "figure2.svg",
@@ -32,7 +34,12 @@
     "qa/figure2_v1_v2_comparison.png",
     "qa/text_comparison.json",
     "qa/scientific_checklist.json",
-    "history/v1/"
+    "history/v1/",
+    "draw_figure2_v3.py",
+    "figure2_v3.pdf",
+    "qa/figure2_v2_v3_comparison.png",
+    "qa/dataflow_audit.json",
+    "history/v2/"
   ],
   "evidence_status": [
     {
@@ -57,11 +64,9 @@
     "User request plus detailed drawing brief authorizes rendering this explanatory overview + A/B decomposition"
   ],
   "author_input_needed": [
-    "Review the rendered V1 before final manuscript insertion"
+    "Final author review of V3, including the 4.7-inch height tradeoff"
   ],
-  "manual_actions": [
-    "Close old local figure2.pdf reader to allow its canonical filename to be updated; V2 artifact is already provided separately and published canonically"
-  ],
+  "manual_actions": [],
   "quality_checks": [
     "Scientific source map reviewed",
     "Two normalized illustrative Top-2 vectors, matching node-i mixture",
@@ -73,11 +78,15 @@
     "Complete V1 archive hashes verified",
     "21 scientific criteria reviewed",
     "V2 text burden reduced 38%",
-    "Actual PDF, color, 710 px and grayscale inspected"
+    "Actual PDF, color, 710 px and grayscale inspected",
+    "26 scientific criteria reviewed",
+    "Canonical/versioned V3 PDFs byte-identical",
+    "Opaque scientific primitives",
+    "Explicit response/weight and feature/control paths"
   ],
   "conflicts": [],
   "conflict_resolution_status": "NOT_REQUIRED",
   "merge_permission": "orchestrator_only",
-  "recommended_next_action": "Review Figure 2 V2; final manuscript insertion remains pending",
+  "recommended_next_action": "Author reviews V3 before manuscript insertion",
   "stage_acceptance_recommendation": "NOT_ASSESSED"
 }

@@ -11,5 +11,6 @@
   "delivery_scope": "Figure 2-only constants and source locators; full model and Figure 3/4 scripts excluded",
   "figure2_v2_parent_commit": "866d5d2222b40247739fa6a8bd92ace6c32d3865",
   "model_rechecked_unchanged": true,
-  "lp_rechecked_unchanged": true
+  "lp_rechecked_unchanged": true,
+  "figure2_v3_parent_commit": "59955399d943aae3e2ce3b0740fc9f226bff998e"
 }
