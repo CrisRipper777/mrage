@@ -1,0 +1,9 @@
+{
+  "base": "history/v3/draw_figure2_v3.py",
+  "identical_reproductions": {
+    "figure2.pdf": true,
+    "figure2.png": true,
+    "figure2.svg": true
+  },
+  "v4_archived_files": 252
+}

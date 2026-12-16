@@ -1,0 +1,70 @@
+{
+  "contract_version": "1.0",
+  "expert_skill": "sci-skills-scientific-figures",
+  "project_id": null,
+  "paper_family": null,
+  "stage_id": null,
+  "task_id": null,
+  "task_status": "COMPLETE",
+  "inputs_reviewed": [
+    "history/v0/Figure2_Codex_Drawing_Brief.md",
+    "history/v0/Figure2_MRAGE_design_v0.svg",
+    "history/v0/Figure2_MRAGE_design_v0.png",
+    "sources/model_figure_constants.json",
+    "sources/formal_style.json",
+    "read-only formal source inspection (source locators recorded in source_mapping.md)"
+  ],
+  "outputs": [
+    "figure2.svg",
+    "figure2.pdf",
+    "figure2.png",
+    "figure2_reading_size.png",
+    "draw_figure2.py",
+    "verify_figure2.py",
+    "caption.md",
+    "source_mapping.md",
+    "design_qa_report.md",
+    "qa/export_qa.json",
+    "qa/verification.json"
+  ],
+  "evidence_status": [
+    {
+      "label": "VERIFIED_SOURCE",
+      "item": "Formal model and style blobs verified in local read-only audit before extracting Figure 2-only constants"
+    },
+    {
+      "label": "EXECUTED_LOCAL",
+      "item": "Rendered and opened SVG/PDF/PNG, source hashes and export checks passed"
+    },
+    {
+      "label": "VERIFIED_USER_MATERIAL",
+      "item": "Detailed brief and V0 inspected and preserved"
+    },
+    {
+      "label": "AUTHOR_INPUT_NEEDED",
+      "item": "Final author review of V1 for manuscript insertion"
+    }
+  ],
+  "assumptions": [
+    "Methods overview position; dimensions follow the brief, target venue unspecified",
+    "User request plus detailed drawing brief authorizes rendering this explanatory overview + A/B decomposition"
+  ],
+  "author_input_needed": [
+    "Review the rendered V1 before final manuscript insertion"
+  ],
+  "manual_actions": [],
+  "quality_checks": [
+    "Scientific source map reviewed",
+    "Two normalized illustrative Top-2 vectors, matching node-i mixture",
+    "PDF pure vector and every font embedded",
+    "SVG text editable and no raster objects",
+    "600 DPI 4260x2520 PNG and 710x420 preview",
+    "No glyph warnings, canvas clipping, box overflow or text-bbox overlap candidates",
+    "Color, reading-size, grayscale and actual PDF previews visually inspected"
+  ],
+  "conflicts": [],
+  "conflict_resolution_status": "NOT_REQUIRED",
+  "merge_permission": "orchestrator_only",
+  "recommended_next_action": "Author reviews the rendered Figure 2 V1; do not insert automatically.",
+  "stage_acceptance_recommendation": "NOT_ASSESSED"
+}

@@ -1,5 +1,5 @@
-"""Default Figure 2 entry point: author-requested V3.1 refinement."""
-from draw_figure2_v3_1 import main
+"""Default Figure 2 entry point: author-requested V3.2 final polish."""
+from draw_figure2_v3_2 import main
 
 if __name__ == "__main__":
     main()

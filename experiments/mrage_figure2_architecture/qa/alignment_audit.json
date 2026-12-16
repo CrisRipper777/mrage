@@ -1,0 +1,107 @@
+{
+  "version": "V3.2",
+  "overview": [
+    {
+      "modality": "T",
+      "object": "attribute",
+      "measured_center_y_pt": 45.0,
+      "row_y_pt": 45
+    },
+    {
+      "modality": "T",
+      "object": "X",
+      "measured_center_y_pt": 45.0,
+      "row_y_pt": 45
+    },
+    {
+      "modality": "T",
+      "object": "H",
+      "measured_center_y_pt": 45.0,
+      "row_y_pt": 45
+    },
+    {
+      "modality": "T",
+      "object": "private",
+      "measured_center_y_pt": 45.0,
+      "row_y_pt": 45
+    },
+    {
+      "modality": "T",
+      "object": "collaborative",
+      "measured_center_y_pt": 45.0,
+      "row_y_pt": 45
+    },
+    {
+      "modality": "T",
+      "object": "final",
+      "measured_center_y_pt": 45.0,
+      "row_y_pt": 45
+    },
+    {
+      "modality": "V",
+      "object": "attribute",
+      "measured_center_y_pt": 77.0,
+      "row_y_pt": 77
+    },
+    {
+      "modality": "V",
+      "object": "X",
+      "measured_center_y_pt": 77.0,
+      "row_y_pt": 77
+    },
+    {
+      "modality": "V",
+      "object": "H",
+      "measured_center_y_pt": 77.0,
+      "row_y_pt": 77
+    },
+    {
+      "modality": "V",
+      "object": "private",
+      "measured_center_y_pt": 77.0,
+      "row_y_pt": 77
+    },
+    {
+      "modality": "V",
+      "object": "collaborative",
+      "measured_center_y_pt": 77.0,
+      "row_y_pt": 77
+    },
+    {
+      "modality": "V",
+      "object": "final",
+      "measured_center_y_pt": 77.0,
+      "row_y_pt": 77
+    }
+  ],
+  "expert_rows": [
+    {
+      "expert_center_y_pt": 164,
+      "zero_baseline_y_pt": 164.0,
+      "response_center_y_pt": 164.0
+    },
+    {
+      "expert_center_y_pt": 192,
+      "zero_baseline_y_pt": 192.0,
+      "response_center_y_pt": 192.0
+    },
+    {
+      "expert_center_y_pt": 220,
+      "zero_baseline_y_pt": 220.0,
+      "response_center_y_pt": 220.0
+    },
+    {
+      "expert_center_y_pt": 248,
+      "zero_baseline_y_pt": 248.0,
+      "response_center_y_pt": 248.0
+    }
+  ],
+  "input_branch_lengths_pt": [
+    14.0,
+    14.0,
+    14.0,
+    14.0
+  ],
+  "bank_bus_gap_pt": 12,
+  "semantic_order_organization": "Two relations under a shared bracket, one 0-to-1 range, independent contexts"
+}

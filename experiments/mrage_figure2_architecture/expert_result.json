@@ -7,18 +7,18 @@
   "task_id": null,
   "task_status": "COMPLETE",
   "inputs_reviewed": [
-    "Author V3.1 refinement brief",
-    "Complete V3/V4 scripts and actual renderings",
-    "V1/V2/V3/V4 history manifests",
-    "Read-only model and formal style verification",
-    "V3 source mapping and design QA report"
+    "Author V3.2 final polish brief",
+    "Complete V3.1 delivery and 512-file archive",
+    "Read-only formal model and LP source verification",
+    "Actual finalized Figure 1/3/4 visual previews",
+    "Model._late source and author-provided focused criteria"
   ],
   "outputs": [
     "draw_figure2.py",
-    "draw_figure2_v3_1.py",
+    "draw_figure2_v3_2.py",
     "verify_figure2.py",
     "figure2.pdf",
-    "figure2_v3_1.pdf",
+    "figure2_v3_2.pdf",
     "figure2.svg",
     "figure2.png",
     "figure2_reading_size.png",
@@ -28,20 +28,20 @@
     "artifact_manifest.json",
     "figure_state.json",
     "qa/",
-    "history/v4/"
+    "history/v3_1/"
   ],
   "evidence_status": [
     {
       "label": "VERIFIED_USER_MATERIAL",
-      "item": "V3.1 brief specifies rendering, baseline, artifacts and commit/push"
+      "item": "V3.2 brief authorizes local refinement, export and commit/push"
     },
     {
       "label": "VERIFIED_SOURCE",
-      "item": "Unchanged model/style identities, local read-only semantic review and 25-item checklist"
+      "item": "Unchanged model/LP blobs, local source review and 43 author-supplied criteria"
     },
     {
       "label": "EXECUTED_LOCAL",
-      "item": "V3 exact reproduction; V3.1 renderer and preflight executed; six actual visual previews opened"
+      "item": "Renderer and verification executed; actual overview/expert artists measured; six final whole/local previews opened"
     },
     {
       "label": "AUTHOR_INPUT_NEEDED",
@@ -53,21 +53,22 @@
     "Author-requested explanatory refinement is authorized for rendering and publication to the existing branch"
   ],
   "author_input_needed": [
-    "Final author review of V3.1 in manuscript layout"
+    "Final author review of V3.2 in the target manuscript template"
   ],
   "manual_actions": [],
   "quality_checks": [
-    "25 author-supplied semantic checks",
-    "V3 PDF/SVG/PNG reproduced byte-for-byte",
-    "V1–V4 archive manifest hashes pass",
-    "Vector PDF, embedded fonts, editable SVG, 600 DPI PNG",
-    "Matching node-i weight references and all four responses",
-    "No text overflow/overlap, clipping, nonopaque patches or unrelated arrow/text crossing",
-    "Actual PNG/PDF/710px/grayscale/two-version/three-version previews inspected"
+    "25 inherited + 18 focused scientific criteria manually reviewed",
+    "12 overview artists measured on two fixed modality centerlines",
+    "Four expert zero baselines, centers and response vectors aligned; four equal 14pt input branches",
+    "Target/candidate selector inputs, normalized candidate and acceptance control, target-conditioned update and residual base",
+    "Standard/versioned PDF bytes match; vector PDF, embedded fonts, editable SVG, 600DPI PNG",
+    "No text overlap, clipping, overflow, transparent patches or unrelated arrow/text crossings",
+    "V1/V2/V3/V4/V3.1 archive manifests verified",
+    "Actual PNG/PDF/710px/grayscale/V3.1-V3.2/local-detail previews inspected"
   ],
   "conflicts": [],
   "conflict_resolution_status": "NOT_REQUIRED",
   "merge_permission": "orchestrator_only",
-  "recommended_next_action": "Author reviews V3.1 before manuscript insertion",
+  "recommended_next_action": "Author reviews V3.2 for manuscript insertion",
   "stage_acceptance_recommendation": "NOT_ASSESSED"
 }

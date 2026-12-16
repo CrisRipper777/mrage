@@ -1,0 +1,1057 @@
+{
+  "architecture": "integrated",
+  "independent_contexts": true,
+  "symmetric_directions": true,
+  "relation_integration_terms": [
+    "H_m",
+    "D_mP_pri",
+    "D_mS_pri"
+  ],
+  "per_modality_integration": true,
+  "shared_reference_ports": [
+    "pi_i",
+    "D_P_col",
+    "H_m",
+    "U_T_col",
+    "U_V_col"
+  ],
+  "edges": [
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          13.0,
+          166.0
+        ],
+        [
+          23.0,
+          166.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          39.0,
+          166.0
+        ],
+        [
+          44.0,
+          166.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "H_T",
+      "target": "A_input_T",
+      "type": "feature",
+      "points": [
+        [
+          59.0,
+          166.0
+        ],
+        [
+          66.5,
+          166.0
+        ]
+      ],
+      "linewidth_pt": 1
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          13.0,
+          197.0
+        ],
+        [
+          23.0,
+          197.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          39.0,
+          197.0
+        ],
+        [
+          44.0,
+          197.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "H_V",
+      "target": "A_input_V",
+      "type": "feature",
+      "points": [
+        [
+          59.0,
+          197.0
+        ],
+        [
+          66.5,
+          197.0
+        ]
+      ],
+      "linewidth_pt": 1
+    },
+    {
+      "source": "one_current_basis",
+      "target": "expert_bus",
+      "type": "feature",
+      "points": [
+        [
+          104.0,
+          233.0
+        ],
+        [
+          122.0,
+          233.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "expert_bus",
+      "target": "expert_1",
+      "type": "feature",
+      "points": [
+        [
+          122.0,
+          93.0
+        ],
+        [
+          130.5,
+          93.0
+        ]
+      ],
+      "linewidth_pt": 0.85
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          194.0,
+          93.0
+        ],
+        [
+          205.0,
+          93.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "response_1",
+      "target": "weighted_mixture",
+      "type": "feature",
+      "points": [
+        [
+          231.0,
+          93.0
+        ],
+        [
+          252.5,
+          128.0
+        ]
+      ],
+      "linewidth_pt": 0.95
+    },
+    {
+      "source": "expert_bus",
+      "target": "expert_2",
+      "type": "feature",
+      "points": [
+        [
+          122.0,
+          122.0
+        ],
+        [
+          130.5,
+          122.0
+        ]
+      ],
+      "linewidth_pt": 0.85
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          194.0,
+          122.0
+        ],
+        [
+          205.0,
+          122.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "response_2",
+      "target": "weighted_mixture",
+      "type": "feature",
+      "points": [
+        [
+          231.0,
+          122.0
+        ],
+        [
+          252.5,
+          128.0
+        ]
+      ],
+      "linewidth_pt": 0.95
+    },
+    {
+      "source": "expert_bus",
+      "target": "expert_3",
+      "type": "feature",
+      "points": [
+        [
+          122.0,
+          151.0
+        ],
+        [
+          130.5,
+          151.0
+        ]
+      ],
+      "linewidth_pt": 0.85
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          194.0,
+          151.0
+        ],
+        [
+          205.0,
+          151.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "response_3",
+      "target": "weighted_mixture",
+      "type": "feature",
+      "points": [
+        [
+          231.0,
+          151.0
+        ],
+        [
+          252.5,
+          134.0
+        ]
+      ],
+      "linewidth_pt": 0.95
+    },
+    {
+      "source": "expert_bus",
+      "target": "expert_4",
+      "type": "feature",
+      "points": [
+        [
+          122.0,
+          180.0
+        ],
+        [
+          130.5,
+          180.0
+        ]
+      ],
+      "linewidth_pt": 0.85
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          194.0,
+          180.0
+        ],
+        [
+          205.0,
+          180.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "response_4",
+      "target": "weighted_mixture",
+      "type": "feature",
+      "points": [
+        [
+          231.0,
+          180.0
+        ],
+        [
+          252.5,
+          134.0
+        ]
+      ],
+      "linewidth_pt": 0.95
+    },
+    {
+      "source": "weighted_mixture",
+      "target": "context_response",
+      "type": "feature",
+      "points": [
+        [
+          266.0,
+          131.0
+        ],
+        [
+          273.0,
+          131.0
+        ]
+      ],
+      "linewidth_pt": 0.95
+    },
+    {
+      "source": "independent_context_responses",
+      "target": "relation_integration",
+      "type": "feature",
+      "points": [
+        [
+          281.0,
+          136.0
+        ],
+        [
+          289.0,
+          136.0
+        ],
+        [
+          289.0,
+          160.0
+        ],
+        [
+          263.0,
+          160.0
+        ],
+        [
+          263.0,
+          165.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "relation_integration_T",
+      "target": "U_T_pri",
+      "type": "feature",
+      "points": [
+        [
+          261.5,
+          224.0
+        ],
+        [
+          261.5,
+          227.0
+        ],
+        [
+          278.0,
+          227.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "relation_integration_V",
+      "target": "U_V_pri",
+      "type": "feature",
+      "points": [
+        [
+          261.5,
+          227.0
+        ],
+        [
+          261.5,
+          249.0
+        ],
+        [
+          278.0,
+          249.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "U_T_pri",
+      "target": "physical_update_T",
+      "type": "feature",
+      "points": [
+        [
+          292.0,
+          227.0
+        ],
+        [
+          298.0,
+          227.0
+        ],
+        [
+          298.0,
+          233.0
+        ],
+        [
+          303.5,
+          233.0
+        ]
+      ],
+      "linewidth_pt": 1
+    },
+    {
+      "source": "U_V_pri",
+      "target": "physical_update_V",
+      "type": "feature",
+      "points": [
+        [
+          292.0,
+          249.0
+        ],
+        [
+          298.0,
+          249.0
+        ],
+        [
+          298.0,
+          261.0
+        ],
+        [
+          303.5,
+          261.0
+        ]
+      ],
+      "linewidth_pt": 1
+    },
+    {
+      "source": "shared_router",
+      "target": "routing_i",
+      "type": "feature",
+      "points": [
+        [
+          151.0,
+          272.5
+        ],
+        [
+          158.0,
+          272.5
+        ],
+        [
+          158.0,
+          262.0
+        ],
+        [
+          166.0,
+          262.0
+        ]
+      ],
+      "linewidth_pt": 0.85
+    },
+    {
+      "source": "shared_router",
+      "target": "routing_j",
+      "type": "feature",
+      "points": [
+        [
+          151.0,
+          272.5
+        ],
+        [
+          158.0,
+          272.5
+        ],
+        [
+          158.0,
+          278.0
+        ],
+        [
+          166.0,
+          278.0
+        ]
+      ],
+      "linewidth_pt": 0.85
+    },
+    {
+      "source": "routing_i",
+      "target": "pi_i_ref",
+      "type": "condition",
+      "points": [
+        [
+          232.0,
+          262.0
+        ],
+        [
+          234.3,
+          262.0
+        ]
+      ],
+      "linewidth_pt": 0.8
+    },
+    {
+      "source": "pi_i_ref",
+      "target": "weighted_mixture",
+      "type": "condition",
+      "points": [
+        [
+          278.0,
+          120.0
+        ],
+        [
+          264.0,
+          126.0
+        ]
+      ],
+      "linewidth_pt": 0.8
+    },
+    {
+      "source": "opposite_initial_Hs_P",
+      "target": "C",
+      "type": "feature",
+      "points": [
+        [
+          332.0,
+          76.0
+        ],
+        [
+          340.0,
+          76.0
+        ]
+      ],
+      "linewidth_pt": 0.85
+    },
+    {
+      "source": "C",
+      "target": "shared_AGE_basis",
+      "type": "condition",
+      "points": [
+        [
+          355.0,
+          76.0
+        ],
+        [
+          360.0,
+          76.0
+        ],
+        [
+          360.0,
+          80.0
+        ],
+        [
+          365.0,
+          80.0
+        ]
+      ],
+      "linewidth_pt": 0.8
+    },
+    {
+      "source": "C",
+      "target": "shared_AGE_router",
+      "type": "condition",
+      "points": [
+        [
+          360.0,
+          76.0
+        ],
+        [
+          360.0,
+          93.0
+        ],
+        [
+          365.0,
+          93.0
+        ]
+      ],
+      "linewidth_pt": 0.8
+    },
+    {
+      "source": "original_Hm_P_bases",
+      "target": "shared_AGE",
+      "type": "feature",
+      "points": [
+        [
+          396.0,
+          104.0
+        ],
+        [
+          396.0,
+          99.0
+        ]
+      ],
+      "linewidth_pt": 0.8
+    },
+    {
+      "source": "shared_AGE",
+      "target": "new_physical_contribution",
+      "type": "feature",
+      "points": [
+        [
+          417.0,
+          99.0
+        ],
+        [
+          417.0,
+          104.0
+        ]
+      ],
+      "linewidth_pt": 0.85
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          317.0,
+          179.0
+        ],
+        [
+          323.5,
+          179.0
+        ]
+      ],
+      "linewidth_pt": 0.8
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          365.0,
+          174.0
+        ],
+        [
+          387.0,
+          179.0
+        ]
+      ],
+      "linewidth_pt": 0.75
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          375.0,
+          171.0
+        ],
+        [
+          387.0,
+          179.0
+        ]
+      ],
+      "linewidth_pt": 0.75
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          377.0,
+          183.0
+        ],
+        [
+          387.0,
+          179.0
+        ]
+      ],
+      "linewidth_pt": 0.75
+    },
+    {
+      "source": "same_node_candidate",
+      "target": "gated_bounded_update",
+      "type": "feature",
+      "points": [
+        [
+          346.0,
+          179.0
+        ],
+        [
+          354.0,
+          179.0
+        ],
+        [
+          354.0,
+          200.0
+        ],
+        [
+          395.0,
+          200.0
+        ],
+        [
+          395.0,
+          224.0
+        ]
+      ],
+      "linewidth_pt": 0.8
+    },
+    {
+      "source": "semantic_candidate",
+      "target": "gated_bounded_update",
+      "type": "feature",
+      "points": [
+        [
+          405.0,
+          179.0
+        ],
+        [
+          422.0,
+          179.0
+        ],
+        [
+          422.0,
+          224.0
+        ]
+      ],
+      "linewidth_pt": 0.8
+    },
+    {
+      "source": "source_allocation",
+      "target": "gated_bounded_update",
+      "type": "condition",
+      "points": [
+        [
+          375.0,
+          217.5
+        ],
+        [
+          379.0,
+          217.5
+        ],
+        [
+          379.0,
+          226.0
+        ],
+        [
+          383.0,
+          226.0
+        ]
+      ],
+      "linewidth_pt": 0.8
+    },
+    {
+      "source": "new_physical_contribution",
+      "target": "physical_update",
+      "type": "feature",
+      "points": [
+        [
+          324.0,
+          279.0
+        ],
+        [
+          324.0,
+          273.0
+        ]
+      ],
+      "linewidth_pt": 0.85
+    },
+    {
+      "source": "physical_update_T",
+      "target": "U_T_col",
+      "type": "feature",
+      "points": [
+        [
+          344.0,
+          233.0
+        ],
+        [
+          351.0,
+          233.0
+        ]
+      ],
+      "linewidth_pt": 0.95
+    },
+    {
+      "source": "U_T_col",
+      "target": "refinement_T",
+      "type": "feature",
+      "points": [
+        [
+          365.0,
+          233.0
+        ],
+        [
+          382.0,
+          233.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "delta_T",
+      "target": "residual_add_T",
+      "type": "feature",
+      "points": [
+        [
+          432.0,
+          233.0
+        ],
+        [
+          434.5,
+          233.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          441.5,
+          233.0
+        ],
+        [
+          444.0,
+          233.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "F_T",
+      "target": "modality_fusion",
+      "type": "feature",
+      "points": [
+        [
+          455.0,
+          233.0
+        ],
+        [
+          460.0,
+          233.0
+        ],
+        [
+          460.0,
+          239.0
+        ],
+        [
+          464.0,
+          239.0
+        ]
+      ],
+      "linewidth_pt": 0.95
+    },
+    {
+      "source": "physical_update_V",
+      "target": "U_V_col",
+      "type": "feature",
+      "points": [
+        [
+          344.0,
+          261.0
+        ],
+        [
+          351.0,
+          261.0
+        ]
+      ],
+      "linewidth_pt": 0.95
+    },
+    {
+      "source": "U_V_col",
+      "target": "refinement_V",
+      "type": "feature",
+      "points": [
+        [
+          365.0,
+          261.0
+        ],
+        [
+          382.0,
+          261.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "delta_V",
+      "target": "residual_add_V",
+      "type": "feature",
+      "points": [
+        [
+          432.0,
+          261.0
+        ],
+        [
+          434.5,
+          261.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": null,
+      "target": null,
+      "type": "feature",
+      "points": [
+        [
+          441.5,
+          261.0
+        ],
+        [
+          444.0,
+          261.0
+        ]
+      ],
+      "linewidth_pt": 0.9
+    },
+    {
+      "source": "F_V",
+      "target": "modality_fusion",
+      "type": "feature",
+      "points": [
+        [
+          455.0,
+          261.0
+        ],
+        [
+          460.0,
+          261.0
+        ],
+        [
+          460.0,
+          249.0
+        ],
+        [
+          464.0,
+          249.0
+        ]
+      ],
+      "linewidth_pt": 0.95
+    },
+    {
+      "source": "U_T_col_ref",
+      "target": "residual_add_T",
+      "type": "feature",
+      "points": [
+        [
+          438.0,
+          221.0
+        ],
+        [
+          438.0,
+          229.5
+        ]
+      ],
+      "linewidth_pt": 0.8
+    },
+    {
+      "source": "U_V_col_ref",
+      "target": "residual_add_V",
+      "type": "feature",
+      "points": [
+        [
+          429.0,
+          280.0
+        ],
+        [
+          429.0,
+          278.0
+        ],
+        [
+          438.0,
+          278.0
+        ],
+        [
+          438.0,
+          264.5
+        ]
+      ],
+      "linewidth_pt": 0.8
+    },
+    {
+      "source": "modality_fusion",
+      "target": "Z",
+      "type": "feature",
+      "points": [
+        [
+          482.0,
+          256.0
+        ],
+        [
+          482.0,
+          259.0
+        ]
+      ],
+      "linewidth_pt": 0.95
+    },
+    {
+      "source": "Z",
+      "target": "NC",
+      "type": "feature",
+      "points": [
+        [
+          482.0,
+          273.0
+        ],
+        [
+          482.0,
+          275.0
+        ],
+        [
+          473.0,
+          275.0
+        ],
+        [
+          473.0,
+          277.5
+        ]
+      ],
+      "linewidth_pt": 0.85
+    },
+    {
+      "source": "Z",
+      "target": "LP",
+      "type": "feature",
+      "points": [
+        [
+          482.0,
+          275.0
+        ],
+        [
+          498.0,
+          275.0
+        ],
+        [
+          500.0,
+          278.0
+        ]
+      ],
+      "linewidth_pt": 0.85
+    }
+  ],
+  "none_feature_candidate": false
+}

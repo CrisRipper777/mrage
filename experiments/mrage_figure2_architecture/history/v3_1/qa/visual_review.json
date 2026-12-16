@@ -1,0 +1,20 @@
+{
+  "version": "V3.1",
+  "review_type": "actual human-like visual inspection by assistant",
+  "artifacts_opened": [
+    "figure2.png",
+    "qa/figure2_pdf_preview.png",
+    "figure2_reading_size.png",
+    "qa/figure2_grayscale.png",
+    "qa/figure2_v3_v3_1_comparison.png",
+    "qa/figure2_v3_v4_v3_1_comparison.png"
+  ],
+  "observations": [
+    "V3 hierarchy and dual modality overview retained",
+    "Compact weighted operator is explicit and pi_i ports match",
+    "More lateral room around expert responses without changing coefficient scale",
+    "No ghosting; readable expert identities and source/null icons",
+    "LP safe gap improved; B feature/control/residual paths preserved"
+  ],
+  "author_review_pending": true
+}

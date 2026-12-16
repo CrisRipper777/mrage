@@ -1,0 +1,208 @@
+--- history/v3/draw_figure2_v3.py
++++ draw_figure2_v3_1.py
+@@ -1,4 +1,4 @@
+-"""MRAGE Figure 2 V3. Opaque vectors, explicit control/data paths, one shared bank.
++"""MRAGE Figure 2 V3.1. Direct refinement of the archived, reproduced V3.
+ Run from the repo root: python experiments/mrage_figure2_architecture/draw_figure2.py
+ No model execution, data acquisition or measured schematic weights.
+ """
+@@ -113,8 +113,8 @@
+     line([(59,49),(67,49)],V,.65)
+     text(63,67,'coffee',7.2,V,role='annotation')
+     text(111,22,'Projection',7.7)
+-    text(219,20,'Relation mix',7.5)
+-    text(269,19,'Physical update',7.5)
++    text(211,20,'Relation integration',7.5)
++    text(275,19,'Physical update',7.5)
+     text(365,19,'Selective refinement',7.5)
+     for m,s,col,other,cy in [('T','V',T,V,45),('V','T',V,T,77)]:
+         matrix(83,cy-5,11,10,col);text(88.5,cy+12,rf'$X_{m}$',8,col)
+@@ -152,20 +152,21 @@
+     arrow([(485,61),(489,61),(489,34),(494,34)],G,.9)
+     for xx,yy,col in [(496,27,T),(501,29,T),(496,35,V),(502,37,V)]:dot(xx,yy,1.7,col,True)
+     text(498,19,'NC',7.5,bold=True)
+-    arrow([(489,61),(489,84),(494,84)],G,.9)
+-    for a,b in [((495,79),(502,81)),((495,79),(496,88))]:line([a,b],G,.75)
+-    dot(495,79,1.7);dot(502,81,1.7);dot(496,88,1.7)
+-    line([(502,81),(496,88)],C,1,dashed=True)
+-    text(498,97,'LP',7.5,bold=True)
+-    line([(6,94),(505,94)],PALE,.6)
++    arrow([(489,61),(489,79),(494,79)],G,.9)
++    for a,b in [((495,74),(502,76)),((495,74),(496,83))]:line([a,b],G,.75)
++    dot(495,74,1.7);dot(502,76,1.7);dot(496,83,1.7)
++    line([(502,76),(496,83)],C,1,dashed=True)
++    text(498,92,'LP',7.5,bold=True)
++    # Keep the task labels clear of the overview/detail boundary.
+ 
+ def adaptive():
+-    rect(6,100,300,230,'#FBFCFD',PALE,.6)
+-    text(14,110,'A  Modality–relation adaptive graph experts',9.5,bold=True,ha='left')
+-    text(49,127,'Propagation bases',8.5,bold=True)
+-    text(166,127,'Shared expert bank',9,bold=True)
++    rect(6,104,300,226,'#FCFDFE',PALE,.55)
++    text(14,114,'A  Modality–relation adaptive graph experts',9.5,bold=True,ha='left')
++    text(49,130,'Propagation bases',8.5,bold=True)
++    text(166,130,'Shared expert bank',9,bold=True)
+     text(146,140,'Filter coefficients',7.5)
+-    text(209,140,'Expert responses',7.5)
++    text(215,140,'Expert responses',7.5)
++    text(272,177,'Weighted\nmixture',8.2,bold=True)
+     text(49,141,'Observed topology',7.5)
+     graph(28,150,.90,G,0);text(68,158,'$P$',8)
+     # Explicit propagation recurrence is clearer than low-alpha concentric rings.
+@@ -177,10 +178,12 @@
+     text(27,247,r'$S_T$',7.7,T);text(63,247,r'$S_V$',7.7,V)
+     for x,k in [(29,0),(59,1)]:matrix(x-5,255,10,8,T);text(x,272,rf'$B_{k}$',7.7)
+     # Named per-call port selects one relation, never fuses the two basis sets.
+-    box(17,278,68,20,'Current basis\n'+r'$P$ or $S_m$',7.5,edge='#B0C3D1')
+-    arrow([(85,288.5),(95,288.5)],G,.9,src='current_basis_one_relation',dst='bank_bus')
+-    line([(95,160),(95,288.5)],G,.8,z=5)
+-    rect(101,148,130,111,'white','#A6BDCE',.75,dashed=True)
++    text(49,280,'Current basis',7.5)
++    vec(41,287,16,8,T)
++    text(49,305,r'$\mathcal{B}^{m,r}$',8)
++    arrow([(59,291),(95,291)],G,.9,src='current_basis_one_relation',dst='bank_bus')
++    line([(95,160),(95,291)],G,.8,z=5)
++    rect(101,148,136,111,'white','#A6BDCE',.7,dashed=True)
+     coeff=np.array(MODEL['initial_theta'],float);coeff/=np.abs(coeff).sum(1,keepdims=True)+1e-8
+     ys=[164,192,220,248]
+     for e,(yy,col) in enumerate(zip(ys,E)):
+@@ -190,51 +193,49 @@
+         for k,val in enumerate(coeff[e]):
+             a=Rectangle((125+k*10,yy if val<0 else yy-val*22),6.6,abs(val)*22,
+                 facecolor=col,edgecolor=G if e==0 else col,lw=.3,zorder=6);ax.add_patch(a);SHAPES.append(a)
+-        arrow([(170,yy),(190,yy)],col,.9)
+-        vec(193,yy-4.5,24,9,col)
+-        arrow([(218,yy),(241,yy)],col,.95,src=f'response_{e+1}',dst='weighted_mixture')
++        arrow([(170,yy),(196,yy)],col,.9)
++        vec(199,yy-4.5,24,9,col)
++        arrow([(224,yy),(264,205)],col,.95,src=f'response_{e+1}',dst='weighted_mixture')
+     for k in range(4):text(128+k*10,255,str(k),7,G,role='annotation')
+     text(184,268,'Residual transform',7.5,G)
+     line([(180,259),(180,263)],G,.65)
+-    # The complete weighted operation receives responses and weights separately.
+-    rect(242,152,56,102,'#F7FAFB','#B6C9D5',.7)
+-    text(270,166,'Weighted\nmixture',8.2,bold=True)
+-    text(270,195,r'$\sum_e\pi_{i,e}\,r_{i,e}$',9)
+-    text(270,219,'Node $i$',7.7)
+-    text(270,236,'E2 / E4',7.5)
+-    arrow([(263,254),(263,261)],G,.95,src='weighted_mixture',dst='R_i')
+-    vec(255,263,16,8,C);text(283,268,r'$R_i$',8.5,C)
++    # A compact weighted operator retains separate response and pi_i ports.
++    dot(272,205,7.5,C)
++    text(272,205,r'$\Sigma_\pi$',10,C)
++    arrow([(272,213),(272,230)],C,.95,src='weighted_mixture',dst='R_i')
++    vec(264,232,16,8,C);text(272,252,r'$R_i^{m,r}$',8.5,C)
+     # Router conditions are legible short labels, not an implementation concatenation.
+-    box(14,307,284,13,'Node / neighborhood · Modality T · Relation P · Cross context C',7.4,edge='#CFDBE3')
++    text(156,315,'Node / neighborhood · Modality · Relation · C',7.4,G)
+     # Router row occupies the remaining clear horizontal band.
+     box(117,280,73,21,'Node-wise Router\nShared · Top-2',8,bold=True,fill=tint(T,.07),edge='#A6BDCE')
+     # Conditions are named ports: T/P identifies the common context of both nodes.
+-    arrow([(110,307),(110,291),(116,291)],G,.9,src='node_neighborhood_modality_relation_C',dst='shared_router')
++    arrow([(110,311),(110,291),(116,291)],G,.9,src='node_neighborhood_modality_relation_C',dst='shared_router')
+     for yy,node,weights in [(281,'$i$',RI),(295,'$j$',RJ)]:
+         arrow([(190,290.5),(196,290.5),(196,yy+4),(212,yy+4)],G,.85)
+         text(204,yy-1,node,7.7);weightbar(214,yy,weights,70,8)
+-    # Short control path ends on Weighted mixture, never directly on a Sigma node.
+-    arrow([(285,285),(301,285),(301,260),(287,260),(287,254)],C,.85,True,
+-          src='routing_i',dst='weighted_mixture')
+-    text(295,273,r'$\pi_i$',7.7,C)
+-    text(156,326,'Solid: feature flow   Dashed: conditions / weights',7,G,role='annotation')
++    # Matching pi_i reference ports replace the long wraparound control wire.
++    arrow([(285,285),(290,285)],C,.85,True,src='routing_i',dst='pi_i_reference')
++    text(297,285,r'$\pi_i$',7.7,C)
++    text(294,193,r'$\pi_i$',7.7,C)
++    arrow([(294,199),(294,205),(280,205)],C,.85,True,
++          src='pi_i_reference',dst='weighted_mixture')
++    text(156,326,'Per modality–relation context · same context for nodes i and j',7,G,role='annotation')
+ 
+ def enhancement():
+-    rect(316,100,189,230,'#FCFDFC','#D8E5DD',.6)
+-    text(324,110,'B  Cross-modal context enhancement',9.5,bold=True,ha='left')
+-    text(324,127,'Topology-guided collaboration',8.5,bold=True,ha='left')
+-    text(351,140,'Physical context',7.5)
++    rect(316,104,189,226,'#FDFEFD','#D8E5DD',.55)
++    text(324,114,'B  Cross-modal context enhancement',9.5,bold=True,ha='left')
++    text(324,130,'Topology-guided collaboration',8.5,bold=True,ha='left')
+     graph(331,148,.74,V,0);text(350,177,r'$H_s\ ;P$',7.8,V)
+     arrow([(353,158),(366,158)],C,.9,src='H_s_physical_neighborhood',dst='C')
+     vec(368,154,14,8,C);text(375,175,'$C$',8,C)
+     # Router is INSIDE the one reused AGE call, rather than an extra module.
+     rect(394,142,103,42,tint(C,.055),'#AFCABB',.7)
+     text(445,151,'Shared AGE (A)',8.5,bold=True)
+-    text(449,164,r'$B_0,\widetilde B_1,B_2,B_3$',7.8)
+-    text(449,177,'Router condition: C',7.7)
++    text(449,164,r'$\widetilde B_1=B_1+\beta C$',7.8)
++    text(449,177,'Router: C',7.7)
+     arrow([(383,158),(389,158),(389,164),(395,164)],C,.85,True,src='C',dst='shared_AGE_basis')
+     arrow([(389,158),(389,177),(395,177)],C,.85,True,src='C',dst='shared_AGE_router')
+-    text(354,191,r'$\widetilde B_1=B_1+\beta C$',7.8)
++    text(358,191,r'$B_0,B_2,B_3$ unchanged',7.2,G)
+     text(420,192,r'$H_m,B^P$',7.7,T)
+     arrow([(420,188),(420,184)],T,.85,src='original_Hm_physical_bases',dst='shared_AGE')
+     arrow([(485,184),(485,190)],C,.9,src='shared_AGE',dst='new_physical_contribution')
+@@ -259,7 +260,7 @@
+     text(481,254,r'$\varnothing$',16,G)
+     text(352,272,'Same-node',7.5);text(418,272,'Semantic neighbor',7.5);text(481,272,'None',7.5)
+     # Candidate vectors and selection weights occupy separate inputs of one allocation block.
+-    rect(324,282,173,22,'white','#C7D9CD',.6)
++    rect(324,282,173,22,'white','#D8E5DD',.5)
+     text(376,290,'Soft source allocation',7.7)
+     arrow([(376,255),(383,255),(383,278),(438,278),(438,294),(440,294)],C,.85,
+           src='same_node_candidate',dst='weighted_candidate')
+@@ -289,37 +290,42 @@
+         b=inv.transform([[a.get_window_extent(ren).x0,a.get_window_extent(ren).y0],[a.get_window_extent(ren).x1,a.get_window_extent(ren).y1]])
+         if min(b[:,0])<x-.2 or max(b[:,0])>x+w+.2 or min(b[:,1])<y-.5 or max(b[:,1])>y+h+.5:boxover.append(a.get_text())
+     qadir=ROOT/'qa';qadir.mkdir(exist_ok=True)
+-    (qadir/'layout_audit.json').write_text(json.dumps({'version':'V3','outside_canvas':outside,'text_bbox_overlap_candidates':over,'box_text_overflow':boxover,'label_extents':ext},indent=2),encoding='utf-8')
++    (qadir/'layout_audit.json').write_text(json.dumps({'version':'V3.1','outside_canvas':outside,'text_bbox_overlap_candidates':over,'box_text_overflow':boxover,'label_extents':ext},indent=2),encoding='utf-8')
+     with warnings.catch_warnings(record=True) as caught:
+         warnings.simplefilter('always')
+-        fig.savefig(ROOT/'figure2.svg',metadata={'Date':None,'Title':'MRAGE Figure 2 V3'})
+-        fig.savefig(ROOT/'figure2_v3.pdf',metadata={'CreationDate':None,'ModDate':None,'Title':'MRAGE Figure 2 V3'})
++        fig.savefig(ROOT/'figure2.svg',metadata={'Date':None,'Title':'MRAGE Figure 2 V3.1'})
++        fig.savefig(ROOT/'figure2_v3_1.pdf',metadata={'CreationDate':None,'ModDate':None,'Title':'MRAGE Figure 2 V3.1'})
+         fig.savefig(ROOT/'figure2.png',dpi=600);fig.savefig(qadir/'figure2_large_preview.png',dpi=200)
+-    shutil.copyfile(ROOT/'figure2_v3.pdf',ROOT/'figure2.pdf')
++    shutil.copyfile(ROOT/'figure2_v3_1.pdf',ROOT/'figure2.pdf')
+     im=Image.open(ROOT/'figure2.png');read=im.resize((710,round(im.height*710/im.width)),Image.Resampling.LANCZOS)
+     read.save(ROOT/'figure2_reading_size.png');ImageOps.grayscale(read).save(qadir/'figure2_grayscale.png')
+     doc=pymupdf.open(ROOT/'figure2.pdf');page=doc[0];page.get_pixmap(matrix=pymupdf.Matrix(2,2),alpha=False).save(qadir/'figure2_pdf_preview.png')
+-    prev=Image.open(ROOT/'history/v2/figure2_reading_size.png').convert('RGB')
+-    cmp=Image.new('RGB',(1440,max(prev.height,read.height)+30),'white');cmp.paste(prev,(0,25));cmp.paste(read.convert('RGB'),(730,25))
+-    d=ImageDraw.Draw(cmp);d.text((6,6),'V2',fill=INK);d.text((736,6),'V3',fill=INK);cmp.save(qadir/'figure2_v2_v3_comparison.png')
++    for versions,filename in [(['v3','current'],'figure2_v3_v3_1_comparison.png'),(['v3','v4','current'],'figure2_v3_v4_v3_1_comparison.png')]:
++        images=[read.convert('RGB') if ver=='current' else Image.open(ROOT/'history'/ver/'figure2_reading_size.png').convert('RGB') for ver in versions]
++        cmp=Image.new('RGB',(730*len(images)-20,max(i.height for i in images)+30),'white');d=ImageDraw.Draw(cmp)
++        for n,(imc,ver) in enumerate(zip(images,versions)):
++            cmp.paste(imc,(730*n,25));d.text((730*n+6,6),'V3.1' if ver=='current' else ver.upper(),fill=INK)
++        cmp.save(qadir/filename)
+     fonts=[{'basefont':f[3],'embedded':bool(doc.extract_font(f[0])[3])} for f in page.get_fonts(full=True)]
+     opacity=[a.get_alpha() for a in ax.patches if a.get_alpha() not in (None,1.0)]
+-    q={'version':'V3','status':'review-ready','width_inches':W/72,'height_inches':H/72,'png_px':list(im.size),'reading_png_px':list(read.size),'png_dpi':list(im.info['dpi']),
++    q={'version':'V3.1','status':'review-ready','width_inches':W/72,'height_inches':H/72,'png_px':list(im.size),'reading_png_px':list(read.size),'png_dpi':list(im.info['dpi']),
+        'pdf_page_pt':list(page.rect),'pdf_fonts':fonts,'pdf_raster_image_count':len(page.get_images()),'warnings':[str(w.message) for w in caught],
+        'outside_canvas':outside,'box_text_overflow':boxover,'text_bbox_overlap_candidates':over,'nonopaque_scientific_shapes':opacity,
+-       'canonical_pdf_equal_v3':(ROOT/'figure2.pdf').read_bytes()==(ROOT/'figure2_v3.pdf').read_bytes(),
++       'canonical_pdf_equal_v3_1':(ROOT/'figure2.pdf').read_bytes()==(ROOT/'figure2_v3_1.pdf').read_bytes(),
+        'expert_palette':E,'expert_label_foregrounds':[contrast(c) for c in E],'routing_i':RI,'routing_j':RJ,'source_weights':SOURCE,'all_schematic_values':'illustrative, not measured',
+        'final_insertion_approved':False,'python':platform.python_version(),'matplotlib':matplotlib.__version__}
+     (qadir/'export_qa.json').write_text(json.dumps(q,indent=2),encoding='utf-8')
+-    (qadir/'dataflow_audit.json').write_text(json.dumps({'edges':FLOWS,'weighted_operation':'responses and pi_i enter Weighted mixture separately','none_feature_candidate':False},indent=2),encoding='utf-8')
+-    print(json.dumps({k:val for k,val in q.items() if k!='pdf_fonts'},indent=2))
++    (qadir/'dataflow_audit.json').write_text(json.dumps({'edges':FLOWS,'architecture':'V3_overview_plus_AB','independent_contexts':True,'symmetric_directions':True,'weighted_operation':'all four responses and pi_i enter Sigma_pi separately','none_feature_candidate':False},indent=2),encoding='utf-8')
++    log=json.dumps({k:val for k,val in q.items() if k!='pdf_fonts'},indent=2)
++    (qadir/'execution_log.txt').write_text(log+'\n',encoding='utf-8')
++    print(log)
+ 
+ def main():
+     global ax,H
+     # First layout is rendered for autonomous inspection before final packing.
+     H=338.4
+     font=next(n for n in STYLE['font_priority'] if any(f.name==n for f in font_manager.fontManager.ttflist))
+-    plt.rcParams.update({'font.family':font,'mathtext.fontset':'stix','font.size':8,'pdf.fonttype':42,'ps.fonttype':42,'svg.fonttype':'none','svg.hashsalt':'mrage-figure2-v3','figure.facecolor':'white','text.color':INK})
++    plt.rcParams.update({'font.family':font,'mathtext.fontset':'stix','font.size':8,'pdf.fonttype':42,'ps.fonttype':42,'svg.fonttype':'none','svg.hashsalt':'mrage-figure2-v3-1','figure.facecolor':'white','text.color':INK})
+     fig=plt.figure(figsize=(7.1,4.7),dpi=150);ax=fig.add_axes([0,0,1,1]);ax.set(xlim=(0,W),ylim=(H,0));ax.axis('off')
+     overview();adaptive();enhancement()
+     # The final update carries both actual candidate information and soft control.

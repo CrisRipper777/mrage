@@ -1,0 +1,33 @@
+{
+  "source_blob": "23cb86591281ab8827f38e9d11ab2d1f40316f77",
+  "source_path": "src/models/mrage.py",
+  "initial_theta": [
+    [
+      0.62,
+      -0.27,
+      0.18,
+      -0.09
+    ],
+    [
+      -0.31,
+      0.57,
+      -0.11,
+      0.19
+    ],
+    [
+      0.22,
+      0.16,
+      -0.53,
+      0.29
+    ],
+    [
+      -0.18,
+      -0.23,
+      0.37,
+      0.46
+    ]
+  ],
+  "physical_max_order": 3,
+  "semantic_max_order": 1,
+  "interpretation": "Actual initialization, illustrative physical profiles; not learned results"
+}

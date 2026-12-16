@@ -1,0 +1,1273 @@
+{
+  "figure_inches": [
+    7.1,
+    4.199999999999999
+  ],
+  "main_label_target_pt": [
+    7.5,
+    9
+  ],
+  "font": [
+    "Times New Roman"
+  ],
+  "outside_canvas": [],
+  "box_text_overflow": [],
+  "text_bbox_overlap_candidates": [],
+  "text_count": 114,
+  "label_extents": [
+    {
+      "text": "MRAGE",
+      "role": "label",
+      "fontsize_pt": 10.5,
+      "bbox_pt": [
+        6.0,
+        2.4399999999999977,
+        46.199999999999996,
+        11.560000000000002
+      ]
+    },
+    {
+      "text": "Text / visual states on the same node set",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        385.4200000000001,
+        3.6399999999999864,
+        505.00000000000006,
+        10.360000000000014
+      ]
+    },
+    {
+      "text": "Input graph",
+      "role": "label",
+      "fontsize_pt": 8.5,
+      "bbox_pt": [
+        24.950000000000003,
+        21.400000000000034,
+        69.05000000000001,
+        28.600000000000023
+      ]
+    },
+    {
+      "text": "Private encoding",
+      "role": "label",
+      "fontsize_pt": 8.5,
+      "bbox_pt": [
+        152.48999999999998,
+        21.400000000000034,
+        213.51,
+        28.600000000000023
+      ]
+    },
+    {
+      "text": "A",
+      "role": "reference",
+      "fontsize_pt": 7.1,
+      "bbox_pt": [
+        243.45,
+        21.879999999999995,
+        248.54999999999998,
+        28.120000000000005
+      ]
+    },
+    {
+      "text": "Cross-modal context enhancement",
+      "role": "label",
+      "fontsize_pt": 8.5,
+      "bbox_pt": [
+        298.63,
+        21.400000000000034,
+        423.37,
+        28.600000000000023
+      ]
+    },
+    {
+      "text": "B",
+      "role": "reference",
+      "fontsize_pt": 7.1,
+      "bbox_pt": [
+        447.66,
+        21.879999999999995,
+        452.34000000000003,
+        28.120000000000005
+      ]
+    },
+    {
+      "text": "$P$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        18.25125,
+        47.639999999999986,
+        23.748749999999998,
+        54.359999999999985
+      ]
+    },
+    {
+      "text": "$S_T$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        42.98375,
+        47.135999999999996,
+        51.01625,
+        54.863999999999976
+      ]
+    },
+    {
+      "text": "$S_V$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        68.8375,
+        47.135999999999996,
+        77.16250000000001,
+        54.863999999999976
+      ]
+    },
+    {
+      "text": "Fixed raw-feature KNN",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        11.210000000000003,
+        56.639999999999986,
+        82.79,
+        63.359999999999985
+      ]
+    },
+    {
+      "text": "Text",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        18.0,
+        69.88,
+        32.04,
+        76.12
+      ]
+    },
+    {
+      "text": "$X_T$",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        52.18984497070313,
+        69.136,
+        61.81015502929687,
+        76.864
+      ]
+    },
+    {
+      "text": "proj.",
+      "role": "annotation",
+      "fontsize_pt": 6.5,
+      "bbox_pt": [
+        65.88,
+        62.120000000000005,
+        78.11999999999999,
+        67.88
+      ]
+    },
+    {
+      "text": "$H_T$",
+      "role": "label",
+      "fontsize_pt": 8.5,
+      "bbox_pt": [
+        90.53888671874999,
+        68.584,
+        101.46111328125,
+        77.416
+      ]
+    },
+    {
+      "text": "AGE$(P,0)$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        132.3315908203125,
+        63.829999999999984,
+        164.6684091796875,
+        72.16999999999999
+      ]
+    },
+    {
+      "text": "AGE$(S_T,0)$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        131.1203408203125,
+        73.82999999999998,
+        165.8796591796875,
+        82.16999999999999
+      ]
+    },
+    {
+      "text": "Relation mix\n$+\\ H$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        184.06,
+        65.70250000000001,
+        222.94,
+        80.29750000000001
+      ]
+    },
+    {
+      "text": "$U^{\\rm pri}_T$",
+      "role": "label",
+      "fontsize_pt": 8.5,
+      "bbox_pt": [
+        235.7677226806641,
+        66.51675,
+        250.232277319336,
+        79.48325
+      ]
+    },
+    {
+      "text": "Physical\nupdate",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        287.87,
+        65.75199999999998,
+        313.13000000000005,
+        80.24800000000002
+      ]
+    },
+    {
+      "text": "A",
+      "role": "reference",
+      "fontsize_pt": 7.1,
+      "bbox_pt": [
+        320.45000000000005,
+        62.98000000000002,
+        325.55,
+        69.22
+      ]
+    },
+    {
+      "text": "$U^{\\rm col}_T$",
+      "role": "label",
+      "fontsize_pt": 8.2,
+      "bbox_pt": [
+        340.6464779296875,
+        67.168,
+        355.3535220703125,
+        78.832
+      ]
+    },
+    {
+      "text": "Semantic\nrefinement",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        383.77,
+        65.75199999999998,
+        416.23,
+        80.24800000000002
+      ]
+    },
+    {
+      "text": "$F_T$",
+      "role": "label",
+      "fontsize_pt": 8.5,
+      "bbox_pt": [
+        443.04440429687503,
+        68.584,
+        452.955595703125,
+        77.416
+      ]
+    },
+    {
+      "text": "Visual",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        18.0,
+        89.88,
+        38.04,
+        96.11999999999998
+      ]
+    },
+    {
+      "text": "$X_V$",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        52.03609497070313,
+        89.13599999999997,
+        61.963905029296875,
+        96.864
+      ]
+    },
+    {
+      "text": "proj.",
+      "role": "annotation",
+      "fontsize_pt": 6.5,
+      "bbox_pt": [
+        65.88,
+        82.12,
+        78.11999999999999,
+        87.88
+      ]
+    },
+    {
+      "text": "$H_V$",
+      "role": "label",
+      "fontsize_pt": 8.5,
+      "bbox_pt": [
+        90.37388671875,
+        88.584,
+        101.62611328125,
+        97.41599999999997
+      ]
+    },
+    {
+      "text": "AGE$(P,0)$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        132.3315908203125,
+        83.83000000000001,
+        164.6684091796875,
+        92.17000000000002
+      ]
+    },
+    {
+      "text": "AGE$(S_V,0)$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        130.9759658203125,
+        93.82999999999998,
+        166.0240341796875,
+        102.16999999999999
+      ]
+    },
+    {
+      "text": "Relation mix\n$+\\ H$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        184.06,
+        85.70249999999999,
+        222.94,
+        100.29749999999999
+      ]
+    },
+    {
+      "text": "$U^{\\rm pri}_V$",
+      "role": "label",
+      "fontsize_pt": 8.5,
+      "bbox_pt": [
+        235.7677226806641,
+        86.51674999999997,
+        250.232277319336,
+        99.48325
+      ]
+    },
+    {
+      "text": "Physical\nupdate",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        287.87,
+        85.75199999999998,
+        313.13000000000005,
+        100.24799999999999
+      ]
+    },
+    {
+      "text": "A",
+      "role": "reference",
+      "fontsize_pt": 7.1,
+      "bbox_pt": [
+        320.45000000000005,
+        82.97999999999999,
+        325.55,
+        89.22
+      ]
+    },
+    {
+      "text": "$U^{\\rm col}_V$",
+      "role": "label",
+      "fontsize_pt": 8.2,
+      "bbox_pt": [
+        340.6464779296875,
+        87.168,
+        355.3535220703125,
+        98.83199999999997
+      ]
+    },
+    {
+      "text": "Semantic\nrefinement",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        383.77,
+        85.75199999999998,
+        416.23,
+        100.24799999999999
+      ]
+    },
+    {
+      "text": "$F_V$",
+      "role": "label",
+      "fontsize_pt": 8.5,
+      "bbox_pt": [
+        442.879404296875,
+        88.584,
+        453.120595703125,
+        97.41599999999997
+      ]
+    },
+    {
+      "text": "from $H_s,P$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        285.6486962890625,
+        39.107500000000016,
+        318.35130371093754,
+        46.89250000000001
+      ]
+    },
+    {
+      "text": "from $H_s,U_s^{\\rm pri},S_s$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        375.4251712890625,
+        38.00800000000004,
+        424.57482871093754,
+        47.99199999999999
+      ]
+    },
+    {
+      "text": "$P\\parallel S_m$; independent calls",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        145.26975585937498,
+        38.68000000000001,
+        220.730244140625,
+        47.31999999999999
+      ]
+    },
+    {
+      "text": "Independent sigmoid strengths",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        137.19,
+        50.639999999999986,
+        228.81,
+        57.359999999999985
+      ]
+    },
+    {
+      "text": "Fusion\n$Z$\nNC / LP",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        476.83,
+        71.89199999999997,
+        503.1700000000001,
+        93.108
+      ]
+    },
+    {
+      "text": "A  Modality\u2013relation adaptive graph experts",
+      "role": "label",
+      "fontsize_pt": 9.5,
+      "bbox_pt": [
+        14.0,
+        119.92000000000002,
+        194.24,
+        128.08
+      ]
+    },
+    {
+      "text": "One operator, shared across modalities, relations and stages",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        14.0,
+        132.64000000000001,
+        191.54,
+        139.36
+      ]
+    },
+    {
+      "text": "Relation bases",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        21.460000000000004,
+        146.39999999999998,
+        70.54,
+        153.6
+      ]
+    },
+    {
+      "text": "One shared bank",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        121.87000000000002,
+        146.39999999999998,
+        180.13000000000002,
+        153.6
+      ]
+    },
+    {
+      "text": "Weighted sum",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        240.70000000000002,
+        146.39999999999998,
+        289.3,
+        153.6
+      ]
+    },
+    {
+      "text": "Physical",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        41.68,
+        160.88,
+        68.32000000000001,
+        167.12
+      ]
+    },
+    {
+      "text": "$P:\\ B_0$\u2013$B_3$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        42.12275902500001,
+        171.136,
+        71.877240975,
+        178.864
+      ]
+    },
+    {
+      "text": "$B_0$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        16.4725,
+        196.13599999999997,
+        24.5275,
+        203.86399999999998
+      ]
+    },
+    {
+      "text": "$B_1$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        33.14125000000001,
+        196.13599999999997,
+        40.85875,
+        203.86399999999998
+      ]
+    },
+    {
+      "text": "$B_2$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        49.4275,
+        196.13599999999997,
+        57.572500000000005,
+        203.86399999999998
+      ]
+    },
+    {
+      "text": "$B_3$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        66.05875,
+        196.13599999999997,
+        73.94125,
+        203.86399999999998
+      ]
+    },
+    {
+      "text": "Semantic",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        42.21000000000001,
+        208.88,
+        71.78999999999999,
+        215.12
+      ]
+    },
+    {
+      "text": "$S_m:\\ B_0,B_1$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        40.954259025000006,
+        219.3475,
+        73.045740975,
+        226.6525
+      ]
+    },
+    {
+      "text": "$B_0={\\rm LN}(H_m)$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        25.960750000000008,
+        231.82999999999998,
+        66.03925,
+        240.17
+      ]
+    },
+    {
+      "text": "E1",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        99.62,
+        163.88,
+        108.38000000000001,
+        170.12
+      ]
+    },
+    {
+      "text": "Res. MLP + LN",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        153.97,
+        163.64,
+        202.03,
+        170.35999999999999
+      ]
+    },
+    {
+      "text": "$\\times$",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        218.13125,
+        163.16,
+        223.86875,
+        170.84
+      ]
+    },
+    {
+      "text": "0",
+      "role": "annotation",
+      "fontsize_pt": 7.0,
+      "bbox_pt": [
+        231.26,
+        157.94000000000003,
+        234.74,
+        164.66000000000003
+      ]
+    },
+    {
+      "text": "E2",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        99.62,
+        181.88,
+        108.38000000000001,
+        188.12
+      ]
+    },
+    {
+      "text": "Res. MLP + LN",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        153.97,
+        181.64,
+        202.03,
+        188.35999999999999
+      ]
+    },
+    {
+      "text": "$\\times$",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        218.13125,
+        181.16,
+        223.86875,
+        188.83999999999997
+      ]
+    },
+    {
+      "text": ".6",
+      "role": "annotation",
+      "fontsize_pt": 7.0,
+      "bbox_pt": [
+        230.39000000000001,
+        175.94,
+        235.61,
+        182.66000000000003
+      ]
+    },
+    {
+      "text": "E3",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        99.62,
+        199.88,
+        108.38000000000001,
+        206.12
+      ]
+    },
+    {
+      "text": "Res. MLP + LN",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        153.97,
+        199.64,
+        202.03,
+        206.35999999999999
+      ]
+    },
+    {
+      "text": "$\\times$",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        218.13125,
+        199.16,
+        223.86875,
+        206.83999999999997
+      ]
+    },
+    {
+      "text": "0",
+      "role": "annotation",
+      "fontsize_pt": 7.0,
+      "bbox_pt": [
+        231.26,
+        193.94,
+        234.74,
+        200.66000000000003
+      ]
+    },
+    {
+      "text": "E4",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        99.62,
+        217.88,
+        108.38000000000001,
+        224.12
+      ]
+    },
+    {
+      "text": "Res. MLP + LN",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        153.97,
+        217.64,
+        202.03,
+        224.35999999999999
+      ]
+    },
+    {
+      "text": "$\\times$",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        218.13125,
+        217.16,
+        223.86875,
+        224.83999999999997
+      ]
+    },
+    {
+      "text": ".4",
+      "role": "annotation",
+      "fontsize_pt": 7.0,
+      "bbox_pt": [
+        230.39000000000001,
+        211.94,
+        235.61,
+        218.66000000000003
+      ]
+    },
+    {
+      "text": "$\\Sigma$",
+      "role": "label",
+      "fontsize_pt": 12.0,
+      "bbox_pt": [
+        265.9275,
+        188.24,
+        274.0725,
+        199.76
+      ]
+    },
+    {
+      "text": "$R_i$",
+      "role": "label",
+      "fontsize_pt": 8.5,
+      "bbox_pt": [
+        292.083154296875,
+        205.584,
+        299.91684570312503,
+        214.416
+      ]
+    },
+    {
+      "text": "All 4 computed",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        236.66000000000003,
+        222.64,
+        283.34000000000003,
+        229.36
+      ]
+    },
+    {
+      "text": "Truncate orders, then normalize by $\\sum|\\theta|$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        89.5426025390625,
+        235.425,
+        210.4573974609375,
+        244.57500000000002
+      ]
+    },
+    {
+      "text": "$H_i,B_{1,i},B_{1,i}-H_i$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        14.0,
+        252.935,
+        64.3997,
+        261.065
+      ]
+    },
+    {
+      "text": "$e_m,e_r,C_i$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        14.0,
+        266.34749999999997,
+        40.430749999999996,
+        273.6525
+      ]
+    },
+    {
+      "text": "Shared\nRouter",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        122.57000000000001,
+        257.78000000000003,
+        145.43,
+        271.22
+      ]
+    },
+    {
+      "text": "Top-2",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        173.7,
+        253.88000000000002,
+        192.29999999999998,
+        260.12
+      ]
+    },
+    {
+      "text": "softmax",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        170.94,
+        266.64,
+        195.06,
+        273.35999999999996
+      ]
+    },
+    {
+      "text": "$i$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        218.53,
+        252.64,
+        221.47,
+        259.36
+      ]
+    },
+    {
+      "text": "E2",
+      "role": "annotation",
+      "fontsize_pt": 6.7,
+      "bbox_pt": [
+        245.38,
+        252.64,
+        252.82000000000002,
+        259.36
+      ]
+    },
+    {
+      "text": "E4",
+      "role": "annotation",
+      "fontsize_pt": 6.7,
+      "bbox_pt": [
+        278.88,
+        252.64,
+        286.32,
+        259.36
+      ]
+    },
+    {
+      "text": "$j$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        218.00875000000002,
+        267.92,
+        221.99125,
+        276.08000000000004
+      ]
+    },
+    {
+      "text": "E1",
+      "role": "annotation",
+      "fontsize_pt": 6.7,
+      "bbox_pt": [
+        237.005,
+        268.64,
+        244.445,
+        275.36
+      ]
+    },
+    {
+      "text": "E3",
+      "role": "annotation",
+      "fontsize_pt": 6.7,
+      "bbox_pt": [
+        270.50499999999994,
+        268.64,
+        277.94499999999994,
+        275.36
+      ]
+    },
+    {
+      "text": "$\\pi_i$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        245.93625,
+        154.64,
+        252.06375,
+        161.35999999999999
+      ]
+    },
+    {
+      "text": "$C=0$ private; $C\\ne0$ collaborative",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        14.0,
+        281.68,
+        114.5725859375,
+        290.32
+      ]
+    },
+    {
+      "text": "Profiles / weights: illustrative",
+      "role": "annotation",
+      "fontsize_pt": 7.1,
+      "bbox_pt": [
+        217.94000000000003,
+        282.64,
+        302.0,
+        289.36
+      ]
+    },
+    {
+      "text": "B  Cross-modal context enhancement",
+      "role": "label",
+      "fontsize_pt": 9.0,
+      "bbox_pt": [
+        328.0,
+        119.92000000000002,
+        471.28,
+        128.08
+      ]
+    },
+    {
+      "text": "Topology-guided collaboration",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        328.0,
+        135.4,
+        432.1,
+        142.6
+      ]
+    },
+    {
+      "text": "$H_s$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        335.8225,
+        150.136,
+        344.1775,
+        157.864
+      ]
+    },
+    {
+      "text": "Project",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        364.40999999999997,
+        150.64000000000001,
+        385.59,
+        157.36
+      ]
+    },
+    {
+      "text": "P agg.",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        404.32,
+        150.64000000000001,
+        422.68,
+        157.36
+      ]
+    },
+    {
+      "text": "RMS align",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        438.18000000000006,
+        150.64000000000001,
+        470.82000000000005,
+        157.36
+      ]
+    },
+    {
+      "text": "$C$",
+      "role": "label",
+      "fontsize_pt": 8.5,
+      "bbox_pt": [
+        488.59125,
+        150.16,
+        495.40875,
+        157.84
+      ]
+    },
+    {
+      "text": "$\\widetilde B_1=B_1+\\beta C$",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        341.83348637695315,
+        171.04125,
+        384.16651362304685,
+        180.95874999999998
+      ]
+    },
+    {
+      "text": "Router $\\leftarrow C$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        436.23695117187503,
+        172.64,
+        473.763048828125,
+        179.35999999999999
+      ]
+    },
+    {
+      "text": "$B_{0,2,3}$ fixed",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        328.0,
+        184.695,
+        363.23235625,
+        193.30499999999998
+      ]
+    },
+    {
+      "text": "A",
+      "role": "reference",
+      "fontsize_pt": 7.1,
+      "bbox_pt": [
+        407.45000000000005,
+        184.88,
+        412.55,
+        191.12
+      ]
+    },
+    {
+      "text": "shared AGE",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        424.0,
+        187.64,
+        460.18,
+        194.35999999999999
+      ]
+    },
+    {
+      "text": "$U_m^{\\rm col}=U_m^{\\rm pri}+D_{m,P}^{\\rm col}-D_{m,P}^{\\rm pri}$",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        371.82078564453127,
+        192.971,
+        454.1792143554688,
+        205.029
+      ]
+    },
+    {
+      "text": "Semantic-guided selective refinement",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        328.0,
+        214.39999999999998,
+        454.48,
+        221.6
+      ]
+    },
+    {
+      "text": "Target: $U_m^{\\rm col}$  (query / residual)",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        328.0,
+        222.84,
+        420.51002265625,
+        233.16000000000003
+      ]
+    },
+    {
+      "text": "Source: $U_s^{\\rm pri}$  (key / same-node)",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        328.0,
+        233.00799999999998,
+        423.680934765625,
+        242.992
+      ]
+    },
+    {
+      "text": "Value: $\\phi(0.7H_s+0.3U_s^{\\rm pri})$; $S_s$",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        328.0,
+        243.008,
+        416.35599531249994,
+        252.99200000000002
+      ]
+    },
+    {
+      "text": "Same-node",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        335.64,
+        259.14,
+        369.36,
+        265.85999999999996
+      ]
+    },
+    {
+      "text": "Semantic nbr.",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        394.45,
+        259.14,
+        435.55,
+        265.85999999999996
+      ]
+    },
+    {
+      "text": "None",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        467.40000000000003,
+        259.14,
+        483.6,
+        265.85999999999996
+      ]
+    },
+    {
+      "text": "Soft weights \u2192 accept \u00d7 gate \u2192 bound",
+      "role": "label",
+      "fontsize_pt": 7.5,
+      "bbox_pt": [
+        353.84000000000003,
+        273.64,
+        472.16,
+        280.36
+      ]
+    },
+    {
+      "text": "$F_m=U_m^{\\rm col}+\\Delta_m$",
+      "role": "label",
+      "fontsize_pt": 8.0,
+      "bbox_pt": [
+        388.3172891357422,
+        282.50399999999996,
+        437.68271086425784,
+        293.496
+      ]
+    },
+    {
+      "text": "$m$: target; $s$: opposite modality.  A: shared operator reference.",
+      "role": "annotation",
+      "fontsize_pt": 6.7,
+      "bbox_pt": [
+        6.0,
+        293.68,
+        170.8215673828125,
+        302.32
+      ]
+    },
+    {
+      "text": "Solid: state flow   Dashed: conditioning / weights",
+      "role": "annotation",
+      "fontsize_pt": 6.7,
+      "bbox_pt": [
+        372.46000000000004,
+        294.64,
+        505.00000000000006,
+        301.36
+      ]
+    }
+  ]
+}

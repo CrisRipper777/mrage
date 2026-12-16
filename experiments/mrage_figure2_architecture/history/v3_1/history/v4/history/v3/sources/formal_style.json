@@ -1,0 +1,25 @@
+{
+  "source_blob": "79b0396590199162df6208b50f09918ed2ff7c8e",
+  "source_path": "experiments/mrage_figure34_mechanism/figures/plot_figure34.py",
+  "palette": {
+    "blue": "#477BA7",
+    "orange": "#CD904D",
+    "teal": "#4F9B91",
+    "slate": "#9CA9B8",
+    "text": "#26313B"
+  },
+  "expert_colors": [
+    "#BBC4CD",
+    "#477BA7",
+    "#4F9B91",
+    "#CD904D"
+  ],
+  "font_priority": [
+    "Times New Roman",
+    "STIXGeneral",
+    "Liberation Serif",
+    "DejaVu Serif"
+  ],
+  "math_fontset": "stix",
+  "scope": "Figure 2 style constants only; no Figure 3/4 plotting code or datasets"
+}

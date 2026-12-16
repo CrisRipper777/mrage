@@ -1,0 +1,15 @@
+{
+  "base_branch": "codex/mrage-figure34-plotting",
+  "base_commit": "ab029a619a40f524392a8c340063e78690824f5e",
+  "base_tree": "b361c59a3270a928f4eb14d05cfb9c57b5803f81",
+  "model_blob": "23cb86591281ab8827f38e9d11ab2d1f40316f77",
+  "model_url": "https://github.com/CrisRipper777/mrage/blob/codex/mrage-figure34-plotting/src/models/mrage.py",
+  "formal_style_blob": "79b0396590199162df6208b50f09918ed2ff7c8e",
+  "lp_file_blob": "c9dbe4becd5b408535ec5d706c022a3cafe5feca",
+  "figure_class": "EXPLANATORY",
+  "third_party_keys_or_custom_endpoints_used": false,
+  "delivery_scope": "Figure 2-only constants and source locators; full model and Figure 3/4 scripts excluded",
+  "figure2_v2_parent_commit": "866d5d2222b40247739fa6a8bd92ace6c32d3865",
+  "model_rechecked_unchanged": true,
+  "lp_rechecked_unchanged": true
+}

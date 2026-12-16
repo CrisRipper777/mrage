@@ -1,0 +1,11 @@
+{
+  "rule": "Strip LaTeX command names then count alphabetic runs; no V3.1 reduction target",
+  "V3": {
+    "text_objects": 107,
+    "alphabetic_runs": 245
+  },
+  "V3.1": {
+    "text_objects": 106,
+    "alphabetic_runs": 235
+  }
+}
